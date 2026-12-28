@@ -94,6 +94,8 @@ def landmark(trip, reference, day=None):
 
 
 def question_context(trip, day=None):
+    from app.trip_answers import day_facts
+
     schedule = (trip.meta or {}).get("schedule") or {}
     return {
         "selected_day": day,
@@ -105,5 +107,7 @@ def question_context(trip, day=None):
             if k in ("name", "title", "address", "check_in", "check_out")
         },
         "days": [d for d in schedule.get("days", []) if day is None or d["day"] == day][:14],
+        "day_metrics": [day_facts(d) for d in schedule.get("days", []) if day is None or d["day"] == day][:14],
+        "active_place_tasks": ((trip.meta or {}).get("_dialog") or {}).get("place_tasks", []),
         "limitations": ["Время дороги ориентировочное.", "Часы работы требуют отдельной проверки."],
     }

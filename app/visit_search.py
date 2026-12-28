@@ -56,7 +56,22 @@ def point(row):
     return float(row["lat"]), float(row["lon"])
 
 
-def rank(rows, turn, center, path, excluded, anchor=None):
+def excluded_category(category, exclusions):
+    # Match the start of category words, keeping stems such as "музе" and "кофейн".
+    words = re.findall(r"[^\W_]+", category)
+    names = {"музеи": "музей", "рестораны": "ресторан", "парки": "парк", "кафе": "кафе"}
+    for label in exclusions:
+        if label not in names:
+            continue
+        if label == "парки" and re.search(r"\bwater[ _-]+park\b", category):
+            continue
+        if any(word.startswith(CATEGORIES[names[label]]) for word in words):
+            return True
+    return False
+
+
+def rank(rows, turn, center, path, excluded, anchor=None, prefs=None):
+    prefs = prefs or {}
     query, kind = key(turn.query), key(turn.kind)
     terms = next((v for v in CATEGORIES.values() if any(w in kind for w in v)), (kind,))
     result = []
@@ -72,11 +87,24 @@ def rank(rows, turn, center, path, excluded, anchor=None):
             continue
         if turn.feature and not any(w[:5] in text for w in key(turn.feature).split() if len(w) >= 4):
             continue
+        if (
+            prefs.get("skip_coffee")
+            and not query
+            and re.search(r"кофейн|coffee|кофе с собой", norm(str(r.get("category")) + " " + name))
+        ):
+            continue
+        category = norm(r.get("category"))
+        if not query and excluded_category(category, prefs.get("exclude", [])):
+            continue
+        cuisine = prefs.get("cuisine", "")
+        evidence = norm(str(r.get("cuisine") or "") + " " + str(r.get("description") or ""))
+        preferred = bool(cuisine and cuisine[:-2] in evidence and kind in ("кафе", "еда", "ресторан"))
         exact = name == query
         similarity = SequenceMatcher(None, name, query).ratio() if query else 0
         if query and query != kind and query not in name and similarity < 0.79:
             continue
-        if anchor and place_search.km(loc, anchor) > getattr(turn, "radius_km", 2.5):
+        radius = min(turn.radius_km, turn.max_distance_km) if turn.max_distance_km is not None else turn.radius_km
+        if anchor and place_search.km(loc, anchor) > radius:
             continue
 
         def dist(p, loc=loc):
@@ -85,7 +113,7 @@ def rank(rows, turn, center, path, excluded, anchor=None):
         cost = min(map(dist, path), default=dist(center))
         if len(path) > 1:
             cost = min(dist(a) + dist(b) - place_search.km(a, b) for a, b in zip(path, path[1:], strict=False))
-        result.append(((not exact, -similarity, dist(anchor) if anchor else cost), r))
+        result.append(((not exact, not preferred, -similarity, dist(anchor) if anchor else cost), r))
     unique = []
     for _, row in sorted(result, key=lambda x: x[0]):
         if any(
@@ -98,7 +126,7 @@ def rank(rows, turn, center, path, excluded, anchor=None):
     return unique[: turn.count]
 
 
-async def find(session, trip, turn, day, seen, message):
+async def find(session, trip, turn, day, seen, message, *, retry=False):
     city = trip.destination
     purpose = re.fullmatch(
         r"(кафе|ресторан|заведение|место)(?:\s+(?:на|для))?\s+(обед\w*|ужин\w*|завтрак\w*)", key(turn.query)
@@ -186,7 +214,9 @@ async def find(session, trip, turn, day, seen, message):
 
     def results():
         available = [r for r in rows if visitable(r) and not any(same_place(v, r) for v in visits)]
-        return rank(available, turn, center, path, excluded, anchor)
+        from app.trip_advice import preferences
+
+        return rank(available, turn, center, path, excluded, anchor, preferences(trip))
 
     found = results()
     if not links and len(found) < turn.count:
@@ -212,6 +242,11 @@ async def find(session, trip, turn, day, seen, message):
                 + ": "
                 + " ".join((turn.kind, turn.query, turn.feature, turn.near))
             )
+            if retry:
+                query += ". Подбери другие заведения с точным адресом рядом с маршрутом"
+                query += {"lunch": " для обеда", "breakfast": " для завтрака", "dinner": " для ужина"}.get(
+                    turn.meal, ""
+                )
             if seen:
                 query += ". Исключи " + ", ".join(seen[-12:])
             answer = await place_search.optional(

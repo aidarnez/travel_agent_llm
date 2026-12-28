@@ -21,11 +21,41 @@ def classify(message, state):
 
     text = norm(message).strip(" .?!")
     text = re.sub(r"^а\s+", "", text)
+    if (
+        state.get("last") == "places"
+        and state.get("places")
+        and re.fullmatch(
+            r"(?:на |в |во )(?:день \d+|\d+(?:-й)? день|(?:первый|второй|третий|четвертый|пятый) день)", text
+        )
+    ):
+        return Turn(actions=["refine_places"])
+    # Saved schedule questions take precedence over a pending place clarification.
+    from app.chat_consultation import schedule_answer
+    from app.trip_answers import day_question
+
+    if day_question(text) or schedule_answer({"days": []}, text) is not None:
+        return Turn(actions=["question"])
+    if (
+        state.get("last") == "places"
+        and state.get("options")
+        and re.fullmatch(
+            r"(?:давай )?(?:добавь|добавим|выбери|выберем) (?:его|ее|это|этот вариант|это место)"
+            r"(?: (?:в свободное время|в свободный перерыв))?",
+            text,
+        )
+    ):
+        return Turn(actions=["choose"], number=state.get("recommended_option"))
     if not re.search(r"отел|гостиниц|билет|рейс|поезд", text) and re.match(
-        r"^(?:сравни\b|како[ей]\b.*(?:вариант|из этих|из них)|что из (?:них|этого) удобнее)", text
+        r"^(?:сравни\b|како[ей]\b.*(?:вариант|из этих|из них)|что из (?:них|этого) удобнее|"
+        r"какое (?:кафе|заведение|место) (?:самое )?(?:удобн\w*|ближе)\b)",
+        text,
     ):
         numbers = []
-        for token in re.findall(r"\b\d+\b|\b(?:перв|втор|трет|четверт|пят)\w*", text):
+        choices = re.sub(
+            r"\b(?:день\s+\d+|(?:\d+(?:-й)?|(?:перв|втор|трет|четверт|пят)\w*)\s+(?:день|дня|дне))\b",
+            "", text,
+        )
+        for token in re.findall(r"\b\d+\b|\b(?:перв|втор|трет|четверт|пят)\w*", choices):
             value = (
                 int(token)
                 if token.isdigit()
@@ -47,6 +77,20 @@ def classify(message, state):
         if match := re.fullmatch(pattern, text):
             return Turn(actions=["visit_question"], subject=_subject(match[1]), visit_question=kind)
     if state.get("last") == "places" and state.get("places"):
+        if match := re.fullmatch(r"(?:проверь|проверим) (?:вариант )?(\d+) на (\d+) минут(?:ы)?", text):
+            if 1 <= int(match[1]) <= 20 and 15 <= int(match[2]) <= 240:
+                return Turn(actions=["preview"], number=int(match[1]), duration_minutes=int(match[2]))
+        if re.fullmatch(
+            r"(?:(?:давай |хочу |что-нибудь )?(?:другое|другие|еще)(?: варианты)?[, ]*)?"
+            r"(?:но )?не дальше(?: (?:варианта )?\d+)?",
+            text,
+        ):
+            number = re.search(r"\d+", text)
+            return Turn(
+                actions=["refine_places"],
+                not_farther=True,
+                number=int(number[0]) if number and 1 <= int(number[0]) <= 20 else None,
+            )
         if re.fullmatch(r"(?:можно |давай )?(?:поближе|ближе)(?: и еще (?:\d|два|три|четыре|пять))?", text):
             return Turn(actions=["refine_places"], closer=True, **_count(text))
         if re.fullmatch(r"еще (?:\d|два|три|четыре|пять)(?: варианта| вариантов| места)?", text):
@@ -58,7 +102,9 @@ def classify(message, state):
             return Turn(actions=["refine_places"], kind=kind)
     # A clarification only accepts short references, never steals a fresh command.
     if re.fullmatch(r"[\w «»\"-]{1,100}", text) and not re.search(
-        r"\b(?:найди|добавь|удали|почему|сколько|сравни|отмена|билет|отель)\b", text
+        r"\b(?:найди|добавь|удали|почему|сколько|сравни|отмена|билет|отель|что|как|где|когда|зачем|давай|"
+        r"какой|какое|какая|какие|можно|хочу)\b",
+        text,
     ):
         if pending := state.get("pending_search"):
             field = "after" if pending.get("after") and not pending.get("near") else "near"
@@ -139,9 +185,20 @@ def prepare_search(trip, intent, state, day, message):
             if field in intent.model_fields_set:
                 data[field] = getattr(intent, field)
         if intent.kind and intent.kind != prior.get("kind"):
-            data.update(query="", feature=intent.feature, radius_km=2.5)
+            data.update(query="")
+            if not food_category(intent.kind) or not food_category(prior.get("kind", "")):
+                data["feature"] = intent.feature
         if intent.closer:
             data["radius_km"] = max(0.1, float(prior.get("radius_km", 2.5)) / 2)
+        if prior.get("day") not in (None, day) or data.get("near") != prior.get("near"):
+            data["max_distance_km"] = None
+            if intent.not_farther:
+                return intent, "Сначала найдите варианты для нового дня или ориентира."
+        if intent.not_farther:
+            limit, note = distance_limit(trip, state, prior, day, intent.number)
+            if note:
+                return intent, note
+            data["max_distance_km"] = limit
         intent = Turn.model_validate({**data, "actions": ["places"]})
     # If two visits were mentioned, 'nearby' needs an explicit choice.
     implicit = bool(re.search(r"рядом|поблизости|неподалеку", text)) and not (intent.near or intent.after)
@@ -172,6 +229,37 @@ def prepare_search(trip, intent, state, day, message):
     return intent, None
 
 
+def food_category(kind):
+    return norm(kind) in ("кафе", "кофейня", "ресторан", "еда", "food", "cafe", "restaurant")
+
+
+def distance_limit(trip, state, prior, day, number=None):
+    """Use the same saved landmark or meal anchor as search, without inventing distance."""
+    from app import nearby_places, place_search
+
+    options = state.get("options", [])
+    index = (number or state.get("recommended_option") or (1 if len(options) == 1 else 0)) - 1
+    if not 0 <= index < len(options):
+        return None, "Не дальше какого варианта? Напишите «Не дальше варианта 2»."
+    reference = prior.get("near") or prior.get("after") or prior.get("target")
+    try:
+        saved = trip_context.landmark(trip, reference, day) if reference else None
+    except trip_context.ContextError as exc:
+        return None, str(exc)
+    anchor = (
+        (saved["lat"], saved["lon"])
+        if saved
+        else nearby_places.meal_center(trip, day, prior["meal"])
+        if prior.get("meal") and not reference
+        else None
+    )
+    if not anchor or not valid_coords(options[index]):
+        return None, "Для сравнения расстояний нужен ориентир из маршрута. Уточните, рядом с чем искать."
+    distance = place_search.km(anchor, (options[index]["lat"], options[index]["lon"]))
+    previous = prior.get("max_distance_km")
+    return min(prior.get("radius_km", 2.5), previous if previous is not None else 2.5, distance), None
+
+
 async def compare(trip, before, intent, state, day):
     """Compare only shown candidates; stable numbering and no implicit selection or write."""
     from app import place_search
@@ -189,7 +277,9 @@ async def compare(trip, before, intent, state, day):
         anchor = trip_context.landmark(trip, reference, day) if reference else None
     except trip_context.ContextError as exc:
         return str(exc)
-    lines, scores = [], []
+    from app.trip_answers import comparison
+
+    rows = []
     with perf.span("place_comparison", count=len(numbers), day=day):
         for number in numbers:
             place = visit_preview.candidate(options[number - 1], prior.get("duration_minutes"))
@@ -198,23 +288,25 @@ async def compare(trip, before, intent, state, day):
                 if anchor and valid_coords(place)
                 else None
             )
-            result = await asyncio.to_thread(visit_preview.check, trip, before, place, day, prior.get("after", ""))
-            detail = f"{round(distance * 1000)} м по прямой от «{anchor['title']}»; " if distance is not None else ""
-            if result["feasible"]:
-                shifts = len(result["shifted"])
-                detail += f"помещается в {result['start']}–{result['end']}; сдвигов других посещений: {shifts}."
-                scores.append(((shifts, distance if distance is not None else float("inf")), number))
-            else:
-                detail += "размещение не подтверждено. " + result["reply"]
-            lines.append(f"{number}. «{place['title']}»: {detail}")
-    scores.sort()
-    if scores and (len(scores) == 1 or scores[0][0] < scores[1][0]):
-        lines.append(f"По совместимости с расписанием и близости к ориентиру предпочтителен вариант {scores[0][1]}.")
-    elif scores:
-        lines.append("По рассчитанным условиям нет явного преимущества одного варианта.")
-    lines.append(
-        "Это предварительный расчёт. Дорога ориентировочная; цены, качество и часы "
-        "работы не проверялись. Маршрут не изменён. Для добавления укажите номер "
-        "варианта."
-    )
-    return "\n".join(lines)
+            result = await asyncio.to_thread(
+                visit_preview.check,
+                trip,
+                before,
+                place,
+                day,
+                prior.get("after", ""),
+                allow_after_food=state.get("allow_after_food", False),
+            )
+            rows.append(
+                dict(
+                    result,
+                    number=number,
+                    title=place["title"],
+                    distance_m=round(distance * 1000) if distance is not None else None,
+                )
+            )
+    note, recommended = comparison(rows)
+    state.pop("recommended_option", None)
+    if recommended:
+        state["recommended_option"] = recommended
+    return note

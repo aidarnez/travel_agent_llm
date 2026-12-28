@@ -81,7 +81,7 @@ def test_refine_preserves_constraints_and_resets_category_specific_filters():
     request, _ = conversation.prepare_search(t, conversation.classify("Лучше парк", state), state, 1, "Лучше парк")
     assert request.kind == "парк" and request.feature == "" and request.query == ""
     assert request.near == "Музей искусства" and request.after == "музея"
-    assert request.radius_km == 2.5
+    assert request.radius_km == 1.25
 
 
 def test_closer_without_anchor_asks_and_retains_radius():
@@ -132,7 +132,7 @@ async def test_comparison_real_scheduler_preserves_numbering_state_and_route():
     assert "1. «Кофейня" in answer and "3. «Дальнее кафе" in answer
     assert "2. " not in answer and "по прямой" in answer and "помещается" in answer
     assert "вариант 1" in answer
-    assert snapshot(t) == before and state == original
+    assert snapshot(t) == before and state == {**original, "recommended_option": 1}
 
 
 @pytest.mark.asyncio
@@ -271,3 +271,24 @@ async def test_whole_dialogue_question_clarification_refinement_and_comparison(m
     assert "предварительный расчёт" in await ask("Сравни первый и второй")
     assert find.await_count == 2
     assert len(t.items) == 2
+
+
+@pytest.mark.parametrize("message", ["Сколько времени на дорогу в день 1?", "что в третий день?", "Что завтра?"])
+def test_schedule_questions_are_not_stolen_by_pending_clarifications(message):
+    for key, pending in [
+        ("pending_visit_question", dict(kind="duration", day=1)),
+        ("pending_search", turn.Turn(actions=["places"], kind="кафе").model_dump()),
+    ]:
+        state = {key: pending}
+        intent = conversation.classify(message, state)
+        assert intent is None or intent.actions == ["question"]
+        assert dialogue.question(message)
+
+
+def test_coffee_after_dinner_permission_requires_positive_request():
+    from app import visit_preview
+
+    t = trip(item())
+    assert visit_preview.explicit_after_food("Добавь кофе после ужина", t, 1)
+    assert not visit_preview.explicit_after_food("Добавь кофе, но не после ужина", t, 1)
+    assert not visit_preview.explicit_after_food("Добавь кафе", t, 1)

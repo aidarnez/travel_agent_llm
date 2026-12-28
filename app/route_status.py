@@ -7,8 +7,7 @@ def concerns(trip):
     issues = [
         w
         for w in schedule.get("warnings", [])
-        if w.get("hard")
-        or w.get("code") in ("INSUFFICIENT_TIME", "MISSING_COORDINATES", "OUTSIDE_OPENING_HOURS")
+        if w.get("hard") or w.get("code") in ("INSUFFICIENT_TIME", "MISSING_COORDINATES", "OUTSIDE_OPENING_HOURS")
     ]
     return missing, issues
 
@@ -29,6 +28,8 @@ def status(trip):
 
 
 def summary(trip):
+    from app.trip_advice import suggest
+
     problem = status(trip)
     days = (trip.meta.get("brief") or {}).get("days", 0)
     title = "План требует проверки" if problem else "Маршрут составлен"
@@ -36,4 +37,4 @@ def summary(trip):
         f"{title}. {trip.destination} · дней — {days}, остановок — {len(trip.items)}. "
         + problem
         + " Время в пути ориентировочное. Часы работы подтверждены не для всех мест."
-    ).replace("  ", " ")
+    ).replace("  ", " ") + ("" if problem else suggest(trip, trip.meta.get("schedule")))

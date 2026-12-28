@@ -47,6 +47,8 @@ class PlaceRequest(BaseModel):
     feature: str = Field("", max_length=80)
     count: int = Field(3, ge=1, le=5)
     radius_km: float = Field(2.5, ge=0.1, le=2.5)
+    max_distance_km: float | None = Field(None, ge=0, le=2.5)
+    duration_minutes: int | None = Field(None, ge=15, le=240)
     day: int | None = Field(None, ge=1, le=60)
 
 
@@ -78,6 +80,8 @@ class Turn(BaseModel):
     subject: str = Field("", max_length=150)
     visit_question: Literal["duration", "after", "before", "time"] = "time"
     closer: bool = False
+    not_farther: bool = False
+    max_distance_km: float | None = Field(None, ge=0, le=2.5)
     radius_km: float = Field(2.5, ge=0.1, le=2.5)
     option_numbers: list[int] = Field(default_factory=list, max_length=5)
     feature: str = Field("", max_length=80)
@@ -89,7 +93,8 @@ class Turn(BaseModel):
 
 
 PROMPT = """Разбери последнее сообщение путешественника. Верни один JSON, без текста, только явно заданные поля.
-Для нескольких просьб о местах используй place_requests (до 3 объектов), actions=["places"].
+Для просьб о еде в перерыве, а также нескольких просьб о местах используй place_requests
+(до 3 объектов), actions=["places"]. Это относится и к «давай выберем заведение для обеда».
 Каждый объект: action search/add/replace, target старое название для замены или альтернатив,
 query только название нового заведения, kind категория, meal breakfast/lunch/dinner,
 free_slot=true если просят занять свободный перерыв, day только явно указанный день.
@@ -113,11 +118,18 @@ visit_question duration/after/before/time. Не используй его для
 refine_places — уточнение последнего поиска мест; передавай только изменённые поля.
 closer=true для «поближе». compare_places — сравнить последние найденные места по маршруту,
 option_numbers — номера сравниваемых вариантов, пустой массив означает все показанные.
+«Какое кафе самое удобное по маршруту?» после списка — compare_places, не новый поиск.
+«Добавим его» — choose; number только из показанного списка или recommended_option.
+Не выбирай первый вариант за пользователя, если нет однозначной ссылки.
+Вопросы о дороге за день и программе дня — question, никогда не visit_question.
 Ошибки в слове гостиница не меняют намерение hotel. «Центр» после hotel уточняет район, не запускай поиск мест.
 Даты в ответе на уточнение это parameters. Одинокое «завтра?» означает вопрос.
 Если назван только тип заведения, обязательно запиши kind. Слова «оставь в конце» для focus означают move и end=true.
 «Обратно после» означает ограничение отправления обратно. После 18:00 значит >18:00.
 Короткое продолжение относится к последнему поиску, при уточнении фильтра повтори нужный поиск.
+Для изменения категории, признака или дня текущего поиска используй refine_places с изменёнными полями.
+«Другое, но не дальше» = refine_places, not_farther=true; расстояние считает сервер, не задавай max_distance_km.
+«Проверь вариант 2 на 30 минут» = preview, number=2, duration_minutes=30; это не сохранение.
 destination, origin — города в именительном падеже. days общее число дней, travelers, budget общий в рублях,
 pace relaxed/moderate/packed, interests массив. Для жилья hotel точное имя без слова отель,
 district район или центр, night предел за ночь, stay за весь срок. Для транспорта mode rail/avia/both,
@@ -204,6 +216,10 @@ async def interpret(message, trip, history, state):
         pending=state.get("pending"),
         focus=state.get("focus"),
         place_search=state.get("places"),
+        trip_preferences=state.get("preferences", {}),
+        active_place_tasks=state.get("place_tasks", []),
+        place_options=[dict(number=i, title=p.get("title")) for i, p in enumerate(state.get("options", []), 1)],
+        recommended_option=state.get("recommended_option"),
         discussed_visits=state.get("reference_ids", []),
         previous=[(m.role, clean(m.content)[:200]) for m in history[-4:]],
         message=clean(message),

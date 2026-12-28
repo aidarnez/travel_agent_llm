@@ -270,3 +270,197 @@ async def test_invalid_gap_rolls_back_whole_dialogue_change(monkeypatch):
     )
     response, _ = await dialogue.handle(Session(t), SimpleNamespace(id=1), t, body, [])
     assert "не сохранены" in response.reply and snapshot(t) == original
+
+
+@pytest.mark.asyncio
+async def test_lunch_recommendation_pronoun_and_day_questions_through_dialogue(monkeypatch):
+    from contextlib import asynccontextmanager
+
+    from app.chat_consultation import answer_question
+    from app.routers import chat as api
+
+    t = itinerary()
+    t.meta["brief"]["days"] = 3
+    t.meta["schedule"]["days"].append(
+        dict(
+            day=3,
+            events=[
+                dict(id="third", visit_id=4, kind="place", start=600, end=660, title="Парк третьего дня"),
+            ],
+            unscheduled=[],
+        )
+    )
+    persistence(monkeypatch, t)
+    t.meta["_dialog"] = dict(day=1)
+    candidates = [
+        {**cafe(), "id": "far", "title": "Coffee Like", "lat": 55.85},
+        {**cafe(), "id": "near", "title": "Пельмения"},
+        {**cafe(), "id": "farther", "title": "Numi", "lat": 55.9},
+    ]
+    find = AsyncMock(return_value=(candidates, ""))
+    monkeypatch.setattr(visit_search, "find", find)
+    monkeypatch.setattr(turn.llm, "complete_json", AsyncMock(side_effect=AssertionError("No model expected")))
+    monkeypatch.setattr(dialogue.service, "revision", lambda _: "fresh")
+    monkeypatch.setattr(api, "_lock_active_chat_trip", AsyncMock())
+    monkeypatch.setattr(api, "check_revision", lambda *_: None)
+
+    async def save(session, trip, uid, message, reply, cards, **kwargs):
+        return SimpleNamespace(reply=reply, changed=kwargs.get("changed", False))
+
+    monkeypatch.setattr(api, "_save_consultation", save)
+
+    class Session(MemorySession):
+        @asynccontextmanager
+        async def begin_nested(self):
+            saved = deepcopy(t.__dict__)
+            try:
+                yield
+            except Exception:
+                t.__dict__.clear()
+                t.__dict__.update(saved)
+                raise
+
+    session = Session(t)
+
+    async def ask(message):
+        body = SimpleNamespace(
+            message=message,
+            preview_only=False,
+            option_token=None,
+            parameter_update=False,
+            brief=None,
+            trip_id=1,
+            expected_revision=None,
+            selected_day=None,
+        )
+        response, _ = await dialogue.handle(session, SimpleNamespace(id=1), t, body, [])
+        if response is None:
+            assert dialogue.question(message)
+            result, _ = await answer_question(t, [], message)
+            return result.output.reply
+        return response.reply
+
+    original = {r.id: r.start_time for r in t.items}
+    reply = await ask("Давай выберем заведение для обеда в свободный перерыв")
+    assert "12:00–14:00" in reply and len(t.items) == 3
+    reply = await ask("какое кафе самое удобное по маршруту?")
+    assert "Удобнее вариант 2" in reply and "Пельмения" in reply
+    assert len(t.items) == 3 and find.await_count == 1
+    reply = await ask("давай добавим его в свободное время")
+    assert "Добавил «Пельмения»" in reply
+    added = next(r for r in t.items if r.title == "Пельмения")
+    assert added.data["meal"] == "lunch" and 720 <= added.start_time.hour * 60 + added.start_time.minute < 840
+    assert {r.id: r.start_time for r in t.items if r.id in original} == original
+    # Reproduce a pending clarification left by an older dialogue version.
+    t.meta["_dialog"]["pending_visit_question"] = dict(kind="duration", day=1)
+    reply = await ask("Сколько времени на дорогу в день 1?")
+    assert "День 1" in reply and ("мин в пути" in reply or "переезды не рассчитаны" in reply)
+    assert "pending_visit_question" not in t.meta["_dialog"]
+    reply = await ask("что в третий день?")
+    assert "День 3" in reply and "Не удалось определить посещение" not in reply
+    assert find.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_tied_options_do_not_resolve_pronoun_to_first(monkeypatch):
+    t = itinerary()
+    persistence(monkeypatch, t)
+    candidates = [cafe(), {**cafe(), "id": "second", "title": "Другое кафе"}]
+    monkeypatch.setattr(visit_search, "find", AsyncMock(return_value=(candidates, "")))
+    state = dict(day=1)
+    message = "Давай выберем заведение для обеда в свободный перерыв"
+    intent = await turn.interpret(message, t, [], state)
+    await place_requests.handle(None, t, intent, state, None, message)
+    intent = await turn.interpret("какое кафе самое удобное по маршруту?", t, [], state)
+    reply, _, changed = await place_requests.handle(
+        None, t, intent, state, None, "какое кафе самое удобное по маршруту?"
+    )
+    assert not changed and "нет однозначно лучшего" in reply
+    intent = await turn.interpret("давай добавим его в свободное время", t, [], state)
+    assert intent.number is None
+    reply, _, changed = await place_requests.handle(None, t, intent, state, None, "давай добавим его в свободное время")
+    assert not changed and "номер" in reply and len(t.items) == 3
+
+
+def test_flat_model_meal_search_keeps_slot_constraints():
+    intent = turn.Turn(actions=["places"], kind="кафе", feature="терраса", count=2)
+    result = place_requests.normalize_intent(intent, "Подбери кафе на обед с террасой в свободный перерыв", {})
+    request = result.place_requests[0]
+    assert request.meal == "lunch" and request.free_slot and request.feature == "терраса" and request.count == 2
+
+
+@pytest.mark.asyncio
+async def test_unscoped_free_time_addition_does_not_append_to_evening(monkeypatch):
+    t = itinerary()
+    mutation = AsyncMock(side_effect=AssertionError("Must clarify the slot first"))
+    monkeypatch.setattr(dialogue.route_edit, "apply_operations", mutation)
+    state = dict(last="places", options=[cafe()])
+    reply, changed = await dialogue.place_action(
+        None,
+        t,
+        snapshot(t),
+        turn.Turn(actions=["choose"], number=1),
+        state,
+        1,
+        "давай добавим его в свободное время",
+        [],
+    )
+    assert not changed and "Уточните" in reply
+    mutation.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_coffee_after_dinner_requires_explicit_request_in_real_editor(monkeypatch):
+    from contextlib import asynccontextmanager
+
+    from app.routers import chat as api
+
+    t = itinerary()
+    persistence(monkeypatch, t)
+    t.meta["_dialog"] = dict(
+        last="places", day=1, options=[cafe()], places=turn.Turn(kind="кафе", after="Aile").model_dump()
+    )
+    original = snapshot(t)
+    monkeypatch.setattr(dialogue.service, "revision", lambda _: "fresh")
+    monkeypatch.setattr(api, "_lock_active_chat_trip", AsyncMock())
+    monkeypatch.setattr(api, "check_revision", lambda *_: None)
+
+    async def save(session, trip, uid, message, reply, cards, **kwargs):
+        return SimpleNamespace(reply=reply, changed=kwargs.get("changed", False))
+
+    monkeypatch.setattr(api, "_save_consultation", save)
+
+    class Session(MemorySession):
+        @asynccontextmanager
+        async def begin_nested(self):
+            saved = deepcopy(t.__dict__)
+            try:
+                yield
+            except Exception:
+                t.__dict__.clear()
+                t.__dict__.update(saved)
+                raise
+
+    body = SimpleNamespace(
+        message="Добавь вариант 1",
+        preview_only=False,
+        option_token=None,
+        parameter_update=False,
+        brief=None,
+        trip_id=1,
+        expected_revision=None,
+        selected_day=1,
+    )
+    response, _ = await dialogue.handle(Session(t), SimpleNamespace(id=1), t, body, [])
+    assert not response.changed and "после ужина" in response.reply
+    assert snapshot(t)["items"] == original["items"]
+    monkeypatch.setattr(turn, "interpret", AsyncMock(return_value=turn.Turn(actions=["choose"], number=1)))
+    body.message = "Добавь вариант 1 после ужина"
+    response, _ = await dialogue.handle(Session(t), SimpleNamespace(id=1), t, body, [])
+    assert response.changed and "Добавил" in response.reply
+
+
+def test_flat_meal_normalization_does_not_promote_read_only_actions_to_addition():
+    intent = turn.Turn(actions=["compare_places", "add"], kind="кафе", meal="lunch")
+    result = place_requests.normalize_intent(intent, "Сравни кафе на обед", {})
+    assert result.actions == ["compare_places", "add"] and not result.place_requests

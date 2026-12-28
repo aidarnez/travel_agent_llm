@@ -419,8 +419,13 @@ def needs_search(message):
 
 
 async def answer_question(trip, history, message, *, search_places=False, selected_day=None, place_lookup=None):
-    from app import trip_context
+    from app import trip_answers, trip_context
 
+    if not search_places:
+        state = dict((trip.meta or {}).get("_dialog") or {})
+        for key in ("pending_search", "pending_visit_question", "recommended_option"):
+            state.pop(key, None)
+        trip.meta = {**(trip.meta or {}), "_dialog": state}
     journey_event = re.search(
         r"прил[её]т|прибы|приезжа|обратн|отправл|выл[её]т|"
         r"выезд|заезд|высел|засел",
@@ -440,6 +445,8 @@ async def answer_question(trip, history, message, *, search_places=False, select
     schedule = (trip.meta or {}).get("schedule")
     if resolved_day and schedule:
         schedule = {**schedule, "days": [d for d in schedule.get("days", []) if d["day"] == resolved_day]}
+    if not search_places and (insight := trip_answers.day_answer(schedule, message)):
+        return AgentResult(output=AgentOutput(reply=insight, stage=trip_stage(trip))), []
     if (
         resolved_day
         and not search_places
@@ -466,6 +473,10 @@ async def answer_question(trip, history, message, *, search_places=False, select
         if daytime:
             saved_reply = schedule_answer({"days": daytime}, message)
     if saved_reply is not None:
+        if re.match(r"День \d+\. ", saved_reply):
+            from app.trip_advice import suggest
+
+            saved_reply += suggest(trip, schedule)
         return AgentResult(output=AgentOutput(reply=saved_reply, stage=trip_stage(trip))), []
     settings = get_settings()
     discovery = search_places or (
@@ -474,7 +485,10 @@ async def answer_question(trip, history, message, *, search_places=False, select
     food = discovery and bool(_FOOD.search(message))
     limit = place_limit(message) if discovery else 4
     destination = trip.destination or ((trip.meta or {}).get("brief") or {}).get("destination")
+    from app.trip_advice import preferences
+
     context = {
+        "trip_preferences": preferences(trip),
         "destination": destination,
         "brief": (trip.meta or {}).get("brief", {}),
         "itinerary": [{"day": i.day, "title": i.title} for i in trip.items][:80],
@@ -521,6 +535,9 @@ async def answer_question(trip, history, message, *, search_places=False, select
         " Различай сохранённые факты, оценки времени и рекомендации. Не утверждай, что новое посещение"
         " помещается, без расчёта расписания. При неоднозначном названии уточни место."
         " Если selected_day указан, отвечай только по этому дню, если пользователь не просит всю поездку."
+        " Используй day_metrics для чисел о нагрузке и дороге; не вычисляй новые времена из названий."
+        " active_place_tasks — незавершённые пожелания, а не сохранённые изменения маршрута."
+        " Объясняй рекомендацию конкретными доступными различиями, не приписывай местам качество и цены."
     )
     search_context = str(destination or "")
     if (

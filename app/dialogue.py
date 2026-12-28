@@ -14,6 +14,7 @@ from app import (
     place_requests,
     route_edit,
     route_status,
+    trip_advice,
     trip_context,
     turn,
     visit_conversation,
@@ -35,6 +36,11 @@ def feasibility_question(text):
 
 
 def question(text):
+    from app.chat_consultation import schedule_answer
+    from app.trip_answers import day_question
+
+    if day_question(text) or schedule_answer({"days": []}, text) is not None:
+        return True
     return bool(
         re.match(
             r"^(?:расскажи|покажи план|что по плану|почему|зачем|сколько времени|когда|"
@@ -49,7 +55,7 @@ def applicable(body, trip, state):
     msg = body.message.strip()
     if body.preview_only or body.option_token or body.parameter_update or body.brief:
         return False
-    if place_requests.classify_requests(msg):
+    if trip_advice.preference_command(msg) or place_requests.classify_requests(msg):
         return True
     if visit_conversation.classify(msg, state):
         return True
@@ -97,8 +103,11 @@ def brief_patch(trip, intent, message):
 
 
 async def place_action(session, trip, before, intent, state, day, msg, cards):
+    if re.search(r"свободн\w* (?:врем|перерыв)", msg, re.I):
+        return "Уточните приём пищи и день, например: «Найди кафе на обед в свободный перерыв».", False
     actions = intent.actions
-    explicit_add = bool(re.match(r"\s*(?:пожалуйста[, ]+)?добав(?:ь|ьте)\b", msg, re.I))
+    explicit_add = place_requests.explicit_choice(msg)
+    allow_after_food = visit_preview.explicit_after_food(msg, trip, day) or state.get("allow_after_food", False)
     preview = "preview" in actions or (
         state.get("preview_pending", False) and bool(set(actions) & {"choose", "add"}) and not explicit_add
     )
@@ -133,15 +142,28 @@ async def place_action(session, trip, before, intent, state, day, msg, cards):
         if not (intent.query or intent.kind or "http" in msg):
             return "Какое место или категорию найти?", False
         state.pop("pending_place", None)
+        state.pop("recommended_option", None)
+        state.pop("option_requests", None)
+        state.pop("place_tasks", None)
+        state.pop("request_preview_pending", None)
+        state.pop("pending_visit_question", None)
+        allow_after_food = visit_preview.explicit_after_food(msg, trip, day)
+        state["allow_after_food"] = allow_after_food
         state["places"] = intent.model_dump()
-        found, reason = await visit_search.find(session, trip, intent, day, state.get("seen", []), msg)
+        if actions == ["places"] and not preview and intent.kind and not intent.query:
+            found, reason, estimates, retry_note = await place_requests.shortlist(
+                session, trip, intent, day, state.get("seen", []), msg, allow_after_food=allow_after_food
+            )
+        else:
+            estimates, retry_note = [], ""
+            found, reason = await visit_search.find(session, trip, intent, day, state.get("seen", []), msg)
         state.update(last="places", day=day, options=found)
         state["preview_pending"] = preview
         state["seen"] = (state.get("seen", []) + [visit_search.key(p["title"]) for p in found])[-100:]
         if not found:
             if intent.radius_km < 2.5:
                 reason += f" В радиусе {intent.radius_km:g} км по прямой новых вариантов не найдено."
-            return reason, False
+            return retry_note + reason, False
         if (
             "add" not in actions
             and not preview
@@ -160,7 +182,10 @@ async def place_action(session, trip, before, intent, state, day, msg, cards):
                 if intent.radius_km < 2.5
                 else "Варианты по маршруту. "
             )
-            return heading + " · ".join(f"{i}. {p['title']}" for i, p in enumerate(found, 1)), False
+            lines, best = place_requests.describe(found, estimates)
+            if best:
+                state["recommended_option"] = best
+            return retry_note + heading + "\n".join(lines), False
         selected = found[0]
         cards.extend(found[1:])
     elif "choose" in actions and state.get("last") == "places":
@@ -182,7 +207,10 @@ async def place_action(session, trip, before, intent, state, day, msg, cards):
             "duration_minutes": intent.duration_minutes,
         }
         if preview:
-            result = await asyncio.to_thread(visit_preview.check, trip, before, selected, day, intent.after)
+            result = await asyncio.to_thread(
+                visit_preview.check, trip, before, selected, day, intent.after, allow_after_food=allow_after_food
+            )
+            state.pop("recommended_option", None)
             state.update(last="places", options=[selected], day=day, preview_pending=True)
             cards[:] = [selected]
             return result["reply"], False
@@ -216,6 +244,9 @@ async def place_action(session, trip, before, intent, state, day, msg, cards):
         raise EditError("Не удалось безопасно разместить визит. Сохранил прежний маршрут.")
     focus = op.get("created_id", op.get("item_id"))
     row = next((x for x in saved.items if x.id == focus), None)
+    if selected and op["action"] == "add":
+        events = next((d["events"] for d in saved.meta.get("schedule", {}).get("days", []) if d["day"] == day), [])
+        visit_preview.check_coffee_sequence(events, focus, selected, before["items"], allowed=allow_after_food)
     if row and (
         row.start_time is None
         or intent.end
@@ -229,7 +260,13 @@ async def place_action(session, trip, before, intent, state, day, msg, cards):
     state.update(focus=focus, day=day, last="focus")
     state.pop("preview_pending", None)
     state.pop("pending_place", None)
+    state.pop("recommended_option", None)
+    state.pop("allow_after_food", None)
     if row:
+        if op["action"] == "add":
+            from app.trip_answers import change_receipt
+
+            return change_receipt(saved, before, row), True
         return f"«{row.title}» в программе дня {row.day} в {row.start_time:%H:%M}.", True
     return agent.output.reply, True
 
@@ -246,12 +283,16 @@ async def handle(session, user, trip, body, history):
         return await api._save_consultation(session, trip, user.id, msg, route_status.summary(trip), []), None
     rev = service.revision(trip)
     parse_state = {**state, **({"day": body.selected_day} if body.selected_day else {})}
-    intent = await turn.interpret(msg, trip, history, parse_state)
+    preference = trip_advice.preference_command(msg)
+    intent = turn.Turn(actions=["parameters"]) if preference else await turn.interpret(msg, trip, history, parse_state)
+    intent = place_requests.normalize_intent(intent, msg, state)
     if feasibility_question(msg) or "preview" in intent.actions:
         intent.actions = ["preview"]
     for read_action in ("visit_question", "compare_places", "refine_places"):
         if read_action in intent.actions:
             intent.actions = [read_action]
+            # A read-only turn must never execute a nested add/replace from model output.
+            intent.place_requests = []
             break
     actions = intent.actions
     if state.get("pending") and re.fullmatch(r"[\d\s.\-–а-яё]+", msg, re.I):
@@ -262,7 +303,10 @@ async def handle(session, user, trip, body, history):
             return await api._save_consultation(session, trip, user.id, msg, "Уточните даты и год поездки.", []), None
     if not actions or actions in (["editor"], ["question"]):
         return None, None
-    if re.search(r"^не\s|^почему|^как (?:мне|бы)|^расскажи", msg.strip(), re.I):
+    distance_request = actions == ["refine_places"] and intent.not_farther
+    if not preference and not distance_request and re.search(
+        r"^не\s|^почему|^как (?:мне|бы)|^расскажи", msg.strip(), re.I
+    ):
         return None, None
     if body.trip_id:
         await api._lock_active_chat_trip(session, user.id, trip.id)
@@ -275,6 +319,10 @@ async def handle(session, user, trip, body, history):
         await session.flush()
         return await api._save_consultation(session, trip, user.id, msg, text, cards or [], changed=changed), None
 
+    if preference:
+        note = trip_advice.update(state, preference)
+        trip.meta = {**trip.meta, "_dialog": state}
+        return await reply(note)
     before_id = trip.id
     before = versions.snapshot(trip)
     if state.get("revision") and state["revision"] != rev:
@@ -282,9 +330,10 @@ async def handle(session, user, trip, body, history):
             k in actions for k in ("choose", "move", "remove", "more", "preview", "compare_places", "refine_places")
         ):
             return await reply("Маршрут изменился. Какое место или предложение выбрать сейчас?")
-        state = {}
+        state = {"preferences": state.get("preferences", {})}
     if intent.place_requests or (
-        state.get("option_requests") and set(actions) & {"choose", "preview", "more", "refine_places", "compare_places"}
+        (state.get("option_requests") or state.get("place_tasks"))
+        and set(actions) & {"choose", "preview", "more", "refine_places", "compare_places"}
     ):
         previous_state = deepcopy(state)
         try:
@@ -293,7 +342,13 @@ async def handle(session, user, trip, body, history):
         except (EditError, trip_context.ContextError) as exc:
             trip = await versions.reload_trip(session, before_id)
             state = previous_state
-            return await reply(str(exc) + " Изменения этого запроса не сохранены.")
+            from app.trip_answers import recovery
+
+            return await reply(
+                str(exc)
+                + " Изменения этого запроса не сохранены. "
+                + recovery(getattr(exc, "code", "schedule_conflict"), intent.number)
+            )
         if changed:
             versions.remember(trip, before)
         state["revision"] = service.revision(trip)
