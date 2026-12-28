@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "dialogue_actions.hotel.centre_night_price",
+  "operation": "dialogue_actions",
+  "description": "Граничный разбор: отель + район + предел за ночь в одном сообщении (типизированные поля Turn, не простое действие).",
+  "input": {
+    "message": "Подбери отель в центре Казани на две ночи, не дороже 6000 рублей за ночь.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Новая поездка",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 2
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 0.5,
+    "fields": {
+      "operations": ["dialogue_actions"],
+      "actions": ["hotel"],
+      "night": 6000
+    }
+  },
+  "judge": false
+}

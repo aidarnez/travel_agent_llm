@@ -1,0 +1,112 @@
+/* Remanso map palette and controls, scoped away from global button rules. */
+:root {
+  --rm-pin-sight:#075dd8;
+  --rm-pin-food:#f0a43a;
+  --rm-pin-walk:#26734f;
+  --rm-pin-move:#53666c;
+  --rm-pin-paper:#fff;
+  --rm-map-land:#f3f5f7;
+}
+:root[data-theme="dark"] {--rm-map-land:#202729}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {--rm-map-land:#202729}
+}
+.rm-map {position:relative;width:100%;height:var(--rm-map-height,240px);min-height:112px;overflow:hidden;background:var(--rm-map-land);border-radius:12px;isolation:isolate}
+.rm-mapclip .rm-map {border-radius:0;border-top:1px solid var(--line)}
+.rm-map-canvas {position:absolute;inset:0;width:100%;height:100%;font-family:var(--f-body,system-ui,sans-serif)}
+.rm-map-canvas .maplibregl-canvas {max-width:none;max-height:none}
+.rm-map-status {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px;text-align:center;color:var(--muted);background:var(--surface);font-size:13px;z-index:3;pointer-events:none}
+.rm-map-status[hidden],.rm-map-hint[hidden] {display:none!important}
+.rm-map-error {pointer-events:auto}
+.rm-map-retry {border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer}
+.rm-map-hint {position:absolute;left:8px;top:8px;max-width:calc(100% - 60px);border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);padding:5px 8px;font-size:11px;box-shadow:0 2px 7px #0001;pointer-events:none;z-index:1}
+.rm-map-pin {display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 3px;border:2px solid var(--rm-pin-paper);border-radius:50%;background:var(--rm-pin-sight);color:var(--rm-pin-paper);box-shadow:0 2px 5px #0005;font-family:var(--f-body,system-ui,sans-serif);font-size:11px;font-weight:750;line-height:1}
+.rm-map-pin-food {background:var(--rm-pin-food);color:#382700}
+.rm-map-pin-walk {background:var(--rm-pin-walk)}
+.rm-map-pin-move {background:var(--rm-pin-move)}
+.rm-map-logi {border-radius:6px}
+.rm-map-idea-pin {width:17px;min-width:17px;height:17px;padding:0;cursor:pointer}
+.rm-map .maplibregl-popup-content {color:var(--ink);background:var(--card);border-radius:12px;padding:12px 40px 12px 12px;box-shadow:0 4px 16px #0002;font-family:var(--f-body,system-ui,sans-serif);font-weight:600}
+.rm-map .maplibregl-popup-close-button {--close-size:29px;--close-radius:8px;top:5px;right:5px;font-size:0}
+.rm-map .maplibregl-popup-close-button::before,.rm-map .maplibregl-popup-close-button::after {content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.rm-map .maplibregl-popup-close-button::after {transform:translate(-50%,-50%) rotate(-45deg)}
+.rm-map .maplibregl-popup-anchor-top .maplibregl-popup-tip,.rm-map .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,.rm-map .maplibregl-popup-anchor-top-right .maplibregl-popup-tip {border-bottom-color:var(--card)}
+.rm-map .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,.rm-map .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,.rm-map .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {border-top-color:var(--card)}
+.rm-map .maplibregl-popup-anchor-left .maplibregl-popup-tip {border-right-color:var(--card)}
+.rm-map .maplibregl-popup-anchor-right .maplibregl-popup-tip {border-left-color:var(--card)}
+.rm-map .maplibregl-ctrl-attrib {font-size:10px;line-height:18px;max-width:100%;background:var(--card);color:var(--muted);box-shadow:0 1px 5px #0001}
+.rm-map .maplibregl-ctrl-attrib a {color:var(--ink)}
+/* Keep attribution legible and the info button available in either theme. */
+.rm-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {padding:0;background-color:var(--rm-pin-paper);border:0}
+.rm-map .maplibregl-ctrl-group {background:var(--card);border:1px solid var(--line);border-radius:10px}
+.rm-map .maplibregl-ctrl-group:not(:empty) {box-shadow:0 2px 8px #0002}
+.rm-map .maplibregl-ctrl-group button {width:32px;height:32px;padding:0;margin:0;border-radius:0;color:var(--ink);background:transparent}
+.rm-map .maplibregl-ctrl-group button+button {border-top:1px solid var(--line)}
+.rm-map .maplibregl-ctrl-group button:first-child {border-radius:9px 9px 0 0}
+.rm-map .maplibregl-ctrl-group button:last-child {border-radius:0 0 9px 9px}
+.rm-map .maplibregl-ctrl-group button:hover {background:var(--soft)}
+.rm-map .maplibregl-ctrl-group button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;box-shadow:none}
+.rm-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {position:relative;background-image:none}
+.rm-map .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon::before,.rm-map .maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon::before,.rm-map .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon::after {content:"";position:absolute;top:50%;left:50%;width:12px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%)}
+.rm-map .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon::after {transform:translate(-50%,-50%) rotate(90deg)}
+.rm-map-preview {cursor:pointer}
+.rm-map-note {margin:7px 12px 0;font-size:11px}
+
+/* A regular fixed overlay also works in webviews without native dialog support. */
+.rm-map-overlay {position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:32px;background:#0008;overscroll-behavior:contain}
+.rm-map-fullscreen {position:relative;width:min(1200px,100%);height:min(800px,100%);min-width:0;min-height:0;padding:8px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 20px 70px #0005;overflow:hidden}
+.rm-map-fullscreen>.rm-map {width:100%;height:100%;min-height:0;max-height:none;max-width:none;aspect-ratio:auto;border:0;border-radius:12px}
+@media(max-width:600px) {
+  .rm-map-overlay {padding:16px 12px}
+  .rm-map-fullscreen {padding:6px;border-radius:16px}
+}
+/* Ideas is a clickable map thumbnail. The expanded map has the normal controls. */
+.rm-map-expand-label {display:none}
+.ideas-map .rm-map-snippet {cursor:pointer}
+.ideas-map .rm-map-snippet .maplibregl-canvas-container,
+.ideas-map .rm-map-snippet .maplibregl-canvas-container * {pointer-events:none}
+.ideas-map .rm-map-snippet .maplibregl-ctrl-top-right .maplibregl-ctrl-group:not(.rm-map-expand-control) {display:none}
+.ideas-map .rm-map-snippet .rm-map-expand-control button {display:flex;align-items:center;gap:4px;width:auto;padding:0 8px 0 1px;font-size:11px;font-weight:650;white-space:nowrap}
+.ideas-map .rm-map-snippet .rm-map-expand-control .maplibregl-ctrl-icon {width:32px;flex:none}
+.ideas-map .rm-map-snippet .rm-map-expand-label {display:inline}
+.rm-map .maplibregl-ctrl-group button:only-child {border-radius:9px}
+.rm-map .maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon::before,.rm-map .maplibregl-ctrl-shrink .maplibregl-ctrl-icon::before {content:"";position:absolute;inset:7px;background:currentColor;mask:var(--rm-fullscreen-icon) center/contain no-repeat}
+.rm-map .maplibregl-ctrl-fullscreen {--rm-fullscreen-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5'/%3E%3C/svg%3E")}
+.rm-map .maplibregl-ctrl-shrink {--rm-fullscreen-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h5V3m13 5h-5V3M8 21v-5H3m18 0h-5v5'/%3E%3C/svg%3E")}
+
+/* Hotel options are independent points, not a travel route. */
+.rm-map .rm-map-hotel-pin {cursor:pointer;border-radius:16px;height:28px;padding:0 8px;color:#075dd8;background:#fff;border:1.5px solid #075dd8;font-size:11px;white-space:nowrap;box-shadow:0 2px 7px #0004}
+.rm-map .rm-map-hotel-pin.featured {color:#fff;background:#075dd8;border-color:#fff;z-index:2}
+.rm-map .rm-map-hotel-pin.saved {color:#fff;background:#26734f;border-color:#fff;z-index:3}
+.rm-map .rm-map-hotel-pin:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+
+/* Leaflet uses the same pins, fullscreen host and palette as MapLibre. */
+.rm-map-canvas.leaflet-container{font-family:var(--f-body);background:var(--rm-map-land);isolation:isolate}
+.rm-map .leaflet-tile canvas,.rm-map .leaflet-tile img{width:100%;height:100%;display:block;max-width:none;outline:none!important;opacity:1}
+.rm-map .atlas-anchor .rm-map-pin{position:absolute;top:0;left:0;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;font-size:12px}
+.rm-map .atlas-anchor .rm-map-logi{background:#233a55;color:#fff}
+.rm-map .atlas-anchor .rm-map-logi.rm-map-pin-food{background:#a83c59}
+.rm-map .leaflet-control-attribution{font-size:10px;line-height:16px;background:var(--card);color:var(--muted)}
+.rm-map .leaflet-control-attribution a{color:inherit}
+.rm-map .leaflet-control-zoom{border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 2px 6px #0001}
+.rm-map .leaflet-control-zoom a{color:var(--ink);background:var(--card);width:32px;height:32px;font-size:20px;border-color:var(--line)}
+.rm-map .leaflet-control .maplibregl-ctrl-icon{display:block;width:100%;height:100%;position:relative}
+.rm-map .leaflet-popup-content-wrapper,.rm-map .leaflet-popup-tip{background:var(--card);color:var(--ink)}
+.rm-map .leaflet-popup-content{font-size:15px}
+.rm-map-snippet .leaflet-container{cursor:zoom-in}
+.rm-map-snippet .leaflet-control-zoom{display:none}
+.rm-map-snippet .leaflet-control button.maplibregl-ctrl-fullscreen{display:flex;align-items:center;width:auto;height:32px;padding:0 10px 0 0;gap:0;font:600 13px var(--f-body)}
+.rm-map-snippet .leaflet-control button.maplibregl-ctrl-fullscreen .rm-map-expand-label{display:block;white-space:nowrap}
+.rm-map-snippet .leaflet-control button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{width:31px}
+.rm-map .leaflet-container .leaflet-marker-icon{background:transparent}
+.rm-map .atlas-expanded .leaflet-control-zoom{display:block}
+.rm-map .atlas-anchor .atlas-symbol svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rm-map .atlas-anchor .atlas-symbol{padding:0;width:25px;height:25px;border-radius:8px}
+.rm-map .leaflet-container:not(.atlas-expanded) .atlas-anchor .atlas-dot{font-size:0;min-width:9px;width:9px;height:9px;min-height:0;padding:0;z-index:-1;box-shadow:none;border-width:1.5px}
+.rm-map .leaflet-container .rm-map-expand-control button{border:0;cursor:pointer}
+.rm-map .atlas-expanded .maplibregl-ctrl-shrink .maplibregl-ctrl-icon{width:32px;height:32px}
+.rm-map .atlas-expanded .rm-map-expand-label{display:none}
+.rm-map .rm-map-hotel-pin.atlas-compact:not(:hover,:focus-visible){width:14px;min-width:14px;height:14px;min-height:0;padding:0;overflow:hidden;font-size:0;color:#fff;background:#075dd8;border:2px solid #fff;box-shadow:0 1px 5px #172e5840}
+.rm-map .maplibregl-marker.rm-map-hotel-pin:is(:hover,:focus-visible),.rm-map .atlas-anchor:focus-within{z-index:5000!important}
+.rm-map .atlas-name:not([hidden]){position:absolute;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;pointer-events:none;overflow:hidden;text-overflow:ellipsis;width:124px;white-space:normal;line-height:15px;font-size:13px;font-weight:650;color:var(--ink);text-shadow:0 1px 2px var(--card),1px 0 1px var(--card),-1px 0 1px var(--card),0 -1px 2px var(--card)}
+.rm-map .atlas-anchor .atlas-dot{pointer-events:auto}

@@ -1,0 +1,5 @@
+{
+  "tool": "create_checkout_link",
+  "description": "Ссылка на оформление в Туту. {product_type} и {offer_id} подставляются из аргументов вызова (checkout_ref предложения).",
+  "structured": {"checkout_url": "https://www.tutu.ru/checkout/{product_type}/{offer_id}?utm_source=remanso"}
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "course_plan.timing.early_departure",
+  "operation": "course_plan",
+  "description": "Ранний отъезд (21–23 июня) 13:30 с запасом 60 мин → последний день заканчивается в 12:30; все пункты и длительности внутри окна (V11).",
+  "input": {
+    "message": "Уезжаем 23 июня в 13:30, нужен запас час до поезда. Собери маршрут с коротким последним днём.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Казань, ранний отъезд",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 3,
+        "travelers": 2,
+        "pace": "relaxed",
+        "start_date": "2030-06-21",
+        "origin": "Москва",
+        "notes": "без ужина, не больше 4 мест в день, проверь часы работы"
+      },
+      "meta": {
+        "hybrid": {
+          "tickets": {
+            "outbound": {
+              "mode": "other",
+              "time": 540,
+              "buffer": 45
+            },
+            "return": {
+              "mode": "other",
+              "time": 810,
+              "buffer": 60
+            }
+          }
+        }
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "plan_days": 3,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7a",
+      "V7b",
+      "V7c",
+      "V8",
+      "V10",
+      "V11"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b"
+    ],
+    "max_calls": 24,
+    "max_cost_rub": 4,
+    "fields": {
+      "operations": [
+        "hybrid_concept",
+        "hybrid_days",
+        "hybrid_web"
+      ]
+    },
+    "arrival_departure": true
+  },
+  "judge": true
+}

@@ -1,0 +1,306 @@
+/* Remanso • shared wayfinding components */
+@font-face{font-family:"Source Sans 3";font-weight:200 900;font-display:swap;src:url(vendor/source-sans-3/source-sans-3-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;font-display:swap;src:url(vendor/source-sans-3/source-sans-3-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+html:root{--caution:#946000;--warning-bg:#fff3d6;--negative:#b52d35;--hover-blue:#0648af;--heart:#b52d35}
+html:root[data-theme=dark]{--caution:#ffd58b;--warning-bg:#493619;--negative:#ffafb4;--hover-blue:#a8cdff}
+@media(prefers-color-scheme:dark){html:root:not([data-theme=light]){--caution:#ffd58b;--warning-bg:#493619;--negative:#ffafb4;--hover-blue:#a8cdff}}
+body,#app,#app :is(input,textarea,select,button,.sub,.label){font-family:var(--f-body);font-variant-numeric:tabular-nums}
+#app :is(.panel,.btn,.tf-form-control,.daytabs button,.chip,.desktop-nav-btn,.theme-toggle,.sheet .field input,.make-place,.preview-road,.preview-hotel){border-radius:10px}
+#app .panel{border-radius:14px}
+#app :is(.btn,.tf-form-control,.chip){font-size:15px}
+#app .btn.sm{font-size:14px}
+#app .btn:not(.ghost,.tf-agent-action,.route-delete,.danger):not(:disabled){background:var(--primary);color:var(--primary-ink);border-color:transparent}
+#app .btn.ghost{color:var(--primary);background:var(--card);border:1px solid var(--line)}
+#app .btn.ghost.route-delete{color:var(--negative)}
+#app :is(.btn,.chip,.desktop-nav-btn):disabled{cursor:default;opacity:.54}
+#app :is(input,textarea,select):focus-visible{outline-offset:1px}
+#app .label{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+#app .sub{font-size:14px;line-height:1.4}
+#app :is(.pill.wait,.make-alert,.rt-alert){color:var(--caution);background:var(--warning-bg);border-color:transparent}
+#app .pill.ok{background:var(--ok-soft);color:var(--ok)}
+#app .pill{font-size:13px;border-radius:6px}
+#app .tf-agent-action{border-color:transparent}
+#app :is(.desktop-new-trip,.desktop-avatar,.ws-agent-fab){background:var(--primary);color:var(--primary-ink);border:none}
+#app .desktop-nav-btn:not(.desktop-new-trip){background:var(--card);font-size:15px}
+#app .desktop-brand{width:38px;height:38px}
+.desktop-name{font-size:25px;letter-spacing:-.04em;margin-left:-6px}
+#app .desktop-trip-actions{border-left:1px solid var(--line);padding-left:16px}
+#app #tabs button[aria-current=page]{color:var(--primary);background:var(--soft)}
+html.desk #app #desktopTabsHost #tabs button{border-radius:9px;min-height:42px;font-size:16px;font-weight:600;gap:7px}
+html.desk #app #desktopTabsHost #tabs button[aria-current=page]{box-shadow:inset 0 -3px var(--primary)}
+html.desk #app .ws-content.page-only{max-width:1440px;padding-inline:clamp(24px,2.4vw,36px)!important}
+#app :is(.planner,.make-new) img{outline:1px solid #0001;outline-offset:-1px}
+#app .planner .seg{background:var(--line);border-radius:10px;padding:4px}
+#app .planner .seg button{border-radius:7px;font-size:15px;min-height:36px}
+#app .planner .seg button[aria-selected=true]{background:var(--card);color:var(--primary)}
+#app .planner .chip[aria-pressed=true],#app .draft-interests .chip[aria-pressed=true]{color:var(--primary);border-color:var(--primary);background:var(--soft)}
+#app .daytabs button{font-size:14px;text-align:left;border-radius:9px;min-width:88px;border-color:var(--line)}
+#app .daytabs button b{font-size:16px}
+#app .daytabs button[aria-selected=true]{background:var(--soft);color:var(--primary);box-shadow:inset 0 -3px var(--primary);border-color:transparent}
+#app .planner .daytabs{scrollbar-width:thin}
+#app .planner :is(.route-v,.ws-ideas)>.h,#app .planner .route-v>div:first-child>.h,#app .planner .ws-ideas h2.h{font-size:30px!important;line-height:1.12}
+#app .planner .ws-ideas .spot .sb h3{font-size:18px}
+#app .ws-ideas .ex-meta{font-size:14px}
+#app .ws-ideas .sp-tag{border-radius:6px;font-size:13px}
+#app .ws-ideas .pl-add{background:var(--soft);border-color:transparent}
+#app .make-new .make-tabs{background:none;border:0;padding:0;gap:0;position:relative}
+#app .make-new .make-tabs button{border-radius:0;color:var(--muted);background:none;position:relative;flex-direction:column;font-size:15px;gap:6px;padding:4px;line-height:1.1}
+.make-new .make-tabs button i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:16px;background:var(--card);font-style:normal}
+#app .make-new .make-tabs button[aria-pressed=true]{color:var(--primary)}
+.make-new .make-tabs button[aria-pressed=true] i,.make-new .make-tabs button:has(~ [aria-pressed=true]) i{background:var(--primary);color:var(--primary-ink);border-color:transparent}
+.make-new .make-tabs button:not(:last-child):after{content:"";position:absolute;top:18px;left:calc(50% + 24px);width:calc(100% - 48px);background:var(--line);height:2px}
+.make-new .make-tabs button:has(~ [aria-pressed=true]):after{background:var(--primary)}
+#app .make-new .ws-field-caption{font-size:14px}
+#app .make-new :is(.tf-form-control,input,.tf-form-control span){font-size:16px}
+#app .make-form h1{font-size:30px}
+#app .make-form .tf-create{font-size:16px}
+#app .make-form :is(.tf-form-control,.tf-geo-input){background:var(--card)}
+#app .make-new .tf-featured{gap:22px}
+#app .intro-cover{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:clamp(310px,38vh,410px);padding:clamp(20px,2.2vw,36px)}
+#app .intro-cover:after{background:linear-gradient(90deg,var(--card) 2%,color-mix(in srgb,var(--card) 96%,transparent) 28%,transparent 84%)}
+#app .intro-cover>img{width:76%;left:auto;right:0;object-position:55% 60%;object-fit:cover;height:100%}
+#app .intro-cover small{color:white;background:#12243db3;border-radius:4px;padding:3px 7px;font-size:12px}
+#app .intro-copy{max-width:66%}
+#app .intro-copy h2{font-size:clamp(36px,3.55vw,52px);margin:0 0 16px;line-height:1.08;letter-spacing:-.035em}
+#app .intro-copy p{font-size:18px;line-height:1.4;max-width:375px;text-shadow:none;text-wrap:pretty;color:var(--ink)}
+#app .intro-copy .btn+.btn{background:var(--card);color:var(--primary);border-color:var(--line)}
+.intro-examples{grid-row:2}
+#app .intro-examples h3{font-size:21px}
+#app .intro-city{background:#234875;color:white;isolation:isolate;position:relative;overflow:hidden;padding:15px;min-height:125px;align-items:end;border-radius:12px;font-size:19px;border:0}
+#app .intro-city span,#app .intro-city:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#app .intro-city:after{content:"";background:linear-gradient(0deg,#071931da,transparent 90%)}
+#app .intro-city img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+#app .intro-city>svg{color:white;flex:none}
+#app .intro-features>div{background:transparent;padding:4px 8px;border:0;grid-template-columns:32px 1fr;gap:5px 10px;align-items:center}
+#app .intro-features span{width:32px;height:32px;margin:0}
+#app .intro-features p{grid-column:2;font-size:15px}
+#app .make-place .make-caption b{font-size:17px}
+#app .make-place .make-caption small{font-size:14px}
+#app .planner.trip-overview{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) minmax(310px,29%);gap:22px;align-items:start}
+.wf-main,.wf-side,.wf-actions{display:grid;gap:18px;align-items:start;min-width:0}
+.wf-side .panel{display:grid;gap:14px;padding:21px;min-width:0}
+.wf-side h2,.wf-side p{margin:0}
+.wf-side h2,.wf-tags,.trip-overview .pl-heading p{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wf-side h2{font-size:21px}
+.wf-side h2 svg,.trip-overview .pl-heading svg{color:var(--primary)}
+.wf-sum{font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.wf-sum+.sub{margin-top:-10px}
+.wf-budget{display:grid;gap:8px;font-size:15px}
+.wf-budget progress{width:100%;height:9px;accent-color:var(--ok)}
+.wf-budget .over{color:var(--negative)}
+.wf-chart{display:grid;gap:18px;padding:8px 0}
+.wf-chart>div:first-child{width:min(166px,64%);aspect-ratio:1;justify-self:center;background:conic-gradient(#397be5 var(--share),#8063c7 0);border-radius:50%;mask:radial-gradient(circle,transparent 49%,black 50%)}
+.wf-price{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:16px;padding:6px 0}
+.wf-price i{width:10px;height:10px;border-radius:3px;background:#397be5}
+.wf-price.stay i{background:#8063c7}
+.wf-insights button{font:inherit;text-align:left;background:var(--warning-bg);color:var(--caution);border:0;min-height:44px;padding:9px 14px;cursor:pointer;border-radius:8px}
+.wf-insights p{line-height:1.5;color:var(--muted)}
+.wf-insights b{white-space:nowrap;color:var(--ink)}
+#app .trip-overview .pl-cover{background:var(--card);color:var(--ink);padding:16px;align-items:center;justify-content:start;gap:20px;min-height:0;border:1px solid var(--line);border-radius:14px;flex-wrap:nowrap}
+#app .trip-overview .pl-cover:before{display:none}
+#app .trip-overview .pl-cover>img{position:static;width:27%;height:158px;object-fit:cover;border-radius:10px}
+#app .trip-overview .pl-heading h1{font-size:clamp(28px,2.6vw,36px);margin:4px 0 10px}
+#app .trip-overview .pl-caption{color:var(--muted);font-size:15px}
+.wf-actions{margin-left:auto;gap:8px;flex:none}
+.wf-tags{gap:6px;margin-top:12px}
+.wf-tags span{font-size:14px;border-radius:6px;padding:4px 9px;background:var(--bg);color:var(--muted)}
+#app .trip-overview .overview-bookings{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+#app .overview-booking{padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#app .overview-booking header b{font-size:20px}
+#app .overview-booking .tb-ic{color:var(--primary);display:grid;place-items:center}
+#app .overview-booking .tb-row{width:100%;align-items:start;gap:6px;padding:10px 0 0}
+#app .overview-booking .tb-m b{font-size:16px;line-height:1.25}
+#app .overview-booking .tb-r b{font-size:17px}
+#app .overview-booking .tb-r{flex-wrap:wrap}
+#app .overview-booking .tb-m .sub{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.wf-days{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+.wf-days>div:only-child{grid-column:1/-1}
+#app .ov-day{width:100%;border:0;border-radius:9px;padding:12px;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+#app .ov-day i{grid-column:2;grid-row:1/3}
+#app .ov-day span{overflow-wrap:anywhere;line-height:1.35}
+#app .ov-day:first-child{background:var(--soft)}
+#app .ov-day b{color:var(--primary);font-size:17px}
+#app .ov-days{min-width:0;padding:18px}
+#app .ov-days .label{font-size:16px}
+@media(hover:hover){
+ #app .btn:not(.ghost,.tf-agent-action,.danger):not(:disabled):hover{background:var(--hover-blue)}
+ #app :is(.btn.ghost,.ov-day,.desktop-nav-btn:not(.desktop-new-trip)):hover{background:var(--soft);border-color:var(--primary)}
+ #app .intro-city:hover img{transform:scale(1.05)}
+}
+@media(max-width:1290px){.desktop-name{display:none}#app .desktop-trip-actions{padding-left:0;border:0}html.desk #app #desktopTabsHost #tabs button{padding-inline:9px;font-size:15px}}
+@media(max-width:1099px){
+ #app .planner.trip-overview{grid-template-columns:1fr}
+ .wf-side{grid-template-columns:1fr 1fr}
+ #app .intro-copy{max-width:82%}
+ #app .intro-copy .btn+.btn{display:none}
+ #app .intro-features>div{display:block}
+ #app .intro-features span{margin-bottom:8px}
+ #app .intro-city{font-size:16px;padding:10px}
+}
+@media(max-width:760px){
+ #app .planner.trip-overview{grid-template-columns:minmax(0,1fr);gap:14px}
+ .wf-main{display:contents}
+ .wf-side,.wf-days,#app .trip-overview .overview-bookings{grid-template-columns:minmax(0,1fr);gap:12px}
+ .wf-side{grid-row:2}
+ .wf-side .panel,#app .ov-days{padding:16px}
+ #app .trip-overview .pl-cover{display:block;background:linear-gradient(140deg,#224995,#4674a8);color:#fff;padding:22px 16px 16px}
+ #app .trip-overview .pl-cover>img{position:absolute;width:100%;height:100%;border-radius:0}
+ #app .trip-overview .pl-cover:before{display:block;background:linear-gradient(100deg,#071931e6,#172b464d)}
+ #app .trip-overview .pl-caption,.trip-overview .pl-heading svg{color:white}
+ .wf-actions{display:flex;flex-wrap:wrap;margin-top:18px}
+ .wf-chart{gap:10px;padding:0}
+ .wf-chart>div:first-child{width:100%;height:10px;border-radius:6px;mask:none;background:linear-gradient(90deg,#397be5 var(--share),#8063c7 0)}
+ .wf-sum{font-size:30px}
+ .wf-money .btn{width:100%}
+ #app .make-new .make-tabs button{font-size:12px;align-self:start;padding:4px 0;overflow-wrap:anywhere}
+ #app .make-new .make-tabs button i{width:27px;height:27px;font-size:14px}
+ #app .make-new .make-tabs button:after{top:17px;left:calc(50% + 16px);width:calc(100% - 32px)}
+ #app .make-new .tf-featured{gap:18px}
+ #app .intro-copy{max-width:none}
+ #app .intro-cover{padding:20px 16px 150px;min-height:0}
+ #app .intro-cover>img{top:auto;bottom:0;height:68%;width:100%}
+ #app .intro-cover:after{background:linear-gradient(180deg,var(--card) 32%,color-mix(in srgb,var(--card) 90%,transparent) 52%,transparent 80%)}
+ #app .intro-copy h2{font-size:34px}
+ #app .intro-copy p{font-size:16px;max-width:none}
+ #app .intro-copy .btn{font-size:16px;width:100%}
+ .intro-examples>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .intro-city{font-size:14px;padding:8px;min-height:108px;overflow-wrap:anywhere}
+ #app .intro-city>svg{display:none}
+ #app .intro-features>div{display:grid}
+ #app .intro-features span{grid-row:span 2}
+ #app .make-place .make-caption b{font-size:16px}
+ #app .make-place .make-caption small{font-size:13px}
+ #app .make-new .tf-form-actions .btn{min-height:46px}
+ #app .btn:not(.sm){min-height:46px}
+ #app .planner .seg button{font-size:14px}
+ #app .planner .route-v>div:first-child>.h{font-size:24px!important}
+ #app .planner .daytabs button{font-size:13px;min-width:76px}
+ html:not(.desk) #app #tabs button{font-size:clamp(10px,3vw,12px);padding-inline:1px}
+}
+@media(prefers-reduced-motion:reduce){#app *{scroll-behavior:auto!important;transition:none!important}}
+
+/* The same time column anchors transfers, breaks, bookings and visits. */
+#app .wf-map-toggle{display:none}
+#app .planner .rt-layout .sched{--clock:62px;--gutter:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px}
+#app .planner .sched :is(.rt-line,.wf-stop){padding:12px 0;gap:var(--gutter);border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;box-shadow:none}
+#app .planner .sched :is(.rt-line,.wf-stop)>time{width:var(--clock);font:700 18px/1.2 var(--f-body);position:relative;align-self:start;display:grid;gap:3px;white-space:normal;overflow-wrap:anywhere}
+#app .planner .sched :is(.rt-line,.wf-stop)>time small{color:var(--muted);font-size:14px;font-weight:400}
+#app .planner .sched :is(.rt-line,.wf-stop)>time:after{content:"";position:absolute;top:7px;right:0;width:8px;height:8px;background:var(--primary);border-radius:50%}
+#app .planner .sched .rt-leg>time:after{width:5px;height:5px;right:2px;background:var(--muted)}
+#app .planner .sched .rt-info strong{font-size:17px}
+#app .planner .sched .rt-info small{font-size:14px}
+#app .planner .sched .rt-leg{padding:7px 0;color:var(--muted)}
+#app .planner .sched .rt-leg :is(time,strong){font-size:14px;font-weight:500}
+#app .planner .sched .wf-stop{display:grid;grid-template-columns:var(--clock) minmax(0,1fr) clamp(104px,10vw,148px);align-items:start;position:relative;overflow:visible}
+#app .planner .sched .wf-stop>.img{height:auto;min-height:0;aspect-ratio:4/3;width:100%;border-radius:10px;overflow:hidden;grid-column:3;grid-row:1;align-self:center}
+#app .wf-stop .bs-time{display:none}
+#app .wf-stop .bs-n{top:6px;left:6px;width:24px;height:24px}
+#app .planner .sched .wf-stop .bs-body{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:0;min-width:0;overflow-wrap:anywhere}
+#app .planner .sched .wf-stop .bs-body h3{grid-row:1;padding-right:44px}
+#app .planner .sched .wf-stop .bs-body p:not(.visit-address){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app .planner .sched .wf-stop .route-card-top{position:relative}
+#app .planner .sched .wf-stop .route-card-top button{position:absolute;right:0;bottom:2px}
+#app .planner .sched .wf-stop .label{font-size:14px}
+#app .planner .sched .wf-stop .ctl{padding:0;border:0;margin:0;align-items:center;gap:4px}
+#app .planner .sched .wf-stop .ctl .btn{border:none;background:none;min-width:40px}
+#app .planner .sched>h3{margin:12px 0;font-size:17px;color:var(--caution)}
+#app .planner .rt-alert{padding:12px 16px;gap:6px}
+#app .planner .rt-alert p{color:var(--caution);margin:0;display:block}
+#app .planner .maphead b{line-height:1.24}
+#app .planner .maphead .stats span{font-size:14px}
+#app .planner .maphead .label{font-size:15px}
+#app .planner.page-only .rt-layout .route-detail-preview>.rm-map{height:clamp(290px,49vh,540px)}
+@media(min-width:1350px){
+ #app .make-board.planner .rt-layout{grid-template-columns:minmax(0,1fr) minmax(330px,37%);gap:14px}
+ #app .make-board .rt-layout .route-detail-preview{grid-area:1/2;position:sticky;top:0;display:flex;flex-direction:column}
+ #app .make-board .rt-layout .route-detail-preview>.rm-map{height:40vh}
+ #app .make-board .rt-layout .route-detail-preview .maphead{display:grid;gap:12px}
+ #app .make-board .rt-layout .wf-stop{grid-template-columns:var(--clock) minmax(0,1fr) 108px}
+ #app .make-board .rt-layout .sched{--gutter:10px}
+}
+@media(max-width:1099px){
+ #app .planner .rt-layout .route-detail-preview{display:flex;flex-direction:column}
+ #app .planner .rt-layout .route-detail-preview>.rm-map{width:100%;height:265px}
+ #app .wf-map-toggle{display:flex}
+ #app .route-detail-preview .wf-map-toggle[aria-expanded=false]~*{display:none}
+}
+@media(max-width:760px){
+ #app .planner .rt-layout .sched{--clock:53px;--gutter:9px;padding:0 10px}
+ #app .planner .sched .wf-stop{grid-template-columns:var(--clock) minmax(0,1fr) min(24%,100px)}
+ #app .planner .sched .wf-stop .bs-body{grid-column:2/-1;min-height:112px}
+ #app .planner .sched .wf-stop>.img{grid-column:3;align-self:start;z-index:1}
+ #app .planner .sched .wf-stop .bs-body>:not(.ctl){margin-right:32%}
+ #app .planner .sched .wf-stop .bs-body h3{padding:0;font-size:16px;line-height:1.24}
+ #app .planner .sched .wf-stop .bs-body p:not(.visit-address){display:none}
+ #app .planner .sched .wf-stop .route-card-top{position:static}
+ #app .planner .sched .wf-stop .route-card-top button{left:4px;right:auto;bottom:14px;min-width:40px;min-height:40px}
+ #app .planner .sched .wf-stop .ctl{margin-top:5px}
+ #app .planner .sched :is(.rt-line,.wf-stop)>time{font-size:16px}
+ #app .planner .sched .rt-leg>time{font-size:13px}
+ #app .planner .sched .rt-info strong{font-size:16px}
+ #app .planner .sched .rt-info small{font-size:13px}
+ #app .planner .rt-layout .route-detail-preview{gap:8px;padding:12px}
+ #app .planner .rt-alert .sub{font-size:13px}
+ #app .planner .route-v{gap:12px}
+ #app .planner .maphead .stats span{font-size:13px}
+}
+
+#app .ws-agent{background:var(--primary);color:var(--primary-ink);border:0;box-shadow:0 3px 12px #19438723}
+#app .booking-ticket .t-top b svg{color:var(--primary);vertical-align:middle;margin-right:5px}
+#app .booking-head h2.h,#app .planner .booking-head .h{font-size:28px!important}
+#app .trip-overview .overview-booking{gap:10px}
+#app .trip-overview .pl-cover>img{z-index:0}
+#app .intro-copy p{max-width:340px}
+#app .intro-cover:after{background:linear-gradient(90deg,var(--card) 6%,color-mix(in srgb,var(--card) 94%,transparent) 34%,transparent 84%)}
+@media(max-width:760px){
+ #app .trip-overview .pl-cover>img{z-index:-2}
+ #app .intro-cover:after{background:linear-gradient(180deg,var(--card) 30%,color-mix(in srgb,var(--card) 90%,transparent) 52%,transparent 80%)}
+ #app .trip-overview .pl-cover .btn{width:auto;flex:auto;padding-inline:9px}
+ #app .wf-actions{gap:6px}
+ #app .make-new .make-tabs button span{font-size:clamp(10px,2.9vw,13px)}
+ #app .make-new .make-tabs button{align-self:stretch;justify-content:start}
+ #app .planner .rt-alert p{margin:0}
+}
+
+
+.wf-preview-cost{display:grid;gap:8px;font-size:16px;background:var(--soft);border-radius:12px;padding:18px;margin-block:16px}
+.wf-preview-cost div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wf-preview-cost b{font-size:21px}
+.wf-preview-cost .over{color:var(--negative)}
+#app .draft-review .make-line b{font-size:18px}
+#app .draft-review .make-line small{font-size:15px}
+#app .make-new:has(.draft-review) .draft-tools{display:none}
+#app .make-new .make-tabs button{overflow:clip}
+#app .make-new .make-tabs button:not(:last-child):after{width:calc(50% - 24px)}
+#app .make-new .make-tabs button:not(:first-child):before{content:"";position:absolute;top:18px;right:calc(50% + 24px);width:calc(50% - 24px);height:2px;background:var(--line)}
+#app .make-new .make-tabs button:is([aria-pressed=true],:has(~ [aria-pressed=true])):before{background:var(--primary)}
+@media(max-width:760px){
+ #app .make-new .make-tabs button:not(:first-child):before{right:calc(50% + 16px);width:calc(50% - 16px);top:17px}
+ #app .make-new .make-tabs button:not(:last-child):after{width:calc(50% - 16px)}
+}
+
+
+/* Keep mobile chat in the navigation so it cannot cover a route action. */
+html:not(.desk) #app .mobile-top #wsAgent{position:static;flex:none;width:40px;height:40px;border-radius:10px;box-shadow:none}
+#app .mobile-top #wsAgent svg{width:22px;height:22px}
+html:not(.desk) #app .mobile-top:has(#wsAgent:not([hidden])) #mobileDetailsToggle{display:none}
+html:not(.desk) #app .mobile-top:has(#wsAgent:not([hidden])) #mobileTripTitle:after{content:" ⌄";color:var(--primary)}
+#app:has(.mobile-top #wsAgent:not([hidden])) .planner .booking-head .booking-chat{display:none}
+#app .trip-overview .pl-cover .btn.ghost{color:var(--primary);background:var(--card)}
+@media(max-width:410px){
+ html:not(.desk) #app .mobile-top:has(#wsAgent:not([hidden])) .logo{display:none}
+}
+@media(min-width:761px) and (max-width:1099px){
+ #app .intro-cover:after{background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--card) 90%,transparent) 46%,transparent 100%)}
+ #app .intro-copy{max-width:75%}
+ #app .intro-copy p{font-size:16px}
+}
+@media(min-width:761px) and (max-width:980px){
+ #app .make-board .make-scroll .route-v>.daytabs,#app .make-board .make-scroll .route-v>.seg{grid-column:1/-1}
+}
+
+
+.wf-stay-photo{display:block;width:100%;height:92px;object-fit:cover;border-radius:8px;margin:6px 0}
+#app .wf-days .rm-map{overflow:hidden}
+#app .planner .chip[data-bf-act=fit]{white-space:normal;max-width:100%;height:auto;padding:8px 12px}
+#app .planner .sched .rt-info :is(strong,small){overflow-wrap:anywhere}

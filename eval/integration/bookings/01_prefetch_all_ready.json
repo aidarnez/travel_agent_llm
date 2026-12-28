@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "bookings.prefetch_all_ready",
+  "tutu": true,
+  "description": "Анкета (POST /chat/prepare: Москва → Казань, 3 дня, 2 человека, поезд) запускает prefetch: поезда туда и обратно и отели ищутся в фоне на шаге анкеты (3 вызова MCP). Первый booking-search берёт все три секции из кэша — ready, варианты и search_key, без новых вызовов; цены и время — ровно из ответа Туту.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2, "transport": "поезд"}}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва", "departure_date": "2030-06-14", "passengers": 2}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань", "departure_date": "2030-06-16"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань", "check_in": "2030-06-14", "check_out": "2030-06-16", "adults": 2}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 201, "mcp_requests": {"search_rail": 2, "search_hotels": 1}, "cache": {"hits": 0, "misses": 3},
+                 "json": {"destination": "Казань", "end_date": "2030-06-16"}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0},
+                 "json": {"outbound.preliminary": false, "outbound.result.direction": "outbound",
+                          "outbound.result.items.1.id": "r-out-2", "outbound.result.items.1.number": "024А «Татарстан»",
+                          "outbound.result.items.1.price_total": 8400, "outbound.result.items.1.departure_at": "2030-06-14T08:10:00",
+                          "outbound.result.items.1.details": "плацкарт от 2 600 ₽, купе от 4 200 ₽",
+                          "return.result.items.0.id": "r-ret-1", "return.result.items.0.price_total": 6200,
+                          "hotel.result.city": "Казань", "hotel.result.nights": 2, "hotel.result.items.1.id": "h-102",
+                          "hotel.result.items.1.price_total": 15800, "hotel.result.items.2.id": "h-103",
+                          "hotel.result.items.0.photos": ["https://img.tutu.ru/hotels/h-101/1.jpg"],
+                          "hotel.search_dates": {"start_date": "2030-06-14", "end_date": "2030-06-16"}}}
+    }
+  ],
+  "expect_events": {"trip_created": 1},
+  "regression": null
+}

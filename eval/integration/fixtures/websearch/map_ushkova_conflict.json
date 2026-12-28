@@ -1,0 +1,41 @@
+{
+ "_comment": "Веб-поиск координат для «Дом Ушковой», Казань: два источника дают разные точки (~2.6 км) внутри города — конфликт, координаты записывать нельзя (status=conflicting_coordinates). Модель в content уверенно называет одну из точек — это не доказательство.",
+ "status": 200,
+ "body": {
+  "id": "gen-eval-map-ushkova-0001",
+  "object": "chat.completion",
+  "created": 1796000000,
+  "model": "qwen/qwen3.8-flash",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"results\": [{\"id\": \"0\", \"name\": \"Дом Ушковой\", \"aliases\": [], \"lat\": 55.791, \"lon\": 49.1214, \"source_urls\": [\"https://kazan-guide.example/places/dom-ushkovoy\"]}]}"
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 530,
+   "completion_tokens": 92,
+   "total_tokens": 622,
+   "cost_rub": 0.4412,
+   "server_tool_use": {"web_search_requests": 1},
+   "plugins": {
+    "web": {
+     "pipeline": {
+      "results": [
+       {"title": "Дом Ушковой — Казань",
+        "url": "https://kazan-guide.example/places/dom-ushkovoy",
+        "snippet": "Дом Ушковой (Национальная библиотека Республики Татарстан), Кремлёвская ул., 33. Координаты: 55.791000, 49.121400."},
+       {"title": "Дом Ушковой: история особняка",
+        "url": "https://tatar-history.example/articles/dom-ushkovoy",
+        "snippet": "Особняк Дом Ушковой построен в 1908 году. Местоположение: широта 55.776500, долгота 49.142300."}
+      ]
+     }
+    }
+   }
+  }
+ }
+}

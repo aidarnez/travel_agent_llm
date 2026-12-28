@@ -1,0 +1,4 @@
+{
+  "description": "Инструмент MCP вернул ошибку (result.isError=true): поставщик недоступен. Продукт поднимает TutuError.",
+  "result": {"isError": true, "content": [{"type": "text", "text": "Поставщик временно недоступен, повторите позже"}]}
+}

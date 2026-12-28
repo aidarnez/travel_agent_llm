@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "bookings.empty_section_avia",
+  "tutu": true,
+  "description": "«Самолёт или поезд» — поиск идёт и в авиа, и в ж/д (4 вызова билетов + отели). Туда: самолёты есть, поездов нет → ready (только рейсы, цена авиа — уже за двоих). Обратно: пусто и в авиа, и в ж/д → empty (не error). Отели — ready. Пустая выдача одной секции не трогает остальные.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2, "transport": "самолёт или поезд"}}},
+      "mcp": [
+        {"tool": "search_avia", "args": {"origin": "Москва", "departure_date": "2030-06-14", "adults": 2}, "fixture": "avia_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Москва", "departure_date": "2030-06-14"}, "fixture": "empty_offers.json"},
+        {"tool": "search_avia", "args": {"origin": "Казань", "departure_date": "2030-06-16"}, "fixture": "empty_offers.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань", "departure_date": "2030-06-16"}, "fixture": "empty_offers.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань", "check_in": "2030-06-14"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 201, "mcp_requests": {"search_avia": 2, "search_rail": 2, "search_hotels": 1}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "empty"}, "mcp_requests": 0,
+                 "json_len": {"outbound.result.items": 2, "return.result.items": 0, "hotel.result.items": 3},
+                 "json": {"outbound.result.items.0.id": "a-out-1", "outbound.result.items.0.mode": "avia",
+                          "outbound.result.items.0.price_total": 14800, "outbound.result.items.0.carrier": "Аэрофлот",
+                          "outbound.result.items.0.details": "тариф «Эконом Лайт», без багажа",
+                          "outbound.result.items.1.transfers": 1, "outbound.result.items.1.number": "DP 6113, DP 6114",
+                          "return.result.direction": "return", "return.result.origin": "Казань"}}
+    }
+  ],
+  "regression": null
+}

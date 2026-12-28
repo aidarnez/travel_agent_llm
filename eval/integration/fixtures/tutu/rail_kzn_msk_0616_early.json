@@ -1,0 +1,53 @@
+{
+  "tool": "search_rail",
+  "description": "Поезд Казань → Москва 2030-06-16: ранний дневной отъезд 13:00 (курс: V11 early_departure, буфер 45 минут → последний пункт заканчивается до 12:15).",
+  "text": {
+    "offers": [
+      {
+        "offer_id": "r-early-1",
+        "carriers": [
+          "ФПК"
+        ],
+        "legs": [
+          {
+            "from": "Казань-Пасс.",
+            "to": "Москва Казанская",
+            "segments": [
+              {
+                "voyage_no": "7001Г",
+                "vehicle_meta": {
+                  "name": "Ласточка"
+                }
+              }
+            ]
+          }
+        ],
+        "departure_at": "2030-06-16T13:00:00",
+        "arrival_at": "2030-06-16T23:30:00",
+        "duration_min": 630,
+        "segments_count": 1,
+        "price": {
+          "amount": 3100,
+          "currency": "RUB"
+        },
+        "price_party": {
+          "amount": 6200,
+          "currency": "RUB"
+        },
+        "fares": {
+          "seat_categories": {
+            "SEDENTARY": {
+              "price_from": 3100
+            }
+          }
+        },
+        "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2060615&nnst2=2000000&date=16.06.2030",
+        "checkout_ref": {
+          "product_type": "rail",
+          "offer_id": "r-early-1",
+          "passengers": 2
+        }
+      }
+    ]
+  }
+}

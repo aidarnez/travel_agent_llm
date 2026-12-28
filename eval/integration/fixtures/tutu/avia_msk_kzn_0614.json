@@ -1,0 +1,23 @@
+{
+  "tool": "search_avia",
+  "description": "Рейсы Москва → Казань на 2030-06-14, 2 взрослых: два предложения; цена авиа — уже за всех пассажиров.",
+  "structured": {
+    "offers": [
+      {"offer_id": "a-out-1", "carriers": ["Аэрофлот"],
+       "legs": [{"from": "SVO", "to": "KZN", "segments": [{"voyage_no": "SU 1190"}]}],
+       "departure_at": "2030-06-14T09:05:00", "arrival_at": "2030-06-14T10:45:00", "duration_min": 100, "segments_count": 1,
+       "price": {"amount": 14800, "currency": "RUB"},
+       "variants": [{"price": {"amount": 14800}, "conditions": {"fare_family": "Эконом Лайт", "baggage": {"pieces": 0}, "refundable": false}},
+                    {"price": {"amount": 18600}, "conditions": {"fare_family": "Эконом Стандарт", "baggage": {"kg": 23}, "refundable": true}}],
+       "search_results_url": "https://avia.tutu.ru/offers/?route=MOW-KZN&date=14.06.2030",
+       "checkout_ref": {"product_type": "avia", "offer_id": "a-out-1", "adults": 2}},
+      {"offer_id": "a-out-2", "carriers": ["Победа"],
+       "legs": [{"from": "VKO", "to": "KZN", "segments": [{"voyage_no": "DP 6113"}, {"voyage_no": "DP 6114"}]}],
+       "departure_at": "2030-06-14T15:30:00", "arrival_at": "2030-06-14T19:10:00", "duration_min": 220, "segments_count": 2,
+       "price": {"amount": 7800, "currency": "RUB"},
+       "variants": [{"price": {"amount": 7800}, "conditions": {"baggage": {"kg": 10}}}],
+       "search_results_url": "https://avia.tutu.ru/offers/?route=MOW-KZN&date=14.06.2030",
+       "checkout_ref": {"product_type": "avia", "offer_id": "a-out-2", "adults": 2}}
+    ]
+  }
+}

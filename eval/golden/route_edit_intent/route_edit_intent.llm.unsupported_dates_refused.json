@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "route_edit_intent.llm.unsupported_dates_refused",
+  "operation": "route_edit_intent",
+  "description": "Граничный route_edit_intent: перенос дат/билеты — вне возможностей правки маршрута; модель отвечает supported=false, маршрут остаётся прежним.",
+  "input": {
+    "message": "Перенеси поездку на следующую неделю из-за билетов.",
+    "history": [],
+    "trip": {
+      "stage": "planned",
+      "title": "Казань на 2 дня",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 2,
+        "start_date": "2030-06-14"
+      },
+      "meta": {
+        "stage": "planned",
+        "timezone": "Europe/Moscow",
+        "day_titles": {"1": "Кремль и центр", "2": "Кул-Шариф"}
+      },
+      "items": [
+        {"id": 1, "day": 1, "position": 0, "kind": "place", "title": "Казанский кремль",
+         "start_time": "10:00", "lat": 55.7985, "lon": 49.1055, "location_name": "Кремль",
+         "data": {"duration_min": 60, "hybrid_role": "museum"}},
+        {"id": 2, "day": 1, "position": 1, "kind": "place", "title": "Улица Баумана",
+         "start_time": "12:00", "lat": 55.7905, "lon": 49.1205, "location_name": "Улица Баумана",
+         "data": {"duration_min": 60, "hybrid_role": "walk"}}
+      ]
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 0.5,
+    "fields": {
+      "operations": ["route_edit_intent"],
+      "changed": false
+    }
+  },
+  "judge": false
+}

@@ -1,0 +1,32 @@
+# Секреты: только .env.example в репозитории
+.env
+.env.*
+!.env.example
+
+# Python / инструменты
+__pycache__/
+*.pyc
+.venv*/
+venv/
+.wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Редакторы
+.idea/
+.vscode/
+
+# Артефакты прогонов
+logs/
+eval/runs/
+eval/.cache/
+
+# Рабочие брифы задач — не часть репозитория (спека и дизайн — docs/llm-metrics-spec.md, docs/design/)
+docs/tasks/
+
+.perf-logs/
+.DS_Store

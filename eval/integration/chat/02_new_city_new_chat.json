@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "id": "chat.new_city_new_chat",
+  "description": "Новый город в новом чате (trip_id=null) создаёт отдельную поездку; первая поездка и её маршрут не тронуты.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Составь маршрут по Казани на 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "история"
+            ]
+          }
+        }
+      ],
+      "save": {
+        "kazan_id": "trip.id"
+      },
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {
+          "status": "planned",
+          "destination": "Казань",
+          "days": [
+            1,
+            2
+          ]
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Составь маршрут по Санкт-Петербургу на 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Санкт-Петербург",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "культура"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "trip": {
+          "status": "planned",
+          "destination": "Санкт-Петербург",
+          "days": [
+            1,
+            2
+          ]
+        },
+        "db": {
+          "trips": 2,
+          "trip_items": 24,
+          "chat_messages": 4
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Санкт-Петербург на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "20",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "21",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "22",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "32"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "23",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "24",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "25",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "33"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips"
+      },
+      "expect": {
+        "status": 200,
+        "len": 2
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{kazan_id}"
+      },
+      "expect": {
+        "status": 200,
+        "trip": {
+          "destination": "Казань",
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/chat/history?trip_id={kazan_id}"
+      },
+      "expect": {
+        "status": 200,
+        "roles": [
+          "user",
+          "assistant"
+        ]
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 2,
+    "trip_planned": 2
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "items": 12,
+      "expected_days": 2,
+      "geo_coverage": 1.0
+    },
+    {
+      "first": true,
+      "days": 2,
+      "items": 12,
+      "expected_days": 2,
+      "geo_coverage": 1.0
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

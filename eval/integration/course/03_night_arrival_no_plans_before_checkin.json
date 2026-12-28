@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "id": "course.night_arrival_no_plans_before_checkin",
+  "course": true,
+  "tutu": true,
+  "env": {
+    "TUTU_ENABLED": "true"
+  },
+  "description": "Ночной приезд 02:00 (буфер 45 мин → окно дня 1 с 02:45): ни один пункт не начинается раньше приезда, все пункты и их длительность внутри окон дней; V11 проходит.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat/prepare",
+        "json": {
+          "brief": {
+            "destination": "Казань",
+            "days": 3,
+            "start_date": "2030-06-14",
+            "origin": "Москва",
+            "travelers": 2,
+            "transport": "поезд",
+            "pace": "relaxed"
+          }
+        }
+      },
+      "mcp": [
+        {
+          "tool": "search_rail",
+          "args": {
+            "origin": "Москва"
+          },
+          "fixture": "rail_msk_kzn_0614_night.json"
+        },
+        {
+          "tool": "search_rail",
+          "args": {
+            "origin": "Казань"
+          },
+          "fixture": "rail_kzn_msk_0616.json"
+        },
+        {
+          "tool": "search_hotels",
+          "args": {
+            "city_name": "Казань"
+          },
+          "fixture": "hotels_kazan_0614.json"
+        }
+      ],
+      "expect": {
+        "status": 201,
+        "mcp_requests": 3
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/booking-search",
+        "json": {}
+      },
+      "expect": {
+        "status": 200,
+        "mcp_requests": 0,
+        "sections": {
+          "hotel": "ready",
+          "outbound": "ready",
+          "return": "ready"
+        }
+      },
+      "save": {
+        "hotel_key": "hotel.key",
+        "out_key": "outbound.key",
+        "ret_key": "return.key"
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "outbound",
+          "item_id": "r-night-1",
+          "search_key": "{out_key}"
+        }
+      },
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-night-1"
+          },
+          "fixture": "checkout_ok.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 1
+        },
+        "choice_in_meta": {
+          "outbound": "r-night-1"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "return",
+          "item_id": "r-ret-1",
+          "search_key": "{ret_key}"
+        }
+      },
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-ret-1"
+          },
+          "fixture": "checkout_ok.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 1
+        },
+        "choice_in_meta": {
+          "return": "r-ret-1"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Пересобери маршрут с учётом билетов",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ],
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 3 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "День 1",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "День 2",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "День 3",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_3",
+          "response": {
+            "days": [
+              {
+                "day": 3,
+                "visits": [
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "32",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "enrich",
+          "response": {
+            "days": []
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "arrival_departure": {
+          "bounds": [
+            [
+              165,
+              1440
+            ],
+            [
+              0,
+              1440
+            ],
+            [
+              0,
+              1015
+            ]
+          ]
+        },
+        "trip": {
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "items": 14,
+          "geo_min": 0.8
+        },
+        "json": {
+          "trip.meta.hybrid.tickets.outbound.time": 120,
+          "trip.meta.hybrid.tickets.outbound.buffer": 45,
+          "trip.meta.hybrid.tickets.return.time": 1060,
+          "trip.meta.brief.start_date": "2030-06-14"
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_planned": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V11"
+  ],
+  "sources": {
+    "catalog": true
+  },
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 3,
+      "expected_days": 3,
+      "items": 14,
+      "geo_coverage_min": 0.8,
+      "route_source": "hybrid_agent"
+    }
+  ]
+}

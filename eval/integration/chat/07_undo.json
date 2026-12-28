@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "id": "chat.undo_restores_previous_plan",
+  "description": "Undo: пересборка через /chat запоминает предыдущую версию (workspace_versions), POST /trips/{id}/undo её восстанавливает; второй undo — 409 (версии больше нет). Закрепляет: undo после пересборки из чата возвращает пункты и заголовок; метка первого маршрута не снимается.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Составь маршрут по Казани на 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "история"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "trip": {
+          "title": "Казань",
+          "items": 12,
+          "days": [
+            1,
+            2
+          ],
+          "titles": [
+            "Кафе «Тёплый хлеб»",
+            "Сквер «Речной»",
+            "Ресторан «Кама»",
+            "Сквер «Тихий»",
+            "Сквер «Липовый»",
+            "Ресторан «Волга»",
+            "Кафе «Уголок»",
+            "Сквер «Часовой»",
+            "Ресторан «Север»",
+            "Сквер «Садовый»",
+            "Сквер «Кленовый»",
+            "Ресторан «Заря»"
+          ]
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ],
+      "save": {
+        "v1_first_id": "trip.items.0.id"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/undo"
+      },
+      "expect": {
+        "status": 409,
+        "detail_contains": "Предыдущая версия недоступна"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Пересобери маршрут: второй день — за город",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "trip": {
+          "title": "Казань",
+          "items": 12,
+          "days": [
+            1,
+            2
+          ],
+          "titles": [
+            "Кафе «Уголок»",
+            "Сквер «Часовой»",
+            "Ресторан «Восток»",
+            "Сквер «Садовый»",
+            "Сквер «Кленовый»",
+            "Ресторан «Заря»",
+            "Кафе «Тёплый хлеб»",
+            "Музей «Городских историй»",
+            "Ресторан «Кама»",
+            "Сквер «Тополиный»",
+            "Ресторан «Маяк»",
+            "Сквер «Берёзовый»"
+          ]
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "32",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "33",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "7",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ],
+      "save": {
+        "v2_first_id": "trip.items.0.id"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/undo"
+      },
+      "expect": {
+        "status": 200,
+        "trip": {
+          "title": "Казань",
+          "status": "planned",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12,
+          "titles": [
+            "Кафе «Тёплый хлеб»",
+            "Сквер «Речной»",
+            "Ресторан «Кама»",
+            "Сквер «Тихий»",
+            "Сквер «Липовый»",
+            "Ресторан «Волга»",
+            "Кафе «Уголок»",
+            "Сквер «Часовой»",
+            "Ресторан «Север»",
+            "Сквер «Садовый»",
+            "Сквер «Кленовый»",
+            "Ресторан «Заря»"
+          ]
+        },
+        "json": {
+          "items.0.id": "{v1_first_id}"
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 12,
+          "chat_messages": 4
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/undo"
+      },
+      "expect": {
+        "status": 409
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "trip": {
+          "title": "Казань",
+          "titles": [
+            "Кафе «Тёплый хлеб»",
+            "Сквер «Речной»",
+            "Ресторан «Кама»",
+            "Сквер «Тихий»",
+            "Сквер «Липовый»",
+            "Ресторан «Волга»",
+            "Кафе «Уголок»",
+            "Сквер «Часовой»",
+            "Ресторан «Север»",
+            "Сквер «Садовый»",
+            "Сквер «Кленовый»",
+            "Ресторан «Заря»"
+          ],
+          "items": 12
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 2
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2,
+      "items": 12,
+      "geo_coverage": 1.0
+    },
+    {
+      "first": false,
+      "days": 2,
+      "expected_days": 2,
+      "items": 12,
+      "geo_coverage": 1.0
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

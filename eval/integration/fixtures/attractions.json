@@ -1,0 +1,473 @@
+{
+ "_comment": "Каталог public.attractions для набора routes. id = <slug>_<NNN>, rank = порядок в списке города. Названия и координаты реальные (округлены), описания короткие.",
+ "cities": {
+  "Казань": {
+   "slug": "kazan",
+   "places": [
+    {
+     "name": "Казанский кремль",
+     "category": "Архитектура",
+     "latitude": 55.7986,
+     "longitude": 49.1063,
+     "description": "Белокаменная крепость XVI века, объект ЮНЕСКО.",
+     "source_url": "https://ru.wikipedia.org/wiki/Казанский_кремль"
+    },
+    {
+     "name": "Мечеть Кул-Шариф",
+     "category": "Храм",
+     "latitude": 55.7983,
+     "longitude": 49.105,
+     "description": "Главная соборная мечеть Татарстана на территории кремля.",
+     "source_url": "https://ru.wikipedia.org/wiki/Кул-Шариф"
+    },
+    {
+     "name": "Национальный музей Республики Татарстан",
+     "category": "Музей",
+     "latitude": 55.796,
+     "longitude": 49.1093,
+     "description": "Крупнейший музей республики напротив кремля.",
+     "source_url": "https://ru.wikipedia.org/wiki/Национальный_музей_Республики_Татарстан"
+    },
+    {
+     "name": "Улица Баумана",
+     "category": "Улица",
+     "latitude": 55.7906,
+     "longitude": 49.1147,
+     "description": "Главная пешеходная улица Казани.",
+     "source_url": "https://ru.wikipedia.org/wiki/Улица_Баумана_(Казань)"
+    },
+    {
+     "name": "Старо-Татарская слобода",
+     "category": "Улица",
+     "latitude": 55.7808,
+     "longitude": 49.117,
+     "description": "Исторический татарский квартал с мечетями и купеческими домами.",
+     "source_url": "https://ru.wikipedia.org/wiki/Старо-Татарская_слобода"
+    },
+    {
+     "name": "Чаша (Центр семьи «Казан»)",
+     "category": "Смотровая площадка",
+     "latitude": 55.813,
+     "longitude": 49.1077,
+     "description": "Здание-чаша на берегу Казанки со смотровой площадкой.",
+     "source_url": "https://ru.wikipedia.org/wiki/Центр_семьи_«Казан»"
+    },
+    {
+     "name": "Озеро Кабан",
+     "category": "Природа",
+     "latitude": 55.7769,
+     "longitude": 49.1222,
+     "description": "Система озёр в центре города с набережной.",
+     "source_url": "https://ru.wikipedia.org/wiki/Кабан_(озеро)"
+    },
+    {
+     "name": "Дворец земледельцев",
+     "category": "Архитектура",
+     "latitude": 55.8008,
+     "longitude": 49.1048,
+     "description": "Здание министерства сельского хозяйства с бронзовым деревом.",
+     "source_url": "https://ru.wikipedia.org/wiki/Дворец_земледельцев"
+    },
+    {
+     "name": "Петропавловский собор",
+     "category": "Храм",
+     "latitude": 55.7928,
+     "longitude": 49.1146,
+     "description": "Барочный собор начала XVIII века.",
+     "source_url": "https://ru.wikipedia.org/wiki/Петропавловский_собор_(Казань)"
+    },
+    {
+     "name": "Мечеть Марджани",
+     "category": "Храм",
+     "latitude": 55.7788,
+     "longitude": 49.1153,
+     "description": "Старейшая сохранившаяся мечеть Казани.",
+     "source_url": "https://ru.wikipedia.org/wiki/Мечеть_Марджани"
+    },
+    {
+     "name": "Театр оперы и балета имени Мусы Джалиля",
+     "category": "Театр",
+     "latitude": 55.7878,
+     "longitude": 49.1224,
+     "description": "Главный музыкальный театр Татарстана.",
+     "source_url": "https://ru.wikipedia.org/wiki/Татарский_театр_оперы_и_балета"
+    },
+    {
+     "name": "Музей социалистического быта",
+     "category": "Музей",
+     "latitude": 55.7914,
+     "longitude": 49.1175,
+     "description": "Частный музей советской повседневности.",
+     "source_url": "https://ru.wikipedia.org/wiki/Музей_социалистического_быта"
+    },
+    {
+     "name": "Главное здание Казанского университета",
+     "category": "Архитектура",
+     "latitude": 55.7904,
+     "longitude": 49.1214,
+     "description": "Классицистический ансамбль университета.",
+     "source_url": "https://ru.wikipedia.org/wiki/Казанский_университет"
+    },
+    {
+     "name": "Кремлёвская набережная",
+     "category": "Улица",
+     "latitude": 55.8031,
+     "longitude": 49.1028,
+     "description": "Набережная Казанки у стен кремля.",
+     "source_url": "https://ru.wikipedia.org/wiki/Кремлёвская_набережная_(Казань)"
+    },
+    {
+     "name": "Центр «Эрмитаж-Казань»",
+     "category": "Музей",
+     "latitude": 55.799,
+     "longitude": 49.1056,
+     "description": "Выставочный центр Государственного Эрмитажа в кремле.",
+     "source_url": "https://ru.wikipedia.org/wiki/Эрмитаж-Казань"
+    },
+    {
+     "name": "Казанский цирк",
+     "category": "Театр",
+     "latitude": 55.8002,
+     "longitude": 49.1137,
+     "description": "Здание цирка в форме летающей тарелки.",
+     "source_url": "https://ru.wikipedia.org/wiki/Казанский_государственный_цирк"
+    },
+    {
+     "name": "Парк Горького",
+     "category": "Парк",
+     "latitude": 55.7901,
+     "longitude": 49.144,
+     "description": "Старейший городской парк Казани.",
+     "source_url": "https://ru.wikipedia.org/wiki/Парк_Горького_(Казань)"
+    },
+    {
+     "name": "Галерея современного искусства",
+     "category": "Музей",
+     "latitude": 55.7957,
+     "longitude": 49.1146,
+     "description": "Галерея ГМИИ РТ на улице Карла Маркса.",
+     "source_url": "https://ru.wikipedia.org/wiki/ГМИИ_РТ"
+    },
+    {
+     "name": "Богоявленская колокольня",
+     "category": "Архитектура",
+     "latitude": 55.7895,
+     "longitude": 49.1167,
+     "description": "Самая высокая колокольня Казани на улице Баумана.",
+     "source_url": "https://ru.wikipedia.org/wiki/Богоявленский_собор_(Казань)"
+    },
+    {
+     "name": "Музей-квартира Мусы Джалиля",
+     "category": "Музей",
+     "latitude": 55.7835,
+     "longitude": 49.1129,
+     "description": "Мемориальный музей поэта.",
+     "source_url": "https://ru.wikipedia.org/wiki/Музей-квартира_Мусы_Джалиля"
+    },
+    {
+     "name": "Парк Тысячелетия",
+     "category": "Парк",
+     "latitude": 55.7772,
+     "longitude": 49.1275,
+     "description": "Парк у озера Нижний Кабан.",
+     "source_url": "https://ru.wikipedia.org/wiki/Парк_Тысячелетия_Казани"
+    },
+    {
+     "name": "Дом-музей Василия Аксёнова",
+     "category": "Музей",
+     "latitude": 55.7937,
+     "longitude": 49.1376,
+     "description": "Литературный музей писателя на улице Карла Маркса.",
+     "source_url": "https://ru.wikipedia.org/wiki/Дом-музей_Василия_Аксёнова"
+    },
+    {
+     "name": "Музей Е. А. Боратынского",
+     "category": "Музей",
+     "latitude": 55.7925,
+     "longitude": 49.1335,
+     "description": "Усадьба Боратынских, литературный музей.",
+     "source_url": "https://ru.wikipedia.org/wiki/Музей_Е._А._Боратынского"
+    }
+   ]
+  },
+  "Елабуга": {
+   "slug": "elabuga",
+   "places": [
+    {
+     "name": "Елабужское городище",
+     "category": "Архитектура",
+     "latitude": 55.7735,
+     "longitude": 52.07,
+     "description": "Остатки булгарской крепости с башней над Камой.",
+     "source_url": "https://ru.wikipedia.org/wiki/Елабужское_городище"
+    },
+    {
+     "name": "Дом-музей И. И. Шишкина",
+     "category": "Музей",
+     "latitude": 55.7598,
+     "longitude": 52.0563,
+     "description": "Дом, где вырос художник Иван Шишкин.",
+     "source_url": "https://ru.wikipedia.org/wiki/Дом-музей_И._И._Шишкина"
+    },
+    {
+     "name": "Мемориальный комплекс Марины Цветаевой",
+     "category": "Музей",
+     "latitude": 55.7568,
+     "longitude": 52.05,
+     "description": "Литературный музей и дом памяти поэтессы.",
+     "source_url": "https://ru.wikipedia.org/wiki/Мемориальный_комплекс_Марины_Цветаевой"
+    },
+    {
+     "name": "Спасский собор",
+     "category": "Храм",
+     "latitude": 55.7591,
+     "longitude": 52.0614,
+     "description": "Собор XIX века в центре старой Елабуги.",
+     "source_url": "https://ru.wikipedia.org/wiki/Спасский_собор_(Елабуга)"
+    },
+    {
+     "name": "Музей уездной медицины имени В. М. Бехтерева",
+     "category": "Музей",
+     "latitude": 55.7609,
+     "longitude": 52.0587,
+     "description": "Музей в здании уездной больницы.",
+     "source_url": "https://ru.wikipedia.org/wiki/Музей_уездной_медицины"
+    },
+    {
+     "name": "Музей-усадьба Н. А. Дуровой",
+     "category": "Музей",
+     "latitude": 55.7597,
+     "longitude": 52.0546,
+     "description": "Усадьба кавалерист-девицы Надежды Дуровой.",
+     "source_url": "https://ru.wikipedia.org/wiki/Дурова,_Надежда_Андреевна"
+    },
+    {
+     "name": "Шишкинские пруды",
+     "category": "Парк",
+     "latitude": 55.7572,
+     "longitude": 52.0604,
+     "description": "Парк с прудами в центре города.",
+     "source_url": "https://ru.wikipedia.org/wiki/Елабуга"
+    },
+    {
+     "name": "Музей истории города Елабуги",
+     "category": "Музей",
+     "latitude": 55.7589,
+     "longitude": 52.0581,
+     "description": "Экспозиция в купеческом особняке.",
+     "source_url": "https://ru.wikipedia.org/wiki/Елабужский_музей-заповедник"
+    },
+    {
+     "name": "Покровская церковь",
+     "category": "Храм",
+     "latitude": 55.7524,
+     "longitude": 52.0434,
+     "description": "Каменная церковь начала XIX века.",
+     "source_url": "https://ru.wikipedia.org/wiki/Покровская_церковь_(Елабуга)"
+    },
+    {
+     "name": "Торговая площадь",
+     "category": "Улица",
+     "latitude": 55.7588,
+     "longitude": 52.0566,
+     "description": "Историческая площадь купеческой Елабуги.",
+     "source_url": "https://ru.wikipedia.org/wiki/Елабуга"
+    }
+   ]
+  },
+  "Санкт-Петербург": {
+   "slug": "spb",
+   "places": [
+    {
+     "name": "Государственный Эрмитаж",
+     "category": "Музей",
+     "latitude": 59.9398,
+     "longitude": 30.3146,
+     "description": "Один из крупнейших художественных музеев мира.",
+     "source_url": "https://ru.wikipedia.org/wiki/Государственный_Эрмитаж"
+    },
+    {
+     "name": "Исаакиевский собор",
+     "category": "Храм",
+     "latitude": 59.9341,
+     "longitude": 30.3061,
+     "description": "Крупнейший православный храм города с колоннадой.",
+     "source_url": "https://ru.wikipedia.org/wiki/Исаакиевский_собор"
+    },
+    {
+     "name": "Петропавловская крепость",
+     "category": "Архитектура",
+     "latitude": 59.95,
+     "longitude": 30.3166,
+     "description": "Крепость на Заячьем острове.",
+     "source_url": "https://ru.wikipedia.org/wiki/Петропавловская_крепость"
+    },
+    {
+     "name": "Спас на Крови",
+     "category": "Храм",
+     "latitude": 59.94,
+     "longitude": 30.3289,
+     "description": "Храм Воскресения Христова на канале Грибоедова.",
+     "source_url": "https://ru.wikipedia.org/wiki/Храм_Спаса_на_Крови"
+    },
+    {
+     "name": "Русский музей",
+     "category": "Музей",
+     "latitude": 59.9387,
+     "longitude": 30.3322,
+     "description": "Крупнейшее собрание русского искусства.",
+     "source_url": "https://ru.wikipedia.org/wiki/Государственный_Русский_музей"
+    },
+    {
+     "name": "Казанский собор",
+     "category": "Храм",
+     "latitude": 59.9343,
+     "longitude": 30.3248,
+     "description": "Собор с полукруглой колоннадой на Невском проспекте.",
+     "source_url": "https://ru.wikipedia.org/wiki/Казанский_собор_(Санкт-Петербург)"
+    },
+    {
+     "name": "Летний сад",
+     "category": "Парк",
+     "latitude": 59.9446,
+     "longitude": 30.3366,
+     "description": "Регулярный сад петровской эпохи.",
+     "source_url": "https://ru.wikipedia.org/wiki/Летний_сад"
+    },
+    {
+     "name": "Невский проспект",
+     "category": "Улица",
+     "latitude": 59.9343,
+     "longitude": 30.3351,
+     "description": "Главная улица Петербурга.",
+     "source_url": "https://ru.wikipedia.org/wiki/Невский_проспект"
+    },
+    {
+     "name": "Кунсткамера",
+     "category": "Музей",
+     "latitude": 59.9415,
+     "longitude": 30.3046,
+     "description": "Первый музей России на Университетской набережной.",
+     "source_url": "https://ru.wikipedia.org/wiki/Кунсткамера"
+    },
+    {
+     "name": "Мариинский театр",
+     "category": "Театр",
+     "latitude": 59.9257,
+     "longitude": 30.2963,
+     "description": "Театр оперы и балета.",
+     "source_url": "https://ru.wikipedia.org/wiki/Мариинский_театр"
+    },
+    {
+     "name": "Дворцовая площадь",
+     "category": "Улица",
+     "latitude": 59.939,
+     "longitude": 30.3157,
+     "description": "Главная площадь города с Александровской колонной.",
+     "source_url": "https://ru.wikipedia.org/wiki/Дворцовая_площадь"
+    },
+    {
+     "name": "Новая Голландия",
+     "category": "Парк",
+     "latitude": 59.9293,
+     "longitude": 30.2896,
+     "description": "Остров-парк в историческом центре.",
+     "source_url": "https://ru.wikipedia.org/wiki/Новая_Голландия"
+    },
+    {
+     "name": "Смольный собор",
+     "category": "Храм",
+     "latitude": 59.9489,
+     "longitude": 30.3961,
+     "description": "Барочный собор Смольного монастыря.",
+     "source_url": "https://ru.wikipedia.org/wiki/Смольный_собор"
+    },
+    {
+     "name": "Михайловский замок",
+     "category": "Музей",
+     "latitude": 59.9398,
+     "longitude": 30.3376,
+     "description": "Резиденция Павла I, ныне филиал Русского музея.",
+     "source_url": "https://ru.wikipedia.org/wiki/Михайловский_замок"
+    },
+    {
+     "name": "Таврический сад",
+     "category": "Парк",
+     "latitude": 59.9455,
+     "longitude": 30.3696,
+     "description": "Пейзажный парк в центре города.",
+     "source_url": "https://ru.wikipedia.org/wiki/Таврический_сад"
+    },
+    {
+     "name": "Юсуповский дворец",
+     "category": "Музей",
+     "latitude": 59.9294,
+     "longitude": 30.3019,
+     "description": "Дворец на набережной Мойки с богатыми интерьерами.",
+     "source_url": "https://ru.wikipedia.org/wiki/Юсуповский_дворец_(Санкт-Петербург)"
+    }
+   ]
+  },
+  "Выборг": {
+   "slug": "vyborg",
+   "places": [
+    {
+     "name": "Выборгский замок",
+     "category": "Архитектура",
+     "latitude": 60.7146,
+     "longitude": 28.7289,
+     "description": "Шведский замок XIII века на острове.",
+     "source_url": "https://ru.wikipedia.org/wiki/Выборгский_замок"
+    },
+    {
+     "name": "Часовая башня",
+     "category": "Архитектура",
+     "latitude": 60.7133,
+     "longitude": 28.7339,
+     "description": "Башня бывшего кафедрального собора, смотровая площадка.",
+     "source_url": "https://ru.wikipedia.org/wiki/Часовая_башня_(Выборг)"
+    },
+    {
+     "name": "Круглая башня",
+     "category": "Архитектура",
+     "latitude": 60.7124,
+     "longitude": 28.7378,
+     "description": "Артиллерийская башня XVI века на Рыночной площади.",
+     "source_url": "https://ru.wikipedia.org/wiki/Круглая_башня_(Выборг)"
+    },
+    {
+     "name": "Собор Петра и Павла",
+     "category": "Храм",
+     "latitude": 60.7103,
+     "longitude": 28.7395,
+     "description": "Лютеранский собор XVIII века.",
+     "source_url": "https://ru.wikipedia.org/wiki/Собор_Петра_и_Павла_(Выборг)"
+    },
+    {
+     "name": "Библиотека Алвара Аалто",
+     "category": "Архитектура",
+     "latitude": 60.7092,
+     "longitude": 28.7437,
+     "description": "Памятник модернизма 1935 года.",
+     "source_url": "https://ru.wikipedia.org/wiki/Библиотека_Алвара_Аалто"
+    },
+    {
+     "name": "Анненские укрепления",
+     "category": "Архитектура",
+     "latitude": 60.7194,
+     "longitude": 28.7311,
+     "description": "Бастионы XVIII века.",
+     "source_url": "https://ru.wikipedia.org/wiki/Анненские_укрепления"
+    },
+    {
+     "name": "Парк Монрепо",
+     "category": "Парк",
+     "latitude": 60.7329,
+     "longitude": 28.7272,
+     "description": "Скальный пейзажный парк на берегу залива, в 2 км от центра.",
+     "source_url": "https://ru.wikipedia.org/wiki/Монрепо"
+    }
+   ]
+  }
+ }
+}

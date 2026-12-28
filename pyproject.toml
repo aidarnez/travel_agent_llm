@@ -1,0 +1,44 @@
+# Конфиги dev-инструментов (ruff, mypy, pytest). Runtime-зависимости — requirements.txt,
+# dev — requirements-dev.txt. Запуск: `ruff check .`, `mypy`, `pytest -q` (см. CONTRIBUTING.md).
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["web", "attractions", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# RUF001–003 (неоднозначные кириллические символы) не выбраны — русский текст в строках и комментариях
+# допустим. Остальное (E/F/W/I/B/UP) включено целиком.
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+files = [
+    "app/eval", "app/llm_obs.py", "app/perf.py",
+    "scripts/eval_run.py", "scripts/eval_integration.py", "scripts/eval_compare.py", "scripts/eval_gate.py",
+    "scripts/llm_report.py", "scripts/llm_rollup.py", "scripts/llm_alerts.py",
+]
+warn_unused_ignores = true
+no_implicit_optional = true
+disallow_untyped_defs = false   # постепенно: сначала публичный API app/eval аннотирован вручную
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+# `pytest` из консоли не добавляет корень репозитория в sys.path (в отличие от `python -m pytest`):
+# без этого в CI не находится пакет `app`. См. .github/workflows/tests.yml.
+pythonpath = ["."]
+markers = [
+    "slow: долгие тесты (сеть/большие прогоны); пропуск: -m 'not slow'",
+    "postgres: нужен Postgres (DATABASE_URL или POSTGRES_HOST), иначе пропуск; только они: -m postgres",
+]
+
+# Модули вне `files` проверяются только как источник типов: их ошибки не показываются, пока модуль
+# не добавлен в `files` (постепенное расширение).
+[[tool.mypy.overrides]]
+module = ["app.*"]
+follow_imports = "silent"

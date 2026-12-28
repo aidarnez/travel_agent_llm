@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "id": "chat.failed_plan_502_no_trip",
+  "description": "Город, который не удалось определить, → hybrid build падает InvalidPlan → 502; новая поездка не создаётся (rollback), черновик из /chat/prepare не портится. Прежние ветки агентом (invalid JSON/schema/timeout) заменены: гибридный планировщик переживает сбои провайдера и невалидный JSON модели (деградирует), а 502 даёт prepare/InvalidPlan.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Составь маршрут по Атлантиде на 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Атлантида",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      ],
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "",
+            "days": []
+          }
+        }
+      ],
+      "expect": {
+        "status": 502,
+        "detail_contains": "В городе пока нет доступных мест",
+        "db": {
+          "trips": 0,
+          "trip_items": 0,
+          "chat_messages": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat/prepare",
+        "json": {
+          "brief": {
+            "destination": "Атлантида",
+            "days": 2
+          }
+        }
+      },
+      "expect": {
+        "status": 201,
+        "trip": {
+          "status": "draft"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Собери маршрут по параметрам поездки",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [],
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "",
+            "days": []
+          }
+        }
+      ],
+      "expect": {
+        "status": 502,
+        "detail_contains": "В городе пока нет доступных мест",
+        "db": {
+          "trips": 1,
+          "trip_items": 0,
+          "chat_messages": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "trip": {
+          "status": "draft",
+          "items": 0
+        },
+        "json": {
+          "meta._route_pending": true
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1
+  },
+  "expect_checks": [],
+  "expect_planned": [],
+  "regression": null
+}

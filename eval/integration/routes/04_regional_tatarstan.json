@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "routes.regional_tatarstan",
+  "description": "Регион как destination отклоняется валидатором одного города (422 «Для одной поездки выберите один город…») до hybrid build: прежний regional_plan после merge недоступен.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Татарстан, 5 дней",
+          "trip_id": null,
+          "brief": {
+            "destination": "Татарстан",
+            "region": "Татарстан",
+            "days": 5
+          }
+        }
+      },
+      "expect": {
+        "status": 422,
+        "detail_contains": "один город"
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 0,
+    "trip_planned": 0
+  },
+  "expect_checks": [],
+  "expect_planned": [],
+  "regression": null
+}

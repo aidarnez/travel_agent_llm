@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "bookings.cache_ttl_refresh",
+  "tutu": true,
+  "description": "Кэш 30 минут. Повтор booking-search без refresh — 0 вызовов MCP (3 попадания). Через 29 минут (часы кэша сдвинуты) — всё ещё из кэша. Через 30 мин 1 с — поиск заново: 3 вызова, секции loading, search_key тот же (параметры не менялись); затем ready без вызовов. Refresh — снова 3 вызова.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2, "transport": "поезд"}}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 201, "mcp_requests": 3}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0}}
+    },
+    {
+      "note": "повтор без refresh — без новых вызовов",
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {"refresh": false}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0},
+                 "search_key_changed": {"hotel": false, "outbound": false, "return": false}}
+    },
+    {
+      "note": "29 минут — кэш жив",
+      "clock_advance_s": 1740,
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0}}
+    },
+    {
+      "note": "30 мин 1 с с завершения поиска — TTL истёк",
+      "clock_advance_s": 61,
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 200, "sections": {"hotel": "loading", "outbound": "loading", "return": "loading"},
+                 "mcp_requests": {"search_rail": 2, "search_hotels": 1}, "cache": {"hits": 0, "misses": 3},
+                 "search_key_changed": {"hotel": false, "outbound": false, "return": false}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {"refresh": true}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 200, "sections": {"hotel": "loading", "outbound": "loading", "return": "loading"},
+                 "mcp_requests": {"search_rail": 2, "search_hotels": 1}, "cache": {"hits": 0, "misses": 3}}
+    }
+  ],
+  "regression": null
+}

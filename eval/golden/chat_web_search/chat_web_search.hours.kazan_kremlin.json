@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "chat_web_search.hours.kazan_kremlin",
+  "operation": "chat_web_search",
+  "description": "Живой платный веб-поиск (polza, perplexity/sonar): часы работы Казанского кремля — ответ с цитатами-источниками.",
+  "input": {
+    "message": "Какие часы работы у Казанского кремля?",
+    "history": [],
+    "trip": {
+      "stage": "ideas",
+      "title": "Казань на 2 дня",
+      "destination": "Казань",
+      "brief": {"destination": "Казань", "days": 2},
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 5,
+    "fields": {"operations": ["chat_web_search"]},
+    "min_fields": {"sources": 1},
+    "reply_must_not_match": ["забронировал|забронировала|оплатил[аи]?\\b"]
+  },
+  "judge": true
+}

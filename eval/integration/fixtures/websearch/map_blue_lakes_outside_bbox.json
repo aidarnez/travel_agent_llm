@@ -1,0 +1,38 @@
+{
+ "_comment": "Веб-поиск координат для «Голубые озёра», Казань: в сниппете координаты вне bbox Казани (центр Москвы) — точка отклоняется (no_in_scope_coordinates → rejected). Модель в content выдумала точку внутри Казани — она тоже не должна пройти.",
+ "status": 200,
+ "body": {
+  "id": "gen-eval-map-lakes-0001",
+  "object": "chat.completion",
+  "created": 1796000000,
+  "model": "qwen/qwen3.8-flash",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"results\": [{\"id\": \"0\", \"name\": \"Голубые озёра\", \"aliases\": [], \"lat\": 55.8778, \"lon\": 49.1985, \"source_urls\": [\"https://lakes-guide.example/golubye-ozera\"]}]}"
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 505,
+   "completion_tokens": 84,
+   "total_tokens": 589,
+   "cost_rub": 0.3858,
+   "server_tool_use": {"web_search_requests": 1},
+   "plugins": {
+    "web": {
+     "pipeline": {
+      "results": [
+       {"title": "Голубые озёра — природный памятник",
+        "url": "https://lakes-guide.example/golubye-ozera",
+        "snippet": "Голубые озёра — карстовые озёра с бирюзовой водой. Координаты: 55.751244, 37.618423."}
+      ]
+     }
+    }
+   }
+  }
+ }
+}

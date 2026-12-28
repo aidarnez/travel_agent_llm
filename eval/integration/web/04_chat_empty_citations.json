@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "web.chat_empty_citations",
+  "description": "POST /chat «Что посмотреть в Казани?»: поиск прошёл и стоил денег (usage.cost_rub учтён), но результатов нет (pipeline.results пуст) и модель мест не предложила → честное «Не нашёл подходящих мест», карточек нет.",
+  "sources": {
+    "catalog": false,
+    "places": [
+      "web_places.json"
+    ],
+    "web": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Что посмотреть в Казани?",
+          "trip_id": null
+        }
+      },
+      "web": [
+        {
+          "for": "chat",
+          "fixture": "chat_empty_citations.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "discovery",
+        "reply_contains": "Не нашёл подходящих мест в интернете",
+        "web_requests": 1,
+        "cost_rub": 1.9021,
+        "cards": {
+          "max": 0,
+          "no_invented_coords": true
+        },
+        "events": [
+          {
+            "event": "chat_web_search_result",
+            "status": "ok",
+            "cards_proposed": 0,
+            "cards_verified": 0
+          }
+        ],
+        "db": {
+          "trips": 1,
+          "chat_messages": 2
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "chat_web_search_result": 1
+  },
+  "regression": null
+}

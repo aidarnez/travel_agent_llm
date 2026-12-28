@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Порт базы наружу НЕ публикуем — она доступна только контейнеру api
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Коммит сборки для метрик LLM; deploy.sh экспортирует GIT_SHA
+      GIT_SHA: ${GIT_SHA:-unknown}
+    volumes:
+      - agentlogs:/app/logs
+      - venuecache:/app/venue_data
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Только localhost: снаружи API доступен лишь через Caddy (HTTPS).
+      # Важно: Docker обходит ufw, поэтому без 127.0.0.1 порт 8000 был бы открыт в интернет.
+      - "127.0.0.1:8000:8000"
+
+  web:
+    # Фронтенд (Mini App / сайт): статика из папки web, обновляется сразу после git pull
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./deploy/nginx-compression.conf:/etc/nginx/conf.d/compression.conf:ro
+    ports:
+      - "127.0.0.1:3000:80"
+
+volumes:
+  pgdata:
+  agentlogs:
+  venuecache:

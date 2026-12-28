@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "web.map_disabled",
+  "description": "PLACES_WEB_SEARCH_ENABLED=false: map-locations?web_search=true не делает платных запросов — map_web_lookup_skipped status=web_search_disabled, координаты не записаны.",
+  "sources": {"catalog": false, "places": ["web_places.json"], "web": true},
+  "env": {"PLACES_WEB_SEARCH_ENABLED": "false"},
+  "steps": [
+    {"request": {"method": "POST", "path": "/trips", "json": {"title": "Казань", "destination": "Казань"}},
+     "expect": {"status": 201}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 0, "kind": "place", "title": "Музей чак-чака"}},
+     "expect": {"status": 201}, "save": {"item": "id"}},
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/map-locations?web_search=true",
+                  "json": {"item_ids": ["{item}"]}},
+      "expect": {"status": 200, "len": 0, "web_requests": 0, "cost_rub": 0,
+                 "items": {"lat_set": []},
+                 "events": [{"event": "map_web_lookup_skipped", "status": "web_search_disabled", "places": 1},
+                            {"event": "map_locations_completed", "web_search": true, "saved_count": 0}]}
+    }
+  ],
+  "expect_events": {"map_web_place_result": 0, "map_web_search_completed": 0},
+  "regression": null
+}

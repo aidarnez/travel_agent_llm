@@ -1,0 +1,8 @@
+# Только для разработки и CI (в Docker-образ не попадает). Runtime — requirements.txt.
+# Версии ruff/mypy закреплены: новые правила не должны внезапно краснить CI.
+pytest>=9.2,<10
+pytest-asyncio>=1.5,<2
+ruff==0.17.6
+mypy==2.4.1
+pytest-cov>=7.1,<8
+coverage>=7.18,<8

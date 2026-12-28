@@ -1,0 +1,56 @@
+{
+  "tool": "search_rail",
+  "description": "Поезд Москва → Казань 2030-06-14: ночное прибытие 02:00 (курс: V11 night_arrival).",
+  "structured": {
+    "offers": [
+      {
+        "offer_id": "r-night-1",
+        "carriers": [
+          "ФПК"
+        ],
+        "legs": [
+          {
+            "from": "Москва Казанская",
+            "to": "Казань-Пасс.",
+            "segments": [
+              {
+                "voyage_no": "001Н",
+                "vehicle_meta": {
+                  "name": "Ласточка"
+                }
+              }
+            ]
+          }
+        ],
+        "departure_at": "2030-06-13T17:00:00",
+        "arrival_at": "2030-06-14T02:00:00",
+        "duration_min": 540,
+        "segments_count": 1,
+        "price": {
+          "amount": 3100,
+          "currency": "RUB"
+        },
+        "price_party": {
+          "amount": 6200,
+          "currency": "RUB"
+        },
+        "fares": {
+          "seat_categories": {
+            "SEDENTARY": {
+              "price_from": 3100
+            }
+          }
+        },
+        "review_summary": {
+          "rating": 4.6
+        },
+        "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2000000&nnst2=2060615&date=14.06.2030",
+        "checkout_ref": {
+          "product_type": "rail",
+          "offer_id": "r-night-1",
+          "passengers": 2
+        }
+      }
+    ]
+  }
+}

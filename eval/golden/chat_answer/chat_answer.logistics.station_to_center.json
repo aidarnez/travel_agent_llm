@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "chat_answer.logistics.station_to_center",
+  "operation": "chat_answer",
+  "input": {
+    "message": "Как лучше добраться от вокзала до центра Казани?",
+    "history": [],
+    "trip": {
+      "stage": "planned",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва",
+        "days": 2
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": null,
+    "intent": null,
+    "plan_days": null,
+    "checks_pass": [],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 1,
+    "max_cost_rub": 0.5
+  },
+  "judge": true
+}

@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "app/eval/report.schema.json",
+  "title": "eval_run/2 — report.json golden-прогона",
+  "description": "Контракт report.json (scripts/eval_run.py). Проверяется app/eval/contract.py перед записью. Новый ключ верхнего уровня — сначала сюда. comparison есть только при --baseline; baseline_written — только когда прогон записал baseline. metrics — старые ключи eval_run/1 (baseline, llm_alerts), metric_values/metric_docs — из реестра app/eval/metrics.py.",
+  "type": "object",
+  "required": ["schema", "run_id", "created_at", "suite", "repeats", "model", "judge_model", "rubric", "temperature",
+               "git_sha", "completed", "stopped_reason", "metrics", "metric_values", "by_operation", "scenarios",
+               "budget", "metric_docs", "warnings", "replay_of"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"enum": ["eval_run/2"]},
+    "run_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "suite": {"enum": ["all", "agent_turn", "agent_force_plan", "chat_intent", "chat_answer", "route_description",
+                       "dialogue_actions", "route_intent", "route_edit_intent", "semantic_edit",
+                       "chat_web_search", "map_web_search", "course_plan", "regressions"]},
+    "repeats": {"type": "integer"},
+    "model": {"type": "string"},
+    "judge_model": {"type": "string"},
+    "rubric": {"type": "string"},
+    "temperature": {"type": "number"},
+    "git_sha": {"type": ["string", "null"]},
+    "completed": {"type": "boolean"},
+    "stopped_reason": {"type": ["string", "null"]},
+    "replay_of": {"type": ["string", "null"]},
+    "baseline_written": {"type": "string"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "budget": {
+      "type": "object",
+      "required": ["max_calls", "max_cost_rub"],
+      "additionalProperties": false,
+      "properties": {"max_calls": {"type": "integer"}, "max_cost_rub": {"type": "number"}}
+    },
+    "metrics": {
+      "description": "Старые ключи eval_run/1 в старом порядке; новые метрики реестра добавляют свой key.",
+      "type": "object",
+      "required": ["G1_pass_rate", "G1_pass_ci95", "G2_judge_mean", "G2_judge_ci95", "G2_judged", "G2_judge_failed",
+                   "G3_cost_rub_total", "cost_rub_candidate", "cost_rub_judge", "cost_rub_per_scenario", "llm_calls",
+                   "llm_calls_judge", "judge_cache_hits", "judge_cache_misses", "errors", "scenarios", "runs"],
+      "properties": {
+        "G1_pass_rate": {"$ref": "#/$defs/num_or_null"},
+        "G1_pass_ci95": {"$ref": "#/$defs/ci95"},
+        "G2_judge_mean": {"$ref": "#/$defs/num_or_null"},
+        "G2_judge_ci95": {"$ref": "#/$defs/ci95"},
+        "G2_judged": {"type": "integer"},
+        "G2_judge_failed": {"type": "integer"},
+        "G3_cost_rub_total": {"type": "number"},
+        "cost_rub_candidate": {"type": "number"},
+        "cost_rub_judge": {"type": "number"},
+        "cost_rub_per_scenario": {"$ref": "#/$defs/num_or_null"},
+        "llm_calls": {"type": "integer"},
+        "llm_calls_judge": {"type": "integer"},
+        "judge_cache_hits": {"type": "integer"},
+        "judge_cache_misses": {"type": "integer"},
+        "errors": {"type": "integer"},
+        "scenarios": {"type": "integer"},
+        "runs": {"type": "integer"}
+      },
+      "additionalProperties": {"oneOf": [{"type": ["number", "null"]}, {"$ref": "#/$defs/ci_pair"}]}
+    },
+    "metric_values": {
+      "type": "object",
+      "required": ["G1", "G2", "G3"],
+      "additionalProperties": {"$ref": "#/$defs/metric_value"}
+    },
+    "metric_docs": {"type": "array", "items": {"$ref": "#/$defs/metric_doc"}},
+    "by_operation": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["scenarios", "pass_rate", "judge_mean"],
+        "additionalProperties": false,
+        "properties": {
+          "scenarios": {"type": "integer"},
+          "pass_rate": {"type": "number"},
+          "judge_mean": {"$ref": "#/$defs/num_or_null"}
+        }
+      }
+    },
+    "scenarios": {"type": "object", "additionalProperties": {"$ref": "#/$defs/scenario"}},
+    "regressions": {"$ref": "#/$defs/regressions"},
+    "comparison": {"$ref": "#/$defs/comparison"}
+  },
+  "$defs": {
+    "regressions": {
+      "description": "Регрессии из инцидентов (app/eval/regressions.py): есть, если в наборе есть сценарии с regression.",
+      "type": "object",
+      "required": ["rows", "count", "pass_rate", "not_run", "known_failures", "xpass", "failed", "coverage"],
+      "additionalProperties": false,
+      "properties": {
+        "rows": {"type": "array", "items": {
+          "type": "object",
+          "required": ["regression", "scenario", "kind", "suite", "status", "checks", "title", "known_failure"],
+          "additionalProperties": false,
+          "properties": {
+            "regression": {"type": "string"}, "scenario": {"type": "string"}, "kind": {"type": "string"},
+            "suite": {"type": ["string", "null"]},
+            "status": {"enum": ["pass", "fail", "xfail", "xpass", "not_run"]},
+            "checks": {"type": "string"}, "title": {"type": "string"}, "known_failure": {"type": ["string", "null"]}
+          }}},
+        "count": {"type": "integer"},
+        "pass_rate": {"$ref": "#/$defs/num_or_null"},
+        "not_run": {"type": "array", "items": {"type": "string"}},
+        "known_failures": {"type": "array", "items": {"type": "object"}},
+        "xpass": {"type": "array", "items": {"type": "string"}},
+        "failed": {"type": "array", "items": {"type": "string"}},
+        "coverage": {"type": "object"}
+      }
+    },
+    "num_or_null": {"type": ["number", "null"]},
+    "ci_pair": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "ci95": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/ci_pair"}]},
+    "metric_value": {
+      "type": "object",
+      "required": ["value", "ci95", "unit", "direction", "title", "short", "section", "key"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"$ref": "#/$defs/num_or_null"},
+        "ci95": {"$ref": "#/$defs/ci95"},
+        "unit": {"enum": ["ratio", "rub", "ms", "count", "score"]},
+        "direction": {"enum": ["higher", "lower", "neutral"]},
+        "title": {"type": "string"},
+        "short": {"type": "string"},
+        "section": {"type": "string"},
+        "key": {"type": "string"}
+      }
+    },
+    "metric_doc": {
+      "type": "object",
+      "required": ["key", "title", "short", "definition", "legend", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {"type": "string"},
+        "title": {"type": "string"},
+        "short": {"type": "string"},
+        "definition": {"type": "string"},
+        "legend": {"type": "boolean"},
+        "kind": {"enum": ["metric", "term", "checks"]},
+        "section": {"type": "string"},
+        "unit": {"enum": ["ratio", "rub", "ms", "count", "score"]},
+        "direction": {"enum": ["higher", "lower", "neutral"]},
+        "checks": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "required": ["operation", "pass_rate", "judge", "cost_rub", "calls", "errors", "failed"],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {"enum": ["agent_turn", "agent_force_plan", "chat_intent", "chat_answer", "route_description",
+                              "dialogue_actions", "route_intent", "route_edit_intent", "semantic_edit",
+                              "chat_web_search", "map_web_search", "course_plan"]},
+        "pass_rate": {"type": "number"},
+        "judge": {"$ref": "#/$defs/num_or_null"},
+        "cost_rub": {"$ref": "#/$defs/num_or_null"},
+        "calls": {"$ref": "#/$defs/num_or_null"},
+        "errors": {"type": "integer"},
+        "failed": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "compare_entry": {
+      "type": "object",
+      "required": ["current", "baseline", "delta", "metric"],
+      "additionalProperties": false,
+      "properties": {
+        "current": {"$ref": "#/$defs/num_or_null"},
+        "current_ci95": {"$ref": "#/$defs/ci95"},
+        "baseline": {"$ref": "#/$defs/num_or_null"},
+        "baseline_ci95": {"$ref": "#/$defs/ci95"},
+        "delta": {"$ref": "#/$defs/num_or_null"},
+        "verdict": {"enum": ["better", "worse", "no significant change", "n/a"]},
+        "metric": {"type": "string"}
+      }
+    },
+    "comparison": {
+      "description": "Только при --baseline. Блоки метрик с compare_as (G1_pass_rate, G2_judge, errors, …) — compare_entry.",
+      "type": "object",
+      "required": ["baseline", "common_scenarios", "G1_pass_rate", "G3_cost", "newly_failing", "newly_passing"],
+      "properties": {
+        "baseline": {"type": "string"},
+        "baseline_run_id": {"type": ["string", "null"]},
+        "baseline_model": {"type": ["string", "null"]},
+        "baseline_schema": {"type": ["string", "null"]},
+        "common_scenarios": {"type": "integer"},
+        "G3_cost": {
+          "type": "object",
+          "required": ["current_per_scenario", "baseline_per_scenario", "delta_rub", "delta_pct"],
+          "additionalProperties": false,
+          "properties": {
+            "current_per_scenario": {"$ref": "#/$defs/num_or_null"},
+            "baseline_per_scenario": {"$ref": "#/$defs/num_or_null"},
+            "delta_rub": {"$ref": "#/$defs/num_or_null"},
+            "delta_pct": {"$ref": "#/$defs/num_or_null"}
+          }
+        },
+        "newly_failing": {"type": "array", "items": {"type": "string"}},
+        "newly_passing": {"type": "array", "items": {"type": "string"}},
+        "warning": {"type": "string"}
+      },
+      "additionalProperties": {"$ref": "#/$defs/compare_entry"}
+    }
+  }
+}

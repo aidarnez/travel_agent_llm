@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "id": "course.must_include_conflict",
+  "course": true,
+  "tutu": true,
+  "env": {
+    "TUTU_ENABLED": "true"
+  },
+  "description": "Обязательные музеи не помещаются в жёсткое окно 10:00–12:15 дня 1 (приезд 09:15 + 45 мин, отъезд 13:00 − 45 мин). Гибрид явно отказывает 502 «Уберите часть мест или добавьте дни» — V10 засчитывает явный отказ, а не молчаливую потерю.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat/prepare",
+        "json": {
+          "brief": {
+            "destination": "Казань",
+            "days": 1,
+            "start_date": "2030-06-14",
+            "origin": "Москва",
+            "travelers": 2,
+            "transport": "поезд",
+            "pace": "relaxed",
+            "place_ids": [
+              "kazan_003",
+              "kazan_015",
+              "kazan_018"
+            ]
+          }
+        }
+      },
+      "mcp": [
+        {
+          "tool": "search_rail",
+          "args": {
+            "origin": "Москва"
+          },
+          "fixture": "rail_msk_kzn_0614_conflict.json"
+        },
+        {
+          "tool": "search_rail",
+          "args": {
+            "origin": "Казань"
+          },
+          "fixture": "rail_kzn_msk_0614_conflict.json"
+        }
+      ],
+      "expect": {
+        "status": 201,
+        "mcp_requests": 2
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/booking-search",
+        "json": {}
+      },
+      "expect": {
+        "status": 200,
+        "mcp_requests": 0,
+        "sections": {
+          "outbound": "ready",
+          "return": "ready"
+        }
+      },
+      "save": {
+        "out_key": "outbound.key",
+        "ret_key": "return.key"
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "outbound",
+          "item_id": "r-conflict-out",
+          "search_key": "{out_key}"
+        }
+      },
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-conflict-out"
+          },
+          "fixture": "checkout_ok.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 1
+        },
+        "choice_in_meta": {
+          "outbound": "r-conflict-out"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "return",
+          "item_id": "r-conflict-ret",
+          "search_key": "{ret_key}"
+        }
+      },
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-conflict-ret"
+          },
+          "fixture": "checkout_ok.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 1
+        },
+        "choice_in_meta": {
+          "return": "r-conflict-ret"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Пересобери маршрут с учётом билетов",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ],
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 1 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "День 1",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 502,
+        "detail_contains": "Уберите часть мест или добавьте дни",
+        "must_include": {
+          "place_ids": [
+            "kazan_003",
+            "kazan_015",
+            "kazan_018"
+          ]
+        }
+      }
+    }
+  ],
+  "expect_events": {},
+  "expect_checks": [],
+  "sources": {
+    "catalog": true
+  }
+}

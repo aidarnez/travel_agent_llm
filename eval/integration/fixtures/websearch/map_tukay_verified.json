@@ -1,0 +1,38 @@
+{
+ "_comment": "Веб-поиск координат для «Музей Тукая», Казань: координаты (GPS) в сниппете результата — точка подтверждается. Используется для дублей (два пункта с одним названием → один платный запрос) и бюджета.",
+ "status": 200,
+ "body": {
+  "id": "gen-eval-map-tukay-0001",
+  "object": "chat.completion",
+  "created": 1796000000,
+  "model": "qwen/qwen3.8-flash",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"results\": [{\"id\": \"0\", \"name\": \"Музей Тукая\", \"aliases\": [], \"lat\": null, \"lon\": null, \"source_urls\": [\"https://kazan-guide.example/places/muzey-tukaya\"]}]}"
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 498,
+   "completion_tokens": 71,
+   "total_tokens": 569,
+   "cost_rub": 0.3967,
+   "server_tool_use": {"web_search_requests": 1},
+   "plugins": {
+    "web": {
+     "pipeline": {
+      "results": [
+       {"title": "Музей Тукая — Литературный музей Габдуллы Тукая, Казань",
+        "url": "https://kazan-guide.example/places/muzey-tukaya",
+        "snippet": "Музей Тукая расположен в Старо-Татарской слободе, ул. Габдуллы Тукая, 75. GPS: 55.776800, 49.112200."}
+      ]
+     }
+    }
+   }
+  }
+ }
+}

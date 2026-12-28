@@ -1,0 +1,5 @@
+{
+  "description": "HTTP 500 от сервера MCP на tools/call (тело не JSON-RPC).",
+  "status": 500,
+  "body": {"error": "internal server error"}
+}

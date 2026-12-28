@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "id": "routes.v5_duplicates_vladimir",
+  "description": "Регрессия V5: во Владимире заведомые повторы — одно место узлом и контуром OSM, «Успенский собор»/«Успенский Собор», «Фёдору»/«Федору», точный дубль музея, а Википедия называет Золотые ворота и Дмитриевский собор так же, но с координатами дальше 0,7 км (merge_places их не склеивает). После normalize_places, merge_places и dedupe_plan_days места между днями не повторяются: V5=True. Закрепляет: V5FIX: одно место в разных днях маршрута (dedupe_plan_days).",
+  "sources": {
+    "catalog": true,
+    "osm": [
+      "Владимир"
+    ],
+    "wikipedia": [
+      "Владимир"
+    ]
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Владимир, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Владимир",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "trip": {
+          "status": "planned",
+          "destination": "Владимир",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12,
+          "geo_min": 0.8,
+          "numbered": true,
+          "unique_titles": true
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Владимир на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "15",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "16",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "17",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "18",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "19",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "20",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2,
+      "items": 12,
+      "route_source": "hybrid_agent"
+    }
+  ],
+  "regression": "R1"
+}

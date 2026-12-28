@@ -1,0 +1,30 @@
+{
+  "tool": "search_rail",
+  "description": "Поезда Москва → Казань на 2030-06-14, 2 пассажира: три предложения. r-out-2 без search_results_url (карточка без запасной ссылки, если checkout упал).",
+  "structured": {
+    "offers": [
+      {"offer_id": "r-out-1", "carriers": ["ФПК"],
+       "legs": [{"from": "Москва Казанская", "to": "Казань-Пасс.", "segments": [{"voyage_no": "742Г", "vehicle_meta": {"name": "Ласточка"}}]}],
+       "departure_at": "2030-06-14T06:50:00", "arrival_at": "2030-06-14T14:45:00", "duration_min": 475, "segments_count": 1,
+       "price": {"amount": 3100, "currency": "RUB"}, "price_party": {"amount": 6200, "currency": "RUB"},
+       "fares": {"seat_categories": {"SEDENTARY": {"price_from": 3100}}},
+       "review_summary": {"rating": 4.6},
+       "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2000000&nnst2=2060615&date=14.06.2030",
+       "checkout_ref": {"product_type": "rail", "offer_id": "r-out-1", "passengers": 2}},
+      {"offer_id": "r-out-2", "carriers": ["ФПК"],
+       "legs": [{"from": "Москва Казанская", "to": "Казань-Пасс.", "segments": [{"voyage_no": "024А", "vehicle_meta": {"name": "Татарстан"}}]}],
+       "departure_at": "2030-06-14T08:10:00", "arrival_at": "2030-06-14T19:55:00", "duration_min": 705, "segments_count": 1,
+       "price": {"amount": 4200, "currency": "RUB"}, "price_party": {"amount": 8400, "currency": "RUB"},
+       "fares": {"seat_categories": {"COMPARTMENT": {"price_from": 4200}, "RESERVED_SEAT": {"price_from": 2600}}},
+       "review_summary": {"rating": 4.8},
+       "checkout_ref": {"product_type": "rail", "offer_id": "r-out-2", "passengers": 2}},
+      {"offer_id": "r-out-3", "carriers": ["ФПК"],
+       "legs": [{"from": "Москва Казанская", "to": "Казань-Пасс.", "segments": [{"voyage_no": "058Г"}]}],
+       "departure_at": "2030-06-14T13:20:00", "arrival_at": "2030-06-14T23:55:00", "duration_min": 635, "segments_count": 1,
+       "price": {"amount": 2900, "currency": "RUB"}, "price_party": {"amount": 5800, "currency": "RUB"},
+       "fares": {"seat_categories": {"RESERVED_SEAT": {"price_from": 2900}}},
+       "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2000000&nnst2=2060615&date=14.06.2030",
+       "checkout_ref": {"product_type": "rail", "offer_id": "r-out-3", "passengers": 2}}
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "description": "Пустая выдача билетов (search_avia / search_rail): offers = [].",
+  "structured": {"offers": []}
+}

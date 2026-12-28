@@ -1,0 +1,56 @@
+{
+  "tool": "search_rail",
+  "description": "Поезд Москва → Казань 2030-06-14: прибытие 09:15 (курс: must_include_conflict, жёсткое окно).",
+  "structured": {
+    "offers": [
+      {
+        "offer_id": "r-conflict-out",
+        "carriers": [
+          "ФПК"
+        ],
+        "legs": [
+          {
+            "from": "Москва Казанская",
+            "to": "Казань-Пасс.",
+            "segments": [
+              {
+                "voyage_no": "002К",
+                "vehicle_meta": {
+                  "name": "Ласточка"
+                }
+              }
+            ]
+          }
+        ],
+        "departure_at": "2030-06-14T06:00:00",
+        "arrival_at": "2030-06-14T09:15:00",
+        "duration_min": 195,
+        "segments_count": 1,
+        "price": {
+          "amount": 3100,
+          "currency": "RUB"
+        },
+        "price_party": {
+          "amount": 6200,
+          "currency": "RUB"
+        },
+        "fares": {
+          "seat_categories": {
+            "SEDENTARY": {
+              "price_from": 3100
+            }
+          }
+        },
+        "review_summary": {
+          "rating": 4.6
+        },
+        "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2000000&nnst2=2060615&date=14.06.2030",
+        "checkout_ref": {
+          "product_type": "rail",
+          "offer_id": "r-conflict-out",
+          "passengers": 2
+        }
+      }
+    ]
+  }
+}

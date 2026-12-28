@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "id": "chat.route_rebuild_second_turn",
+  "description": "Правка маршрута: второй ход сменяет план целиком (route_edit отказался → пересборка агентом). Пункты заменяются, а не добавляются; trip_planned второго хода — first=false. Закрепляет: P3: пересборка считается rebuild (first=false), а не новым маршрутом; старые пункты удаляются.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Составь маршрут по Казани на 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "история"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {}
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Пересобери маршрут: побольше музеев и поменьше прогулок",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {
+          "days": [
+            1,
+            2
+          ]
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 12,
+          "chat_messages": 4
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "titles": [
+          "Кафе «Уголок»",
+          "Сквер «Речной»",
+          "Ресторан «Север»",
+          "Сквер «Липовый»",
+          "Сквер «Тихий»",
+          "Ресторан «Волга»",
+          "Кафе «Перо»",
+          "Сквер «Кленовый»",
+          "Ресторан «Восток»",
+          "Сквер «Садовый»",
+          "Сквер «Часовой»",
+          "Ресторан «Кама»"
+        ]
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 2
+  },
+  "expect_checks": [
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "items": 12,
+      "expected_days": 2,
+      "geo_coverage": 1.0
+    },
+    {
+      "first": false,
+      "days": 2,
+      "items": 12,
+      "expected_days": 2,
+      "geo_coverage": 1.0
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

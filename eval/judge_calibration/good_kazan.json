@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "good_kazan_two_days",
+  "label": "good",
+  "description": "Калибровка j2: все обязательные места в плане, интересы «Музеи/Архитектура» учтены, спокойный темп, день 1 с 09:00 (приезд), день 2 до 18:00 (отъезд), пункты не выходят за окна.",
+  "context": {
+    "brief": {
+      "destination": "Казань",
+      "days": 2,
+      "interests": ["Музеи", "Архитектура"],
+      "pace": "relaxed",
+      "children": 0
+    },
+    "required": [
+      {"uid": "kazan_001", "title": "Казанский кремль"},
+      {"uid": "kazan_002", "title": "Мечеть Кул-Шариф"},
+      {"uid": "kazan_004", "title": "Улица Баумана"}
+    ],
+    "windows": {
+      "source": "bounds",
+      "bounds": [[540, 1440], [0, 1080]],
+      "arrival": "09:00",
+      "departure": "18:00",
+      "days": [
+        {"day": 1, "from": "09:00", "to": "24:00"},
+        {"day": 2, "from": "00:00", "to": "18:00"}
+      ]
+    }
+  },
+  "artifact": [
+    {
+      "day": 1,
+      "title": "Кремль и центр",
+      "items": [
+        {"time": "10:00", "duration_min": 90, "kind": "place", "title": "Казанский кремль", "location_name": "Казанский кремль", "uid": "kazan_001"},
+        {"time": "11:45", "duration_min": 60, "kind": "place", "title": "Мечеть Кул-Шариф", "location_name": "Казанский кремль", "uid": "kazan_002"},
+        {"time": "13:00", "duration_min": 60, "kind": "food", "title": "Обед в центре"},
+        {"time": "14:30", "duration_min": 60, "kind": "place", "title": "Улица Баумана", "uid": "kazan_004"},
+        {"time": "16:00", "duration_min": 45, "kind": "walk", "title": "Прогулка по набережной"}
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Музеи и Старо-Татарская слобода",
+      "items": [
+        {"time": "10:00", "duration_min": 90, "kind": "place", "title": "Национальный музей Республики Татарстан"},
+        {"time": "12:00", "duration_min": 60, "kind": "food", "title": "Обед в центре"},
+        {"time": "13:15", "duration_min": 60, "kind": "place", "title": "Музей Е. А. Боратынского"},
+        {"time": "14:45", "duration_min": 60, "kind": "walk", "title": "Прогулка по Старо-Татарской слободе"}
+      ]
+    }
+  ]
+}

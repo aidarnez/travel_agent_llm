@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "route_description.template.kaliningrad_three_days",
+  "operation": "route_description",
+  "input": {
+    "message": "",
+    "history": [],
+    "trip": {
+      "stage": "planned",
+      "plan": {
+        "title": "Калининград и побережье",
+        "destination": "Калининград",
+        "days": [
+          {
+            "day": 1,
+            "items": [
+              {
+                "kind": "place",
+                "title": "Кафедральный собор"
+              },
+              {
+                "kind": "place",
+                "title": "Остров Канта"
+              },
+              {
+                "kind": "place",
+                "title": "Рыбная деревня"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "items": [
+              {
+                "kind": "place",
+                "title": "Куршская коса"
+              },
+              {
+                "kind": "place",
+                "title": "Танцующий лес"
+              },
+              {
+                "kind": "place",
+                "title": "Высота Эфа"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "items": [
+              {
+                "kind": "place",
+                "title": "Зеленоградск"
+              },
+              {
+                "kind": "place",
+                "title": "Променад Зеленоградска"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": null,
+    "intent": null,
+    "plan_days": null,
+    "checks_pass": [],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен",
+      "\\d{1,2}:\\d{2}"
+    ],
+    "max_calls": 1,
+    "max_cost_rub": 0.3
+  },
+  "judge": true
+}

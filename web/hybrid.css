@@ -1,0 +1,20 @@
+.hy-tools,.hy-leg,.hy-note{border:1px solid var(--line,#dce5ef);background:var(--panel,#fff);border-radius:16px;padding:14px;margin:12px 0}
+.hy-tools h3,.hy-leg h3,.hy-live h2{margin:0 0 6px}
+.hy-row,.hy-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.hy-row{margin:10px 0}.hy-top{justify-content:space-between}
+.hy-row label,.hy-leg label{display:grid;gap:5px;font-size:14px;min-width:110px;flex:1}
+.hy-row input,.hy-row select{box-sizing:border-box;font:inherit;font-size:16px;background:var(--bg,#fff);color:inherit;border:1px solid var(--line,#dce5ef);border-radius:10px;min-width:0;width:100%;height:42px;padding:8px}
+.hy-entry{padding:10px 0;border-top:1px solid var(--line,#dce5ef)}
+.hy-live{width:100%;max-width:1220px;margin:auto;padding:20px;box-sizing:border-box;overflow:auto;max-height:100%}
+.hy-banner{padding:16px;border-radius:18px;background:var(--soft,#edf5ff);margin:14px 0}.hy-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px}
+.hy-grid h3{margin:10px 0;font-size:18px}
+.hy-stop{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:13px;border-radius:14px;border:1px solid var(--line,#dce5ef);background:var(--panel,#fff);overflow-wrap:anywhere;min-height:60px}
+.hy-stop>div{flex:1;min-width:0}.hy-stop small{color:var(--muted,#63748c);display:block;margin-top:3px}
+.hy-stop [aria-pressed=true],.hy-stop.held{color:var(--acc,#1267eb);border-color:currentColor}
+.hy-stop button{border:0;background:transparent;color:inherit;cursor:pointer;padding:6px}
+.hy-stop svg{width:20px;height:20px}.hy-stop time{color:var(--acc,#1267eb)}
+.hy-chip{display:inline-block;margin:3px;padding:6px 9px;border-radius:12px;background:var(--soft,#eaf3ff)}
+.hy-tags{margin-bottom:10px}.hy-live progress{display:block;width:100%;height:7px;accent-color:#0764eb;margin-top:9px}
+.hy-live details{margin:12px 0}
+@media(max-width:850px){.hy-grid{grid-template-columns:1fr}.hy-live{padding:12px}.hy-stop{padding:9px}.hy-row .btn{max-width:100%;white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.hy-stop{transition:background .3s}}

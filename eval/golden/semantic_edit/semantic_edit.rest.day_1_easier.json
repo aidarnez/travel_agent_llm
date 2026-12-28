@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "semantic_edit.rest.day_1_easier",
+  "operation": "semantic_edit",
+  "description": "Живой semantic_edit.propose: «устали, день 1 полегче» → модель предлагает shorten/remove, preview-проверка даёт ≥1 вариант (тестовая БД, откат).",
+  "input": {
+    "message": "Мы устали, сделай день 1 полегче.",
+    "history": [],
+    "trip": {
+      "stage": "planned",
+      "title": "Казань на один день",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 1,
+        "travelers": 2,
+        "start_date": "2030-06-14",
+        "end_date": "2030-06-14"
+      },
+      "meta": {"stage": "planned", "timezone": "Europe/Moscow"},
+      "items": [
+        {"day": 1, "position": 0, "kind": "place", "title": "Казанский кремль",
+         "start_time": "10:00", "lat": 55.7985, "lon": 49.1055, "location_name": "Кремль",
+         "data": {"duration_min": 90, "hybrid_role": "museum", "category": "sight"}},
+        {"day": 1, "position": 1, "kind": "place", "title": "Улица Баумана",
+         "start_time": "12:00", "lat": 55.7905, "lon": 49.1205, "location_name": "Улица Баумана",
+         "data": {"duration_min": 60, "hybrid_role": "walk", "category": "walk"}},
+        {"day": 1, "position": 2, "kind": "place", "title": "Мечеть Кул-Шариф",
+         "start_time": "14:00", "lat": 55.7975, "lon": 49.1050, "location_name": "Кремль",
+         "data": {"duration_min": 60, "hybrid_role": "museum", "category": "sight"}}
+      ]
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 1.0,
+    "fields": {
+      "operations": ["semantic_edit"],
+      "goal": "rest"
+    },
+    "min_fields": {"options": 1}
+  },
+  "judge": false
+}

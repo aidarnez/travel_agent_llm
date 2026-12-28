@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "id": "course.must_include_all",
+  "course": true,
+  "description": "Все три обязательных места из brief.place_ids (Казанский кремль, Улица Баумана, Старо-Татарская слобода) включены в план из 21 пункта на 3 дня; V10 must_include и V1–V6 проходят (Photon-места дают адреса и координаты). Запрос «без ужина» убирает вечерний слот: планировщик не подставляет «Свободный перерыв» без координат (pause-dinner), который раньше делал V5/V6 нестабильными.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Собери маршрут по параметрам поездки, без ужина",
+          "trip_id": null,
+          "brief": {
+            "destination": "Казань",
+            "days": 3,
+            "travelers": 2,
+            "pace": "relaxed",
+            "place_ids": [
+              "kazan_001",
+              "kazan_004",
+              "kazan_005"
+            ]
+          }
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 3 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "День 1",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "День 2",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "День 3",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "24",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "25",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "26",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    30,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "28",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "29",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    30,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_3",
+          "response": {
+            "days": [
+              {
+                "day": 3,
+                "visits": [
+                  [
+                    "32",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "33",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "6",
+                    30,
+                    "any"
+                  ],
+                  [
+                    "7",
+                    30,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "36"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "enrich",
+          "response": {
+            "days": []
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "must_include": {
+          "place_ids": [
+            "kazan_001",
+            "kazan_004",
+            "kazan_005"
+          ]
+        },
+        "trip": {
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "items": 21,
+          "geo_min": 0.8
+        },
+        "json": {
+          "trip.meta.brief.pace": "relaxed",
+          "trip.meta.brief.place_ids": [
+            "kazan_001",
+            "kazan_004",
+            "kazan_005"
+          ]
+        }
+      }
+    }
+  ],
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V10"
+  ],
+  "sources": {
+    "catalog": true
+  },
+  "expect_events": {
+    "trip_planned": 1
+  },
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 3,
+      "expected_days": 3,
+      "items": 21,
+      "geo_coverage_min": 0.8,
+      "route_source": "hybrid_agent"
+    }
+  ]
+}

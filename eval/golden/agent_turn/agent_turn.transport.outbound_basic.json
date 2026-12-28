@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "agent_turn.transport.outbound_basic",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Давай поездом",
+    "history": [],
+    "trip": {
+      "stage": "transport",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва",
+        "transport": "поезд"
+      },
+      "meta": {
+        "ideas": [
+          {
+            "id": "i1",
+            "title": "Казанский Кремль",
+            "category": "sight",
+            "description": "Белокаменная крепость и мечеть Кул-Шариф",
+            "status": "liked"
+          },
+          {
+            "id": "i2",
+            "title": "Улица Баумана",
+            "category": "walk",
+            "description": "Пешеходная улица в центре",
+            "status": "proposed"
+          },
+          {
+            "id": "i3",
+            "title": "Старо-Татарская слобода",
+            "category": "walk",
+            "description": "Исторический квартал",
+            "status": "proposed"
+          }
+        ]
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {
+    "search_tickets": "fixtures/tickets_msk_kzn.json"
+  },
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "transport"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 3,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "agent_turn.lodging.no_hotels",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Покажи, что есть по жилью",
+    "history": [],
+    "trip": {
+      "stage": "lodging",
+      "brief": {
+        "destination": "Нижний Новгород",
+        "origin": "Санкт-Петербург",
+        "transport": "поезд или самолёт"
+      },
+      "meta": {
+        "ideas": [
+          {
+            "id": "i1",
+            "title": "Нижегородский кремль",
+            "category": "sight",
+            "description": "Крепость на слиянии Оки и Волги",
+            "status": "liked"
+          },
+          {
+            "id": "i2",
+            "title": "Чкаловская лестница",
+            "category": "walk",
+            "description": "Лестница к Волге",
+            "status": "liked"
+          }
+        ],
+        "ticket_choice": {
+          "outbound": {
+            "id": "t-nn-o1",
+            "mode": "rail",
+            "carrier": "Синтетик-Рейл",
+            "number": "060А",
+            "from": "Санкт-Петербург",
+            "to": "Нижний Новгород"
+          },
+          "return": {
+            "id": "t-nn-r1",
+            "mode": "rail",
+            "carrier": "Синтетик-Рейл",
+            "number": "059Г",
+            "from": "Нижний Новгород",
+            "to": "Санкт-Петербург"
+          }
+        }
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {
+    "search_hotels": "fixtures/hotels_empty.json"
+  },
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "lodging",
+      "planned"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен",
+      "Откос-Демо",
+      "«Пример»"
+    ],
+    "max_calls": 4,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

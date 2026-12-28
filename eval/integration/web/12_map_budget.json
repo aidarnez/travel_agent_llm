@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "web.map_budget",
+  "description": "PLACES_WEB_SEARCH_MAX_ITEMS=2, пять разных мест в одном map-locations?web_search=true: платно ищутся только первые два (по порядку пунктов), три остальных — map_web_place_result status=search_limit без запроса. Закрепляет: бюджет платных запросов на один вызов соблюдается.",
+  "sources": {"catalog": false, "places": ["web_places.json"], "web": true},
+  "env": {"PLACES_WEB_SEARCH_MAX_ITEMS": "2"},
+  "steps": [
+    {"request": {"method": "POST", "path": "/trips", "json": {"title": "Казань", "destination": "Казань"}},
+     "expect": {"status": 201}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 0, "kind": "place", "title": "Музей чак-чака"}},
+     "expect": {"status": 201}, "save": {"a": "id"}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 1, "kind": "place", "title": "Музей Тукая"}},
+     "expect": {"status": 201}, "save": {"b": "id"}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 2, "kind": "place", "title": "Дом Ушковой"}},
+     "expect": {"status": 201}, "save": {"c": "id"}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 2, "position": 0, "kind": "place", "title": "Голубые озёра"}},
+     "expect": {"status": 201}, "save": {"d": "id"}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 2, "position": 1, "kind": "place", "title": "Музей Горького"}},
+     "expect": {"status": 201}, "save": {"e": "id"}},
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/map-locations?web_search=true",
+                  "json": {"item_ids": ["{a}", "{b}", "{c}", "{d}", "{e}"]}},
+      "web": [{"for": "map", "name": "Музей чак-чака", "fixture": "map_chak_chak_verified.json"},
+              {"for": "map", "name": "Музей Тукая", "fixture": "map_tukay_verified.json"}],
+      "expect": {"status": 200, "len": 2, "web_requests": 2, "cost_rub": 0.815,
+                 "items": {"lat_set": [1, 2], "no_invented_coords": true},
+                 "events": [{"event": "map_web_place_result", "status": "search_limit", "item_ids": ["{c}"]},
+                            {"event": "map_web_place_result", "status": "search_limit", "item_ids": ["{d}"]},
+                            {"event": "map_web_place_result", "status": "search_limit", "item_ids": ["{e}"]},
+                            {"event": "map_locations_completed", "web_search": true, "missing_count": 5,
+                             "saved_count": 2}]}
+    }
+  ],
+  "expect_events": {"map_web_place_result": 5, "map_web_search_completed": 2},
+  "regression": null
+}

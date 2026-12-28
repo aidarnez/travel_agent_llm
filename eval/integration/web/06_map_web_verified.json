@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "web.map_web_verified",
+  "description": "map-locations?web_search=true для «Музей чак-чака»: координаты с подписью в сниппете результата поиска → lat/lon записаны (точка из сниппета, не из content модели), data.coordinate_source_url — URL результата, map_web_place_result status=verified; стоимость по usage.cost_rub.",
+  "sources": {"catalog": false, "places": ["web_places.json"], "web": true},
+  "steps": [
+    {"request": {"method": "POST", "path": "/trips", "json": {"title": "Казань", "destination": "Казань"}},
+     "expect": {"status": 201}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 0, "kind": "place", "title": "Музей чак-чака"}},
+     "expect": {"status": 201}, "save": {"item": "id"}},
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/map-locations?web_search=true",
+                  "json": {"item_ids": ["{item}"]}},
+      "web": [{"for": "map", "name": "Музей чак-чака", "fixture": "map_chak_chak_verified.json"}],
+      "expect": {"status": 200, "len": 1, "web_requests": 1, "cost_rub": 0.4183,
+                 "json": {"0.id": "{item}", "0.lat": 55.7856, "0.lon": 49.115},
+                 "items": {"lat_set": [1], "no_invented_coords": true,
+                           "source_url": {"1": "https://kazan-guide.example/places/muzey-chak-chaka"}},
+                 "events": [{"event": "map_web_place_result", "status": "verified", "source": "web_search",
+                             "source_host": "kazan-guide.example", "lat": 55.7856, "lon": 49.115},
+                            {"event": "map_locations_completed", "web_search": true, "saved_count": 1}]}
+    },
+    {
+      "request": {"method": "GET", "path": "/trips/{trip_id}"},
+      "expect": {"status": 200, "json": {"items.0.data.coordinate_source": "web_search"}}
+    }
+  ],
+  "expect_events": {"map_web_place_result": 1, "map_web_search_error": 0},
+  "regression": null
+}

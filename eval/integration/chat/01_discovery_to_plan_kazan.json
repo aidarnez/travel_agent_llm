@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "id": "chat.discovery_to_plan_kazan",
+  "description": "Знакомство → маршрут на 2 дня: первый ход без брифа (discovery), второй — город и дни; агент собирает план через agent_force_plan. Полный путь: /chat → apply_plan → commit → trip_created/trip_planned → GET /trips → история.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Привет! Хочу куда-нибудь съездить",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        },
+        {
+          "label": "chat_intent",
+          "response": {
+            "intent": "plan"
+          }
+        },
+        {
+          "label": "agent_turn",
+          "response": {
+            "reply": "Отличная идея! Куда хотите поехать и на сколько дней?",
+            "stage": "discovery",
+            "brief": {},
+            "quick_replies": [
+              "Казань на 2 дня",
+              "Питер на выходные"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "discovery",
+        "plan_ready": false,
+        "trip": {
+          "status": "draft"
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 0,
+          "chat_messages": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Давай в Казань на 2 дня, интересна история и еда",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "история",
+              "еда"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {
+          "status": "planned",
+          "destination": "Казань",
+          "days": [
+            1,
+            2
+          ]
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 12,
+          "chat_messages": 4
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "items_days": [
+          1,
+          2
+        ],
+        "titles": [
+          "Кафе «Уголок»",
+          "Сквер «Речной»",
+          "Ресторан «Север»",
+          "Сквер «Липовый»",
+          "Сквер «Тихий»",
+          "Ресторан «Волга»",
+          "Кафе «Перо»",
+          "Сквер «Кленовый»",
+          "Ресторан «Восток»",
+          "Сквер «Садовый»",
+          "Сквер «Часовой»",
+          "Ресторан «Кама»"
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/chat/history?trip_id={trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "roles": [
+          "user",
+          "assistant",
+          "user",
+          "assistant"
+        ],
+        "len_min": 2
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1,
+    "agent_postcheck": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "items": 12,
+      "expected_days": 2,
+      "geo_coverage": 1.0
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

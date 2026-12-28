@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "id": "bookings.tutu_disabled",
+  "tutu": true,
+  "env": {
+    "TUTU_ENABLED": "false"
+  },
+  "description": "Туту выключен (TUTU_ENABLED=false). Анкета не запускает prefetch; booking-search — все секции disabled; выбор по ключу и детали отеля — 404; чат собирает маршрут без инструментов поиска. MCP-вызовов 0, сессия MCP не открывается. Закрепляет: выключенный Туту не делает сетевых вызовов и не ломает анкету, выбор и чат.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat/prepare",
+        "json": {
+          "brief": {
+            "destination": "Казань",
+            "days": 3,
+            "start_date": "2030-06-14",
+            "origin": "Москва",
+            "travelers": 2,
+            "transport": "поезд",
+            "pace": "relaxed"
+          }
+        }
+      },
+      "expect": {
+        "status": 201,
+        "mcp_requests": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/booking-search",
+        "json": {
+          "refresh": true
+        }
+      },
+      "expect": {
+        "status": 200,
+        "sections": {
+          "hotel": "disabled",
+          "outbound": "disabled",
+          "return": "disabled"
+        },
+        "mcp_requests": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "json": {
+          "hotel.message": "Поиск Туту отключён."
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "hotel",
+          "item_id": "h-102",
+          "search_key": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "expect": {
+        "status": 404,
+        "mcp_requests": 0,
+        "choice_in_meta": {
+          "hotel": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/booking-hotel-details",
+        "json": {
+          "item_id": "h-102"
+        }
+      },
+      "expect": {
+        "status": 404,
+        "mcp_requests": 0
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Покажи билеты на поезд туда",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        },
+        {
+          "label": "agent_turn",
+          "response": {
+            "reply": "Поиск билетов сейчас недоступен — соберу маршрут без них.",
+            "stage": "transport"
+          }
+        },
+        {
+          "label": "agent_force_plan",
+          "response": {
+            "reply": "Собрал примерный маршрут на 3 дня. Поменять что-нибудь?",
+            "stage": "planned",
+            "trip": {
+              "title": "Казань на 3 дня",
+              "destination": "Казань",
+              "start_date": "2030-06-14",
+              "end_date": "2030-06-16",
+              "days": [
+                {
+                  "day": 1,
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Улица Баумана",
+                      "start_time": "18:00",
+                      "location_name": "Улица Баумана",
+                      "lat": 55.7909,
+                      "lon": 49.115
+                    }
+                  ]
+                },
+                {
+                  "day": 2,
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Казанский кремль",
+                      "start_time": "10:00",
+                      "location_name": "Казанский кремль",
+                      "lat": 55.7987,
+                      "lon": 49.1056
+                    }
+                  ]
+                },
+                {
+                  "day": 3,
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Старо-Татарская слобода",
+                      "start_time": "10:00",
+                      "location_name": "Старо-Татарская слобода",
+                      "lat": 55.7795,
+                      "lon": 49.1135
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "plan_ready": false,
+        "mcp_requests": 0,
+        "json": {
+          "tickets": null,
+          "hotels": null
+        },
+        "trip": {
+          "items": 18
+        },
+        "llm_prompt_contains": {
+          "agent_turn": [
+            "Покажи билеты на поезд туда"
+          ]
+        },
+        "reply_contains": "План требует проверки"
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 3 дня",
+            "days": []
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_3",
+          "response": {
+            "days": [
+              {
+                "day": 3,
+                "visits": [
+                  [
+                    "32",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "33",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "7",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        },
+        {
+          "label": "web",
+          "raw": "Проверка не выявила изменений в часах работы."
+        }
+      ]
+    }
+  ],
+  "regression": "R11",
+  "sources": {
+    "catalog": true
+  }
+}

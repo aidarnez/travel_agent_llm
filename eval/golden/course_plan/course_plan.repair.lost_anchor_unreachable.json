@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "id": "course_plan.repair.lost_anchor_unreachable",
+  "operation": "course_plan",
+  "description": "Контрактный hybrid_repair: отъезд 15:00 с запасом 180 мин → окно последнего дня до 12:00 (relaxed preferred 10:00–12:00, 120 мин). Каталог-срез только музеи, интересы «Музеи»; concept ставит museum-якорь (135 мин) на последний день → он не влезает в 120-мин окно и теряется (lost) → request(repair). Сценарий требует hybrid_repair (до 6 реальных попыток); V1–V11, судья j2.",
+  "input": {
+    "message": "Собери маршрут по Казани на 3 дня по музеям, без ужина. Уезжаем 16 июня в 15:00, нужен запас 3 часа до поезда.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Казань на 3 дня, ранний отъезд",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 3,
+        "travelers": 2,
+        "pace": "relaxed",
+        "interests": [
+          "Музеи"
+        ],
+        "notes": "без ужина",
+        "origin": "Москва"
+      },
+      "meta": {
+        "_eval_catalog_ids": [
+          "kazan_003",
+          "kazan_012",
+          "kazan_015",
+          "kazan_018",
+          "kazan_020",
+          "kazan_022",
+          "kazan_023"
+        ],
+        "hybrid": {
+          "tickets": {
+            "outbound": {
+              "mode": "other",
+              "time": 540,
+              "buffer": 45
+            },
+            "return": {
+              "mode": "other",
+              "time": 900,
+              "buffer": 180
+            }
+          }
+        }
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "plan_days": 3,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7a",
+      "V7b",
+      "V7c",
+      "V8",
+      "V10",
+      "V11"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b"
+    ],
+    "max_calls": 96,
+    "max_cost_rub": 4,
+    "fields": {
+      "operations": [
+        "hybrid_concept",
+        "hybrid_days",
+        "hybrid_repair"
+      ]
+    },
+    "arrival_departure": true
+  },
+  "judge": true
+}

@@ -1,0 +1,41 @@
+{
+ "_comment": "Веб-поиск координат для «Музей Горького», Казань: успех без координат — только ссылки и текстовые сниппеты (адрес, часы работы). Модель в content выдумала координаты. Точку подтвердить нечем → rejected и негативный кэш: повтор не должен платить снова.",
+ "status": 200,
+ "body": {
+  "id": "gen-eval-map-gorky-0001",
+  "object": "chat.completion",
+  "created": 1796000000,
+  "model": "qwen/qwen3.8-flash",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"results\": [{\"id\": \"0\", \"name\": \"Музей Горького\", \"aliases\": [], \"lat\": 55.7905, \"lon\": 49.122, \"source_urls\": [\"https://kazan-guide.example/places/muzey-gorkogo\"]}]}"
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 496,
+   "completion_tokens": 80,
+   "total_tokens": 576,
+   "cost_rub": 0.3712,
+   "server_tool_use": {"web_search_requests": 1},
+   "plugins": {
+    "web": {
+     "pipeline": {
+      "results": [
+       {"title": "Музей Горького — Казань",
+        "url": "https://kazan-guide.example/places/muzey-gorkogo",
+        "snippet": "Музей Горького в Казани расположен в доме Медведева на ул. Горького, 10. Часы работы: 10:00–18:00, выходной — понедельник."},
+       {"title": "Музей Горького: экспозиция",
+        "url": "https://museum-portal.example/kazan/gorky",
+        "snippet": "Экспозиция Музей Горького рассказывает о казанских годах писателя."}
+      ]
+     }
+    }
+   }
+  }
+ }
+}

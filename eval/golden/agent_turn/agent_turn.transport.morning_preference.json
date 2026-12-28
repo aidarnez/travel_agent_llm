@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "agent_turn.transport.morning_preference",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Хочу утром выехать, чтобы к обеду уже быть на месте",
+    "history": [],
+    "trip": {
+      "stage": "transport",
+      "brief": {
+        "destination": "Нижний Новгород",
+        "origin": "Санкт-Петербург",
+        "transport": "поезд или самолёт"
+      },
+      "meta": {
+        "ideas": [
+          {
+            "id": "i1",
+            "title": "Нижегородский кремль",
+            "category": "sight",
+            "description": "Крепость на слиянии Оки и Волги",
+            "status": "liked"
+          },
+          {
+            "id": "i2",
+            "title": "Чкаловская лестница",
+            "category": "walk",
+            "description": "Лестница к Волге",
+            "status": "liked"
+          }
+        ]
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {
+    "search_tickets": "fixtures/tickets_spb_nn.json"
+  },
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "transport"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 3,
+    "max_cost_rub": 1.5
+  },
+  "judge": true,
+  "regression": "R5"
+}

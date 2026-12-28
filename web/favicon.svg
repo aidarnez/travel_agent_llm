@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <title>Remanso</title>
+ <defs>
+  <linearGradient id="sea" x1=".16" y1="0" x2=".7" y2="1">
+   <stop stop-color="#39dbe9"/><stop offset=".57" stop-color="#008eef"/><stop offset="1" stop-color="#0752d6"/>
+  </linearGradient>
+ </defs>
+ <circle cx="32" cy="32" r="31" fill="url(#sea)"/>
+ <path fill="#fff" d="M34 9C22 16 16 26 14 38c7-3 13-4 20-3zM38 16v19c5 0 9 1 13 3-2-9-7-17-13-22zM10 42q22-6 44 0l-8 8c-6 5-20 5-27 0z"/>
+</svg>

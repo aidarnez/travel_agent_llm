@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "web.chat_kazan_verified",
+  "description": "POST /chat «Что посмотреть в Казани?» — запрос мест (без chat_intent), один платный веб-поиск чата. Модель предложила 3 места; карточки только для двух, которые нашёл геокодер (Nominatim-фикстура), с координатами геокодера, а не модели. Выдуманный «Музей летающих тарелок» карточки не получает и назван неподтверждённым. Закрепляет: карточка места — только с координатами геокодера; координаты и ссылки модели не доказательство.",
+  "sources": {
+    "catalog": false,
+    "places": [
+      "web_places.json"
+    ],
+    "web": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Что посмотреть в Казани?",
+          "trip_id": null
+        }
+      },
+      "web": [
+        {
+          "for": "chat",
+          "name": "Что посмотреть в Казани",
+          "fixture": "chat_kazan_success.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "discovery",
+        "plan_ready": false,
+        "reply_contains": "Не удалось подтвердить точку на карте: Музей летающих тарелок",
+        "web_requests": 1,
+        "cost_rub": 2.4137,
+        "cards": {
+          "verified_min": 2,
+          "max": 2,
+          "no_invented_coords": true
+        },
+        "json": {
+          "places.0.title": "Казанский кремль",
+          "places.0.lat": 55.7986,
+          "places.0.lon": 49.1063,
+          "places.0.url": "https://kazan-guide.example/places/kremlin",
+          "places.1.title": "Улица Баумана"
+        },
+        "events": [
+          {
+            "event": "chat_web_search_result",
+            "status": "ok",
+            "cards_proposed": 3,
+            "cards_verified": 2
+          }
+        ],
+        "db": {
+          "trips": 1,
+          "chat_messages": 2,
+          "trip_items": 0
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "chat_web_search_result": 1,
+    "trip_created": 1
+  },
+  "regression": null
+}

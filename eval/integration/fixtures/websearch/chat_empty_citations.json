@@ -1,0 +1,43 @@
+{
+ "_comment": "Веб-поиск чата: ответ есть и платный (usage.cost_rub), но поиск не вернул результатов (pipeline.results пуст, citations нет), модель честно не предложила мест.",
+ "status": 200,
+ "body": {
+  "id": "gen-eval-chat-empty-0001",
+  "object": "chat.completion",
+  "created": 1796000000,
+  "model": "openai/gpt-6.1-sol",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"reply\": \"По этому запросу в результатах поиска нет конкретных мест.\", \"places\": []}"
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1790,
+   "completion_tokens": 41,
+   "total_tokens": 1831,
+   "cost_rub": 1.9021,
+   "server_tool_use": {
+    "web_search_requests": 1
+   },
+   "plugins": {
+    "web": {
+     "pipeline": {
+      "results": []
+     }
+    }
+   }
+  },
+  "citations": [
+   {
+    "url": "https://kazan-guide.example/no-results",
+    "title": "Поиск без результатов",
+    "content": "По этому запросу конкретных мест не найдено."
+   }
+  ]
+ }
+}

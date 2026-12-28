@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "id": "routes.llm_fallback_note_trip",
+  "description": "LLM-fallback run_agent: поездка уже есть, но в ней только note (нет place/activity) → first_route=True, initial=False → оркестратор идёт в run_agent (route_source=llm), канонический agent_turn возвращает trip; поездка пересобирается моделью, deterministic=False.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips",
+        "json": {
+          "title": "Казань",
+          "destination": "Казань"
+        }
+      },
+      "expect": {
+        "status": 201,
+        "trip": {
+          "status": "draft",
+          "items": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/items",
+        "json": {
+          "day": 1,
+          "position": 0,
+          "kind": "note",
+          "title": "Заметка"
+        }
+      },
+      "expect": {
+        "status": 201
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Хочу маршрут по Казани на 2 дня",
+          "trip_id": "{trip_id}",
+          "brief": {
+            "destination": "Казань",
+            "days": 2
+          }
+        }
+      },
+      "llm": [
+        {
+          "label": "agent_turn",
+          "response": {
+            "reply": "Готово: маршрут по Казани на 2 дня.",
+            "stage": "planned",
+            "brief": {
+              "destination": "Казань",
+              "days": 2
+            },
+            "trip": {
+              "title": "Казань на 2 дня",
+              "destination": "Казань",
+              "days": [
+                {
+                  "day": 1,
+                  "title": "Кремль и центр",
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Казанский кремль",
+                      "start_time": "10:00",
+                      "duration_minutes": 90,
+                      "location_name": "Казанский кремль",
+                      "lat": 55.7986,
+                      "lon": 49.1063,
+                      "category": "sight",
+                      "description": "Белокаменный кремль Казани."
+                    },
+                    {
+                      "kind": "place",
+                      "title": "Мечеть Кул-Шариф",
+                      "start_time": "12:30",
+                      "duration_minutes": 60,
+                      "location_name": "Мечеть Кул-Шариф",
+                      "lat": 55.7983,
+                      "lon": 49.105,
+                      "category": "sight",
+                      "description": "Мечеть на территории кремля."
+                    },
+                    {
+                      "kind": "place",
+                      "title": "Улица Баумана",
+                      "start_time": "15:00",
+                      "duration_minutes": 60,
+                      "location_name": "Улица Баумана",
+                      "lat": 55.7906,
+                      "lon": 49.1147,
+                      "category": "walk",
+                      "description": "Пешеходная улица в центре."
+                    }
+                  ]
+                },
+                {
+                  "day": 2,
+                  "title": "Старый город",
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Старо-Татарская слобода",
+                      "start_time": "10:00",
+                      "duration_minutes": 60,
+                      "location_name": "Старо-Татарская слобода",
+                      "lat": 55.7808,
+                      "lon": 49.117,
+                      "category": "walk",
+                      "description": "Историческая слобода."
+                    },
+                    {
+                      "kind": "place",
+                      "title": "Озеро Кабан",
+                      "start_time": "12:30",
+                      "duration_minutes": 60,
+                      "location_name": "Озеро Кабан",
+                      "lat": 55.7769,
+                      "lon": 49.1222,
+                      "category": "walk",
+                      "description": "Озеро в Старо-Татарской слободе."
+                    },
+                    {
+                      "kind": "place",
+                      "title": "Дворец земледельцев",
+                      "start_time": "15:00",
+                      "duration_minutes": 60,
+                      "location_name": "Дворец земледельцев",
+                      "lat": 55.8008,
+                      "lon": 49.1048,
+                      "category": "sight",
+                      "description": "Здание у Кремлёвской набережной."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "route_source": "llm",
+        "stage": "planned",
+        "trip": {
+          "status": "planned",
+          "destination": "Казань",
+          "items": 6,
+          "days": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2,
+      "items": 6,
+      "route_source": "llm"
+    }
+  ],
+  "expect_events": {
+    "trip_planned": 1
+  }
+}

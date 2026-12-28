@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "web.map_conflict",
+  "description": "map-locations?web_search=true для «Дом Ушковой»: два результата поиска дают разные точки внутри Казани (~2.6 км) → status=conflicting_coordinates, координаты НЕ записаны (ни одна из точек и не точка модели), повторного запроса с другим названием нет. Закрепляет: при конфликте источников не выбирать одну из точек.",
+  "sources": {"catalog": false, "places": ["web_places.json"], "web": true},
+  "steps": [
+    {"request": {"method": "POST", "path": "/trips", "json": {"title": "Казань", "destination": "Казань"}},
+     "expect": {"status": 201}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 0, "kind": "place", "title": "Дом Ушковой"}},
+     "expect": {"status": 201}, "save": {"item": "id"}},
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/map-locations?web_search=true",
+                  "json": {"item_ids": ["{item}"]}},
+      "web": [{"for": "map", "name": "Дом Ушковой", "fixture": "map_ushkova_conflict.json"}],
+      "expect": {"status": 200, "len": 0, "web_requests": 1, "cost_rub": 0.4412,
+                 "items": {"lat_set": []},
+                 "events": [{"event": "map_web_place_result", "status": "conflicting_coordinates"},
+                            {"event": "map_locations_completed", "web_search": true, "saved_count": 0}]}
+    }
+  ],
+  "expect_events": {"map_web_place_result": 1, "map_web_retry": 0},
+  "regression": null
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "chat.patch_dates_updates_brief",
+  "description": "R9: поездка из анкеты (POST /chat/prepare, 14–16 июня 2030) → PATCH /trips/{id} с новыми датами (21–23 июня). Даты строки trips меняются, а meta.brief должен смениться вместе с ними: агент и prefetch читают бриф, и устаревшие даты в нём дают поиск и проверку id не по тем датам. Найдено в P4; исправление — P7.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2}}},
+      "expect": {"status": 201,
+                 "db_trip": {"start_date": "2030-06-14", "end_date": "2030-06-16",
+                             "meta.brief.start_date": "2030-06-14", "meta.brief.end_date": "2030-06-16"}},
+      "save": {"trip_id": "id"}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}", "json": {"start_date": "2030-06-21", "end_date": "2030-06-23"}},
+      "expect": {"status": 200, "json": {"start_date": "2030-06-21", "end_date": "2030-06-23"},
+                 "db_trip": {"start_date": "2030-06-21", "end_date": "2030-06-23",
+                             "meta.brief.start_date": "2030-06-21", "meta.brief.end_date": "2030-06-23"}}
+    },
+    {
+      "note": "повторный booking-search ищет по новым датам: ключ и search_dates — от 21–23 июня, не от старого брифа",
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "json": {"hotel.search_dates.start_date": "2030-06-21", "hotel.search_dates.end_date": "2030-06-23",
+                                         "outbound.search_dates.start_date": "2030-06-21", "return.search_dates.end_date": "2030-06-23"}}
+    }
+  ],
+  "expect_events": {"trip_created": 1},
+  "regression": "R9"
+}

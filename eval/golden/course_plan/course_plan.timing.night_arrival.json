@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "course_plan.timing.night_arrival",
+  "operation": "course_plan",
+  "description": "Ночной приезд 02:00 и буфер 45 мин → окно первого дня с 02:45; гибрид обязан уложить все пункты и их длительности в окна дней (V11).",
+  "input": {
+    "message": "Собери маршрут с учётом ночного приезда 14 июня: поезд прибывает в 02:00.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Казань, ночной приезд",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 3,
+        "travelers": 2,
+        "pace": "relaxed",
+        "start_date": "2030-06-14",
+        "origin": "Москва",
+        "notes": "без ужина, не больше 4 мест в день, проверь часы работы"
+      },
+      "meta": {
+        "hybrid": {
+          "tickets": {
+            "outbound": {
+              "mode": "other",
+              "time": 120,
+              "buffer": 45
+            },
+            "return": {
+              "mode": "other",
+              "time": 1260,
+              "buffer": 45
+            }
+          }
+        }
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "plan_days": 3,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7a",
+      "V7b",
+      "V7c",
+      "V8",
+      "V10",
+      "V11"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b"
+    ],
+    "max_calls": 24,
+    "max_cost_rub": 4,
+    "fields": {
+      "operations": [
+        "hybrid_concept",
+        "hybrid_days",
+        "hybrid_web"
+      ]
+    },
+    "arrival_departure": true
+  },
+  "judge": true
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "dialogue_actions.plan.kazan_museums_three_days",
+  "operation": "dialogue_actions",
+  "description": "Живой разбор хода (app.turn.interpret): новая поездка Казань на 3 дня с интересами — actions=plan, city/days извлечены.",
+  "input": {
+    "message": "Хочу поехать в Казань на 3 дня, интересуют музеи и гастрономия.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Новая поездка",
+      "destination": null,
+      "brief": {},
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 0.5,
+    "fields": {
+      "operations": ["dialogue_actions"],
+      "actions": ["plan"],
+      "destination": "Казань",
+      "days": 3
+    }
+  },
+  "judge": false
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "agent_force_plan.discovery.nn_three_days",
+  "operation": "agent_force_plan",
+  "input": {
+    "message": "Люблю архитектуру и вкусно поесть",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "brief": {
+        "destination": "Нижний Новгород",
+        "days": 3
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "intent": null,
+    "plan_days": 3,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 3,
+    "max_cost_rub": 1.5
+  },
+  "judge": true,
+  "regression": "R1"
+}

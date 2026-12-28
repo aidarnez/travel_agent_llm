@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "id": "routes.rules_kazan",
+  "description": "Бриф по правилам: «Хочу в Казань на 3 дня» без формы → dialogue_actions([]) → chat_intent (LLM-классификатор) → resolve_brief → simple_request по городам каталога (route_intent method=rules) → hybrid build → route_source=hybrid_agent.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Хочу в Казань на 3 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        },
+        {
+          "label": "chat_intent",
+          "response": {
+            "intent": "plan"
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "events": [
+          {
+            "event": "route_intent",
+            "method": "rules"
+          }
+        ],
+        "trip": {
+          "status": "planned",
+          "destination": "Казань",
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "numbered": true,
+          "unique_titles": true,
+          "geo_min": 0.8
+        },
+        "json": {
+          "trip.meta.brief.destination": "Казань",
+          "trip.meta.brief.days": 3
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 3 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_3",
+          "response": {
+            "days": [
+              {
+                "day": 3,
+                "visits": [
+                  [
+                    "32",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "33",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "7",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "8",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "9",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1,
+    "route_intent": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 3,
+      "expected_days": 3,
+      "route_source": "hybrid_agent"
+    }
+  ],
+  "regression": null
+}

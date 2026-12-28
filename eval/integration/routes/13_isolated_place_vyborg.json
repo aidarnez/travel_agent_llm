@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "id": "routes.isolated_place_vyborg",
+  "description": "R7: в каталоге Выборга плотный центр (6 мест в радиусе 1 км) и парк Монрепо в 2 км от всех. assemble_data выбирает якорь дня по удалённости (≥ 2 км), кластер Монрепо состоит из него одного — второй день получается из одного пункта. Ожидание: V3 (2–8 пунктов в дне) и в каждом дне ≥ 2 пунктов.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Выборг, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Выборг",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "trip": {
+          "status": "planned",
+          "destination": "Выборг",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12,
+          "min_items_per_day": 2,
+          "geo_min": 0.8,
+          "numbered": true,
+          "unique_titles": true
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Выборг на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "11",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "12",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "13",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "14",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "15",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "16",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "route_source": "hybrid_agent",
+      "items": 12
+    }
+  ],
+  "regression": "R7"
+}

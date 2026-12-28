@@ -1,0 +1,38 @@
+{
+ "_comment": "Веб-поиск координат (qwen + плагин web) для «Музей чак-чака», Казань: сниппет результата содержит координаты с подписью — точка подтверждается. Координаты модели в content другие (выдуманы) и использоваться не должны.",
+ "status": 200,
+ "body": {
+  "id": "gen-eval-map-chak-0001",
+  "object": "chat.completion",
+  "created": 1796000000,
+  "model": "qwen/qwen3.8-flash",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"results\": [{\"id\": \"0\", \"name\": \"Музей чак-чака\", \"aliases\": [], \"lat\": 55.7871, \"lon\": 49.1189, \"source_urls\": [\"https://kazan-guide.example/places/muzey-chak-chaka\"]}]}"
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 512,
+   "completion_tokens": 88,
+   "total_tokens": 600,
+   "cost_rub": 0.4183,
+   "server_tool_use": {"web_search_requests": 1},
+   "plugins": {
+    "web": {
+     "pipeline": {
+      "results": [
+       {"title": "Музей чак-чака — Казань, ул. Парижской Коммуны, 18",
+        "url": "https://kazan-guide.example/places/muzey-chak-chaka",
+        "snippet": "Музей чак-чака — частный музей татарской кухни и быта в Казани. Адрес: ул. Парижской Коммуны, 18. Координаты: 55.785600, 49.115000."}
+      ]
+     }
+    }
+   }
+  }
+ }
+}

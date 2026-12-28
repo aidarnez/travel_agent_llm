@@ -1,0 +1,443 @@
+{
+  "schema": "eval_run/2",
+  "run_id": "20261206T170200Z-c94e1d",
+  "created_at": "2026-12-06T17:02:00+00:00",
+  "suite": "route_description",
+  "repeats": 1,
+  "model": "qwen/qwen3.8-flash",
+  "judge_model": "openai/gpt-6.1-sol",
+  "rubric": "j1",
+  "temperature": 0.0,
+  "git_sha": "ab82e9e63901",
+  "completed": true,
+  "stopped_reason": null,
+  "metrics": {
+    "G1_pass_rate": 1.0,
+    "G1_pass_ci95": [
+      1.0,
+      1.0
+    ],
+    "G2_judge_mean": 5.0,
+    "G2_judge_ci95": [
+      5.0,
+      5.0
+    ],
+    "G2_judged": 2,
+    "G2_judge_failed": 0,
+    "G3_cost_rub_total": 0.0164,
+    "cost_rub_candidate": 0.0164,
+    "cost_rub_judge": 0,
+    "cost_rub_per_scenario": 0.0082,
+    "llm_calls": 0,
+    "llm_calls_judge": 0,
+    "judge_cache_hits": 2,
+    "judge_cache_misses": 0,
+    "errors": 0,
+    "scenarios": 2,
+    "runs": 2
+  },
+  "metric_values": {
+    "G1": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "unit": "ratio",
+      "direction": "higher",
+      "title": "G1 pass rate",
+      "short": "доля сценариев, прошедших все expect",
+      "section": "summary",
+      "key": "G1_pass_rate"
+    },
+    "G2": {
+      "value": 5.0,
+      "ci95": [
+        5.0,
+        5.0
+      ],
+      "unit": "score",
+      "direction": "higher",
+      "title": "G2 балл судьи (1–5)",
+      "short": "средняя оценка LLM-судьи",
+      "section": "summary",
+      "key": "G2_judge_mean"
+    },
+    "G2_judged": {
+      "value": 2,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "судья оценил",
+      "short": "сценарии с артефактом (ответ или план), получившие вердикт",
+      "section": "quality",
+      "key": "G2_judged"
+    },
+    "G2_judge_failed": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "судья не оценил",
+      "short": "вердикт не получен (сеть, парсинг); G2 не понижает, baseline не пишется",
+      "section": "quality",
+      "key": "G2_judge_failed"
+    },
+    "G3": {
+      "value": 0.0164,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "G3 стоимость прогона, ₽",
+      "short": "кандидат + судья, по usage.cost_rub",
+      "section": "summary",
+      "key": "G3_cost_rub_total"
+    },
+    "cost_candidate": {
+      "value": 0.0164,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "стоимость кандидата, ₽",
+      "short": "вызовы проверяемой модели (в replay — из исходного прогона)",
+      "section": "cost",
+      "key": "cost_rub_candidate"
+    },
+    "cost_judge": {
+      "value": 0,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "стоимость судьи, ₽",
+      "short": "новые (не из кэша) вердикты судьи",
+      "section": "cost",
+      "key": "cost_rub_judge"
+    },
+    "cost_per_scenario": {
+      "value": 0.0082,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "стоимость сценария, ₽",
+      "short": "средняя по сценариям, без судьи",
+      "section": "summary",
+      "key": "cost_rub_per_scenario"
+    },
+    "calls": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "вызовов LLM",
+      "short": "все вызовы прогона, включая судью; больше max_calls в сценарии — провал (calls=N)",
+      "section": "cost",
+      "key": "llm_calls"
+    },
+    "calls_judge": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "из них судья",
+      "short": "платные вызовы судьи (промахи кэша)",
+      "section": "cost",
+      "key": "llm_calls_judge"
+    },
+    "judge_cache_hits": {
+      "value": 2,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "судья: из кэша",
+      "short": "вердикты из sqlite-кэша — бесплатно",
+      "section": "quality",
+      "key": "judge_cache_hits"
+    },
+    "judge_cache_misses": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "судья: новых",
+      "short": "новые платные вердикты",
+      "section": "quality",
+      "key": "judge_cache_misses"
+    },
+    "errors": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "ошибки кандидата",
+      "short": "запуски, где вызов кандидата упал исключением",
+      "section": "summary",
+      "key": "errors"
+    },
+    "scenarios": {
+      "value": 2,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "сценариев",
+      "short": "уникальных сценариев в прогоне",
+      "section": "funnel",
+      "key": "scenarios"
+    },
+    "runs": {
+      "value": 2,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "запусков",
+      "short": "сценарии × повторы",
+      "section": "funnel",
+      "key": "runs"
+    }
+  },
+  "by_operation": {
+    "route_description": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": 5.0
+    }
+  },
+  "scenarios": {
+    "route_description.template.kaliningrad_three_days": {
+      "operation": "route_description",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.0089,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "route_description.template.kazan_two_days": {
+      "operation": "route_description",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.0075,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    }
+  },
+  "budget": {
+    "max_calls": 80,
+    "max_cost_rub": 60.0
+  },
+  "metric_docs": [
+    {
+      "key": "G1",
+      "title": "G1 pass rate",
+      "short": "доля сценариев, прошедших все expect",
+      "definition": "Доля сценариев, в которых выполнены все поля expect: структура плана и ответа, этап, интент, лимиты вызовов и стоимости. 1.0 — весь набор прошёл.",
+      "section": "summary",
+      "unit": "ratio",
+      "direction": "higher",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "G2",
+      "title": "G2 балл судьи (1–5)",
+      "short": "средняя оценка LLM-судьи",
+      "definition": "Средневзвешенная оценка LLM-судьи по рубрике j1: relevance 0.3, grounded 0.4, rules 0.2, language 0.1; шкала 1–5. Не оценённый вердикт — не ноль, а пропуск.",
+      "section": "summary",
+      "unit": "score",
+      "direction": "higher",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "G2_judged",
+      "title": "судья оценил",
+      "short": "сценарии с артефактом (ответ или план), получившие вердикт",
+      "definition": "сценарии с артефактом (ответ или план), получившие вердикт",
+      "section": "quality",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "G2_judge_failed",
+      "title": "судья не оценил",
+      "short": "вердикт не получен (сеть, парсинг); G2 не понижает, baseline не пишется",
+      "definition": "вердикт не получен (сеть, парсинг); G2 не понижает, baseline не пишется",
+      "section": "quality",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "G3",
+      "title": "G3 стоимость прогона, ₽",
+      "short": "кандидат + судья, по usage.cost_rub",
+      "definition": "Полная цена прогона в рублях по usage.cost_rub провайдера: вызовы кандидата + вердикты судьи. В replay стоимость кандидата перенесена из исходного прогона.",
+      "section": "summary",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "cost_candidate",
+      "title": "стоимость кандидата, ₽",
+      "short": "вызовы проверяемой модели (в replay — из исходного прогона)",
+      "definition": "вызовы проверяемой модели (в replay — из исходного прогона)",
+      "section": "cost",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "cost_judge",
+      "title": "стоимость судьи, ₽",
+      "short": "новые (не из кэша) вердикты судьи",
+      "definition": "новые (не из кэша) вердикты судьи",
+      "section": "cost",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "cost_per_scenario",
+      "title": "стоимость сценария, ₽",
+      "short": "средняя по сценариям, без судьи",
+      "definition": "средняя по сценариям, без судьи",
+      "section": "summary",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "calls",
+      "title": "вызовов LLM",
+      "short": "все вызовы прогона, включая судью; больше max_calls в сценарии — провал (calls=N)",
+      "definition": "Число вызовов модели. В expect сценария задан max_calls; превышение — провал (обычно лишние повторные поиски), в report.json это видно как «calls=N».",
+      "section": "cost",
+      "unit": "count",
+      "direction": "lower",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "calls_judge",
+      "title": "из них судья",
+      "short": "платные вызовы судьи (промахи кэша)",
+      "definition": "платные вызовы судьи (промахи кэша)",
+      "section": "cost",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "judge_cache_hits",
+      "title": "судья: из кэша",
+      "short": "вердикты из sqlite-кэша — бесплатно",
+      "definition": "Вердикты кэшируются в sqlite по ключу (рубрика, модель судьи, артефакт, контекст). Из кэша — повторно не платили; новые — платные вызовы судьи.",
+      "section": "quality",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "judge_cache_misses",
+      "title": "судья: новых",
+      "short": "новые платные вердикты",
+      "definition": "новые платные вердикты",
+      "section": "quality",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "errors",
+      "title": "ошибки кандидата",
+      "short": "запуски, где вызов кандидата упал исключением",
+      "definition": "запуски, где вызов кандидата упал исключением",
+      "section": "summary",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "scenarios",
+      "title": "сценариев",
+      "short": "уникальных сценариев в прогоне",
+      "definition": "уникальных сценариев в прогоне",
+      "section": "funnel",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "runs",
+      "title": "запусков",
+      "short": "сценарии × повторы",
+      "definition": "сценарии × повторы",
+      "section": "funnel",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "CI 95%",
+      "title": "доверительный интервал",
+      "short": "Бутстреп-интервал метрики: истинное значение лежит в нём с вероятностью 95%. Сравнение с baseline значимо, только когда интервалы не пересекаются.",
+      "definition": "Бутстреп-интервал метрики: истинное значение лежит в нём с вероятностью 95%. Сравнение с baseline значимо, только когда интервалы не пересекаются.",
+      "legend": true,
+      "kind": "term"
+    },
+    {
+      "key": "comparison",
+      "title": "сравнение с baseline",
+      "short": "«no significant change» — интервалы пересекаются; «better»/«worse» — не пересекаются в нужную сторону. Точечная разница без учёта CI значимой не считается.",
+      "definition": "«no significant change» — интервалы пересекаются; «better»/«worse» — не пересекаются в нужную сторону. Точечная разница без учёта CI значимой не считается.",
+      "legend": true,
+      "kind": "term"
+    },
+    {
+      "key": "expect",
+      "title": "что именно проверяется",
+      "short": "outcome — итог вызова: ok | error | fallback; stage_out_in — допустимые этапы после ответа; intent — классификация для chat_intent; plan_days — число дней в плане (0 — плана быть не должно); checks_pass — обязательные валидаторы V*; reply_must_not_match — запрещённые фразы (бронь, выдуманные цены); max_calls — лимит вызовов модели в сценарии; max_cost_rub — лимит стоимости сценария, ₽",
+      "definition": "outcome — итог вызова: ok | error | fallback; stage_out_in — допустимые этапы после ответа; intent — классификация для chat_intent; plan_days — число дней в плане (0 — плана быть не должно); checks_pass — обязательные валидаторы V*; reply_must_not_match — запрещённые фразы (бронь, выдуманные цены); max_calls — лимит вызовов модели в сценарии; max_cost_rub — лимит стоимости сценария, ₽",
+      "legend": true,
+      "kind": "term"
+    },
+    {
+      "key": "V1–V8",
+      "title": "детерминированные валидаторы",
+      "short": "детерминированные проверки плана и ответа — по строке на валидатор ниже",
+      "definition": "детерминированные проверки плана и ответа без LLM — по строке на проверку ниже",
+      "legend": true,
+      "kind": "checks",
+      "checks": {
+        "V1": "число дней в плане совпадает с брифом",
+        "V2": "дни пронумерованы подряд, без пропусков",
+        "V3": "плотность: 2–8 пунктов в каждом дне",
+        "V4": "время пунктов внутри дня не убывает",
+        "V5": "места не повторяются между днями (слоты «обед», «отдых» — можно)",
+        "V6": "геопокрытие: ≥ 80% мест (place/activity) с координатами",
+        "V7a": "этап ответа не переписан сервером",
+        "V7b": "ответ не урезан сервером до одного вопроса",
+        "V7c": "кнопки быстрых ответов не отброшены сервером",
+        "V8": "нет выдуманных id отелей и билетов (все есть в выдаче поиска)"
+      }
+    }
+  ],
+  "warnings": [
+    "replay: кандидат не вызывался, стоимость сценариев перенесена из исходного прогона (0.0164 ₽), вердикты судьи — из кэша (0 ₽)"
+  ],
+  "replay_of": "replay-smoke"
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "agent_turn.discovery.greeting_no_brief",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Привет! Хочу куда-нибудь съездить на выходные, но не знаю куда",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "brief": {},
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "discovery"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 2,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

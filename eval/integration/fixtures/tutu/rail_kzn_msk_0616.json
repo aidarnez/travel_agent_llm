@@ -1,0 +1,22 @@
+{
+  "tool": "search_rail",
+  "description": "Поезда Казань → Москва на 2030-06-16, 2 пассажира: два предложения. Ответ — JSON в content[].text (без structuredContent), как у части серверов MCP.",
+  "text": {
+    "offers": [
+      {"offer_id": "r-ret-1", "carriers": ["ФПК"],
+       "legs": [{"from": "Казань-Пасс.", "to": "Москва Казанская", "segments": [{"voyage_no": "741Г", "vehicle_meta": {"name": "Ласточка"}}]}],
+       "departure_at": "2030-06-16T17:40:00", "arrival_at": "2030-06-17T01:35:00", "duration_min": 475, "segments_count": 1,
+       "price": {"amount": 3100, "currency": "RUB"}, "price_party": {"amount": 6200, "currency": "RUB"},
+       "fares": {"seat_categories": {"SEDENTARY": {"price_from": 3100}}},
+       "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2060615&nnst2=2000000&date=16.06.2030",
+       "checkout_ref": {"product_type": "rail", "offer_id": "r-ret-1", "passengers": 2}},
+      {"offer_id": "r-ret-2", "carriers": ["ФПК"],
+       "legs": [{"from": "Казань-Пасс.", "to": "Москва Казанская", "segments": [{"voyage_no": "023Г", "vehicle_meta": {"name": "Татарстан"}}]}],
+       "departure_at": "2030-06-16T19:30:00", "arrival_at": "2030-06-17T07:20:00", "duration_min": 710, "segments_count": 1,
+       "price": {"amount": 4300, "currency": "RUB"}, "price_party": {"amount": 8600, "currency": "RUB"},
+       "fares": {"seat_categories": {"COMPARTMENT": {"price_from": 4300}}},
+       "search_results_url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2060615&nnst2=2000000&date=16.06.2030",
+       "checkout_ref": {"product_type": "rail", "offer_id": "r-ret-2", "passengers": 2}}
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "bookings.single_flight",
+  "tutu": true,
+  "description": "Single-flight. Анкета без города отправления: в фоне ищутся только отели. Город отправления появляется в настройках (PATCH /me/preferences — prefetch не запускается). Два параллельных booking-search по одному ключу: один вызов MCP на направление; оба ответа — loading (опрос не ждёт поиск, задача общая), следующий опрос — ready из той же задачи. Два параллельных refresh — тоже по одному вызову на секцию.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "travelers": 2, "transport": "поезд"}}},
+      "mcp": [{"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}],
+      "expect": {"status": 201, "mcp_requests": {"search_hotels": 1}}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/me/preferences", "json": {"preferences": {"home_city": "Москва"}}},
+      "expect": {"status": 200, "mcp_requests": 0}
+    },
+    {
+      "concurrent": 2,
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"}
+      ],
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "loading", "return": "loading"},
+                 "mcp_requests": {"search_rail": 2}, "cache": {"hits": 4, "misses": 2}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0}}
+    },
+    {
+      "concurrent": 2,
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {"refresh": true}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 200, "sections": {"hotel": "loading", "outbound": "loading", "return": "loading"},
+                 "mcp_requests": {"search_rail": 2, "search_hotels": 1}, "cache": {"hits": 3, "misses": 3}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"}, "mcp_requests": 0}
+    }
+  ],
+  "regression": "R10"
+}

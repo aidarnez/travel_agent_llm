@@ -1,0 +1,71 @@
+{
+  "note": "синтетика",
+  "outbound": [
+    {
+      "id": "t-nn-o1",
+      "mode": "rail",
+      "carrier": "Синтетик-Рейл",
+      "number": "060А",
+      "from": "Санкт-Петербург (Московский вокзал)",
+      "to": "Нижний Новгород (Московский вокзал)",
+      "departure_time": "21:50",
+      "arrival_time": "11:05",
+      "arrival_day_offset": 1,
+      "duration_min": 795,
+      "transfers": 0,
+      "price_per_person": 3900,
+      "details": "купе",
+      "rating": null
+    },
+    {
+      "id": "t-nn-o2",
+      "mode": "avia",
+      "carrier": "Тест Эйр",
+      "number": "TA 3305",
+      "from": "Санкт-Петербург (Пулково)",
+      "to": "Нижний Новгород (Стригино)",
+      "departure_time": "08:20",
+      "arrival_time": "10:10",
+      "arrival_day_offset": 0,
+      "duration_min": 110,
+      "transfers": 0,
+      "price_per_person": 5600,
+      "details": "только ручная кладь",
+      "rating": 4.1
+    },
+    {
+      "id": "t-nn-o3",
+      "mode": "rail",
+      "carrier": "Синтетик-Рейл",
+      "number": "752А + 724Н",
+      "from": "Санкт-Петербург (Московский вокзал)",
+      "to": "Нижний Новгород (Московский вокзал)",
+      "departure_time": "05:30",
+      "arrival_time": "13:40",
+      "arrival_day_offset": 0,
+      "duration_min": 490,
+      "transfers": 1,
+      "price_per_person": 6100,
+      "details": "сидячий, пересадка в Москве",
+      "rating": null
+    }
+  ],
+  "return": [
+    {
+      "id": "t-nn-r1",
+      "mode": "rail",
+      "carrier": "Синтетик-Рейл",
+      "number": "059Г",
+      "from": "Нижний Новгород (Московский вокзал)",
+      "to": "Санкт-Петербург (Московский вокзал)",
+      "departure_time": "20:15",
+      "arrival_time": "09:40",
+      "arrival_day_offset": 1,
+      "duration_min": 805,
+      "transfers": 0,
+      "price_per_person": 3900,
+      "details": "купе",
+      "rating": null
+    }
+  ]
+}

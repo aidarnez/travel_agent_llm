@@ -1,0 +1,577 @@
+{
+ "_comment": "Ответы Nominatim (geocode: запрос → строки) и Overpass (places: город → elements) для набора routes. Координаты реальные (округлены), wikidata вымышленные. Ответ выбирается по нормализованному запросу (Nominatim) и по центру города внутри bbox запроса (Overpass).",
+ "geocode": {
+  "Калуга": [
+   {
+    "name": "Калуга",
+    "display_name": "Калуга, Калужская область, Россия",
+    "lat": "54.513800",
+    "lon": "36.261200",
+    "addresstype": "city",
+    "category": "place",
+    "type": "city",
+    "boundingbox": [
+     "54.433800",
+     "54.593800",
+     "36.117200",
+     "36.405200"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Калуга"
+    }
+   }
+  ],
+  "Тверь": [
+   {
+    "name": "Тверь",
+    "display_name": "Тверь, Тверская область, Россия",
+    "lat": "56.858700",
+    "lon": "35.917600",
+    "addresstype": "city",
+    "category": "place",
+    "type": "city",
+    "boundingbox": [
+     "56.778700",
+     "56.938700",
+     "35.773600",
+     "36.061600"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Тверь"
+    }
+   }
+  ],
+  "Псков": [
+   {
+    "name": "Псков",
+    "display_name": "Псков, Псковская область, Россия",
+    "lat": "57.813600",
+    "lon": "28.349600",
+    "addresstype": "city",
+    "category": "place",
+    "type": "city",
+    "boundingbox": [
+     "57.733600",
+     "57.893600",
+     "28.205600",
+     "28.493600"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Псков"
+    }
+   }
+  ],
+  "Владимир": [
+   {
+    "name": "Владимир",
+    "display_name": "Владимир, Владимирская область, Россия",
+    "lat": "56.129000",
+    "lon": "40.406600",
+    "addresstype": "city",
+    "category": "place",
+    "type": "city",
+    "boundingbox": [
+     "56.049000",
+     "56.209000",
+     "40.262600",
+     "40.550600"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Владимир"
+    }
+   }
+  ],
+  "Татарстан": [
+   {
+    "name": "Татарстан",
+    "display_name": "Татарстан, Россия",
+    "lat": "55.350000",
+    "lon": "50.900000",
+    "addresstype": "state",
+    "category": "place",
+    "type": "state",
+    "boundingbox": [
+     "53.970000",
+     "56.680000",
+     "47.250000",
+     "54.270000"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Татарстан"
+    }
+   }
+  ],
+  "Казань, Татарстан": [
+   {
+    "name": "Казань",
+    "display_name": "Казань, Татарстан, Россия",
+    "lat": "55.796400",
+    "lon": "49.108900",
+    "addresstype": "city",
+    "category": "place",
+    "type": "city",
+    "boundingbox": [
+     "55.716400",
+     "55.876400",
+     "48.964900",
+     "49.252900"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Казань"
+    }
+   }
+  ],
+  "Елабуга, Татарстан": [
+   {
+    "name": "Елабуга",
+    "display_name": "Елабуга, Татарстан, Россия",
+    "lat": "55.756700",
+    "lon": "52.054500",
+    "addresstype": "town",
+    "category": "place",
+    "type": "town",
+    "boundingbox": [
+     "55.676700",
+     "55.836700",
+     "51.910500",
+     "52.198500"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Елабуга"
+    }
+   }
+  ],
+  "Набережные Челны, Татарстан": [
+   {
+    "name": "Набережные Челны",
+    "display_name": "Набережные Челны, Татарстан, Россия",
+    "lat": "55.743600",
+    "lon": "52.395800",
+    "addresstype": "city",
+    "category": "place",
+    "type": "city",
+    "boundingbox": [
+     "55.663600",
+     "55.823600",
+     "52.251800",
+     "52.539800"
+    ],
+    "address": {
+     "country_code": "ru"
+    },
+    "namedetails": {
+     "name": "Набережные Челны"
+    }
+   }
+  ]
+ },
+ "places": {
+  "Калуга": [
+   {
+    "type": "way",
+    "id": 900001,
+    "tags": {
+     "tourism": "museum",
+     "name": "Государственный музей истории космонавтики имени К. Э. Циолковского",
+     "wikidata": "Q4198001",
+     "wikipedia": "ru:Государственный музей истории космонавтики"
+    },
+    "center": {
+     "lat": 54.5144,
+     "lon": 36.235
+    }
+   },
+   {
+    "type": "node",
+    "id": 900002,
+    "tags": {
+     "tourism": "museum",
+     "name": "Дом-музей К. Э. Циолковского",
+     "wikidata": "Q4198002"
+    },
+    "lat": 54.5099,
+    "lon": 36.2369
+   },
+   {
+    "type": "relation",
+    "id": 900003,
+    "tags": {
+     "amenity": "place_of_worship",
+     "name": "Свято-Троицкий кафедральный собор",
+     "wikidata": "Q4198003"
+    },
+    "center": {
+     "lat": 54.5122,
+     "lon": 36.2541
+    }
+   },
+   {
+    "type": "node",
+    "id": 900004,
+    "tags": {
+     "tourism": "museum",
+     "name": "Калужский областной художественный музей",
+     "wikidata": "Q4198004"
+    },
+    "lat": 54.5097,
+    "lon": 36.2546
+   },
+   {
+    "type": "way",
+    "id": 900005,
+    "tags": {
+     "leisure": "park",
+     "name": "Центральный парк культуры и отдыха"
+    },
+    "center": {
+     "lat": 54.511,
+     "lon": 36.256
+    }
+   },
+   {
+    "type": "node",
+    "id": 900006,
+    "tags": {
+     "tourism": "attraction",
+     "name": "Гостиный двор",
+     "wikidata": "Q4198005"
+    },
+    "lat": 54.511,
+    "lon": 36.2524
+   },
+   {
+    "type": "way",
+    "id": 900007,
+    "tags": {
+     "amenity": "theatre",
+     "name": "Калужский областной драматический театр",
+     "wikidata": "Q4198006"
+    },
+    "center": {
+     "lat": 54.5127,
+     "lon": 36.2633
+    }
+   },
+   {
+    "type": "way",
+    "id": 900008,
+    "tags": {
+     "tourism": "museum",
+     "name": "Палаты Коробовых",
+     "wikidata": "Q4198007"
+    },
+    "center": {
+     "lat": 54.5065,
+     "lon": 36.251
+    }
+   },
+   {
+    "type": "way",
+    "id": 900009,
+    "tags": {
+     "leisure": "park",
+     "name": "Березуйский овраг"
+    },
+    "center": {
+     "lat": 54.517,
+     "lon": 36.2635
+    }
+   },
+   {
+    "type": "node",
+    "id": 900010,
+    "tags": {
+     "tourism": "attraction",
+     "name": "Каменный мост",
+     "wikidata": "Q4198008"
+    },
+    "lat": 54.5096,
+    "lon": 36.262
+   },
+   {
+    "type": "node",
+    "id": 900011,
+    "tags": {
+     "tourism": "museum",
+     "name": "Музей-усадьба Золотарёвых",
+     "wikidata": "Q4198009"
+    },
+    "lat": 54.5084,
+    "lon": 36.2571
+   },
+   {
+    "type": "node",
+    "id": 900012,
+    "tags": {
+     "tourism": "viewpoint",
+     "name": "Смотровая площадка на Оке"
+    },
+    "lat": 54.504,
+    "lon": 36.26
+   }
+  ],
+  "Тверь": [
+   {
+    "type": "way",
+    "id": 900013,
+    "tags": {
+     "tourism": "museum",
+     "name": "Тверской императорский дворец",
+     "wikidata": "Q4410001",
+     "wikipedia": "ru:Путевой дворец (Тверь)"
+    },
+    "center": {
+     "lat": 56.8636,
+     "lon": 35.9107
+    }
+   },
+   {
+    "type": "way",
+    "id": 900014,
+    "tags": {
+     "leisure": "park",
+     "name": "Городской сад"
+    },
+    "center": {
+     "lat": 56.865,
+     "lon": 35.9123
+    }
+   },
+   {
+    "type": "way",
+    "id": 900015,
+    "tags": {
+     "amenity": "theatre",
+     "name": "Тверской академический театр драмы",
+     "wikidata": "Q4410003"
+    },
+    "center": {
+     "lat": 56.858,
+     "lon": 35.907
+    }
+   },
+   {
+    "type": "node",
+    "id": 900016,
+    "tags": {
+     "historic": "monument",
+     "name": "Памятник Афанасию Никитину",
+     "wikidata": "Q4410004"
+    },
+    "lat": 56.8628,
+    "lon": 35.9035
+   },
+   {
+    "type": "node",
+    "id": 900017,
+    "tags": {
+     "tourism": "viewpoint",
+     "name": "Смотровая площадка у Староволжского моста"
+    },
+    "lat": 56.8642,
+    "lon": 35.902
+   }
+  ],
+  "Владимир": [
+   {
+    "type": "node",
+    "id": 900018,
+    "tags": {
+     "tourism": "attraction",
+     "name": "Золотые ворота",
+     "wikidata": "Q2001",
+     "wikipedia": "ru:Золотые ворота (Владимир)"
+    },
+    "lat": 56.1272,
+    "lon": 40.3971
+   },
+   {
+    "type": "way",
+    "id": 900019,
+    "tags": {
+     "tourism": "museum",
+     "name": "Золотые ворота",
+     "wikidata": "Q2001"
+    },
+    "center": {
+     "lat": 56.1271,
+     "lon": 40.397
+    }
+   },
+   {
+    "type": "relation",
+    "id": 900020,
+    "tags": {
+     "amenity": "place_of_worship",
+     "name": "Успенский собор",
+     "wikidata": "Q2002",
+     "wikipedia": "ru:Успенский собор (Владимир)"
+    },
+    "center": {
+     "lat": 56.127,
+     "lon": 40.4105
+    }
+   },
+   {
+    "type": "node",
+    "id": 900021,
+    "tags": {
+     "tourism": "attraction",
+     "name": "Успенский Собор"
+    },
+    "lat": 56.1271,
+    "lon": 40.4107
+   },
+   {
+    "type": "way",
+    "id": 900022,
+    "tags": {
+     "amenity": "place_of_worship",
+     "name": "Дмитриевский собор",
+     "wikidata": "Q2003",
+     "wikipedia": "ru:Дмитриевский собор"
+    },
+    "center": {
+     "lat": 56.129,
+     "lon": 40.4122
+    }
+   },
+   {
+    "type": "node",
+    "id": 900023,
+    "tags": {
+     "tourism": "museum",
+     "name": "Водонапорная башня",
+     "wikidata": "Q2005"
+    },
+    "lat": 56.1268,
+    "lon": 40.3993
+   },
+   {
+    "type": "way",
+    "id": 900024,
+    "tags": {
+     "tourism": "museum",
+     "name": "Палаты",
+     "wikidata": "Q2006"
+    },
+    "center": {
+     "lat": 56.1281,
+     "lon": 40.4092
+    }
+   },
+   {
+    "type": "way",
+    "id": 900025,
+    "tags": {
+     "leisure": "garden",
+     "name": "Патриарший сад"
+    },
+    "center": {
+     "lat": 56.1238,
+     "lon": 40.4135
+    }
+   },
+   {
+    "type": "node",
+    "id": 900026,
+    "tags": {
+     "tourism": "viewpoint",
+     "name": "Смотровая площадка у Успенского собора"
+    },
+    "lat": 56.1264,
+    "lon": 40.41
+   },
+   {
+    "type": "node",
+    "id": 900027,
+    "tags": {
+     "tourism": "museum",
+     "name": "Музей хрусталя, лаковой миниатюры и вышивки",
+     "wikidata": "Q2007"
+    },
+    "lat": 56.1281,
+    "lon": 40.4027
+   },
+   {
+    "type": "node",
+    "id": 900028,
+    "tags": {
+     "tourism": "museum",
+     "name": "Музей хрусталя, лаковой миниатюры и вышивки",
+     "wikidata": "Q2007"
+    },
+    "lat": 56.1281,
+    "lon": 40.4027
+   },
+   {
+    "type": "way",
+    "id": 900029,
+    "tags": {
+     "amenity": "place_of_worship",
+     "name": "Княгинин монастырь",
+     "wikidata": "Q2004"
+    },
+    "center": {
+     "lat": 56.1339,
+     "lon": 40.3944
+    }
+   },
+   {
+    "type": "way",
+    "id": 900030,
+    "tags": {
+     "amenity": "place_of_worship",
+     "name": "Церковь Николы в Галейской",
+     "wikidata": "Q2008"
+    },
+    "center": {
+     "lat": 56.1255,
+     "lon": 40.389
+    }
+   },
+   {
+    "type": "node",
+    "id": 900031,
+    "tags": {
+     "historic": "monument",
+     "name": "Памятник Владимиру и Фёдору",
+     "wikidata": "Q2009"
+    },
+    "lat": 56.1262,
+    "lon": 40.407
+   },
+   {
+    "type": "node",
+    "id": 900032,
+    "tags": {
+     "historic": "monument",
+     "name": "Памятник Владимиру и Федору"
+    },
+    "lat": 56.1262,
+    "lon": 40.4071
+   }
+  ]
+ }
+}

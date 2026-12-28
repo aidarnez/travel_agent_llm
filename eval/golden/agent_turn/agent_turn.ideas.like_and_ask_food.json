@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "agent_turn.ideas.like_and_ask_food",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Кремль понравился. А что есть гастрономическое?",
+    "history": [
+      {
+        "role": "assistant",
+        "content": "Вот несколько идей для Казани: Кремль, улица Баумана, Старо-Татарская слобода. Что нравится?"
+      }
+    ],
+    "trip": {
+      "stage": "ideas",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва"
+      },
+      "meta": {
+        "ideas": [
+          {
+            "id": "i1",
+            "title": "Казанский Кремль",
+            "category": "sight",
+            "description": "Белокаменная крепость и мечеть Кул-Шариф",
+            "status": "liked"
+          },
+          {
+            "id": "i2",
+            "title": "Улица Баумана",
+            "category": "walk",
+            "description": "Пешеходная улица в центре",
+            "status": "proposed"
+          },
+          {
+            "id": "i3",
+            "title": "Старо-Татарская слобода",
+            "category": "walk",
+            "description": "Исторический квартал",
+            "status": "proposed"
+          }
+        ]
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "ideas"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 2,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

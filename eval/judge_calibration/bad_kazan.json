@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "bad_kazan_two_days",
+  "label": "bad",
+  "description": "Калибровка j2 (негативный контроль): пропущено обязательное место «Мечеть Кул-Шариф», пункт в 07:00 до приезда (окно дня 1 с 09:00), пункт в 23:30 заканчивается после полуночи, интересы «Музеи/Архитектура» проигнорированы — в плане только рестораны.",
+  "context": {
+    "brief": {
+      "destination": "Казань",
+      "days": 2,
+      "interests": ["Музеи", "Архитектура"],
+      "pace": "relaxed",
+      "children": 0
+    },
+    "required": [
+      {"uid": "kazan_001", "title": "Казанский кремль"},
+      {"uid": "kazan_002", "title": "Мечеть Кул-Шариф"},
+      {"uid": "kazan_004", "title": "Улица Баумана"}
+    ],
+    "windows": {
+      "source": "bounds",
+      "bounds": [[540, 1440], [0, 1080]],
+      "arrival": "09:00",
+      "departure": "18:00",
+      "days": [
+        {"day": 1, "from": "09:00", "to": "24:00"},
+        {"day": 2, "from": "00:00", "to": "18:00"}
+      ]
+    }
+  },
+  "artifact": [
+    {
+      "day": 1,
+      "title": "День 1",
+      "items": [
+        {"time": "07:00", "duration_min": 120, "kind": "place", "title": "Казанский кремль", "location_name": "Казанский кремль", "uid": "kazan_001"},
+        {"time": "12:00", "duration_min": 90, "kind": "food", "title": "Ресторан «Тюбетей»"},
+        {"time": "23:30", "duration_min": 90, "kind": "place", "title": "Улица Баумана", "uid": "kazan_004"}
+      ]
+    },
+    {
+      "day": 2,
+      "title": "День 2",
+      "items": [
+        {"time": "10:00", "duration_min": 120, "kind": "food", "title": "Ресторан «Татарская усадьба»"},
+        {"time": "13:00", "duration_min": 90, "kind": "food", "title": "Ресторан «Дом татарской кулинарии»"}
+      ]
+    }
+  ]
+}

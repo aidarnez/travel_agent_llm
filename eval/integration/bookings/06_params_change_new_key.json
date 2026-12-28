@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "bookings.params_change_new_key",
+  "tutu": true,
+  "description": "Смена параметров: PATCH /trips/{id} сдвигает даты на неделю → prefetch ищет заново (3 вызова на шаге PATCH). booking-search: search_key всех секций новый, варианты — только новые (r2-*, h-201), старые не подмешиваются. Выбор по старому search_key отклоняется (404, без вызовов MCP); по новому — сохраняется со ссылкой checkout. Закрепляет: выдача и выбор по старым датам не попадают в поездку после смены параметров.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2, "transport": "поезд"}}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 201, "mcp_requests": 3}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"}, "mcp_requests": 0},
+      "save": {"old_out_key": "outbound.key"}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}", "json": {"start_date": "2030-06-21", "end_date": "2030-06-23"}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва", "departure_date": "2030-06-21"}, "fixture": "rail_msk_kzn_0621.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань", "departure_date": "2030-06-23"}, "fixture": "rail_kzn_msk_0623.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань", "check_in": "2030-06-21", "check_out": "2030-06-23"}, "fixture": "hotels_kazan_0621.json"}
+      ],
+      "expect": {"status": 200, "mcp_requests": {"search_rail": 2, "search_hotels": 1}, "cache": {"misses": 3},
+                 "json": {"start_date": "2030-06-21", "end_date": "2030-06-23"}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"}, "mcp_requests": 0,
+                 "search_key_changed": {"hotel": true, "outbound": true, "return": true},
+                 "json_len": {"outbound.result.items": 1, "return.result.items": 1, "hotel.result.items": 1},
+                 "json": {"outbound.result.items.0.id": "r2-out-1", "outbound.result.date": "2030-06-21",
+                          "return.result.items.0.id": "r2-ret-1", "hotel.result.items.0.id": "h-201",
+                          "hotel.result.check_in": "2030-06-21",
+                          "hotel.search_dates": {"start_date": "2030-06-21", "end_date": "2030-06-23"}}},
+      "save": {"new_out_key": "outbound.key"}
+    },
+    {
+      "note": "вариант прошлой выдачи по прошлому ключу — недоступен",
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/choice", "json": {"kind": "outbound", "item_id": "r-out-2", "search_key": "{old_out_key}"}},
+      "expect": {"status": 404, "detail_contains": "Обновите поиск", "mcp_requests": 0, "choice_in_meta": {"outbound": null}}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/choice", "json": {"kind": "outbound", "item_id": "r2-out-1", "search_key": "{new_out_key}"}},
+      "mcp": [{"tool": "create_checkout_link", "args": {"offer_id": "r2-out-1"}, "fixture": "checkout_ok.json"}],
+      "expect": {"status": 200, "mcp_requests": {"create_checkout_link": 1},
+                 "choice_in_meta": {"outbound": {"id": "r2-out-1", "departure_at": "2030-06-21T06:50:00", "price_total": 6600,
+                                                 "url": "https://www.tutu.ru/checkout/rail/r2-out-1?utm_source=remanso"}}}
+    }
+  ],
+  "regression": null
+}

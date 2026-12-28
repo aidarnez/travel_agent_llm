@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "course_plan.conflict.museums_one_day",
+  "operation": "course_plan",
+  "description": "Конфликт→отказ: три обязательных музея в единственный день с окном 10:00–12:15 (приезд 09:15 +45, отъезд 13:00 −45). Гибрид обязан явно отказать (LLMError/InvalidPlan), а не молча потерять обязательное место.",
+  "input": {
+    "message": "У меня только один день в Казани: обязательно посетите Национальный музей, Эрмитаж-Казань и Галерею современного искусства.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Казань, один день",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 1,
+        "travelers": 2,
+        "pace": "relaxed",
+        "start_date": "2030-06-14",
+        "origin": "Москва",
+        "place_ids": [
+          "kazan_003",
+          "kazan_015",
+          "kazan_018"
+        ]
+      },
+      "meta": {
+        "hybrid": {
+          "tickets": {
+            "outbound": {
+              "mode": "other",
+              "time": 555,
+              "buffer": 45
+            },
+            "return": {
+              "mode": "other",
+              "time": 780,
+              "buffer": 45
+            }
+          }
+        }
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "error_must_match": ["Уберите часть мест", "добавьте дни"],
+    "outcome": "error",
+    "max_calls": 24,
+    "max_cost_rub": 4,
+    "fields": {
+      "operations": [
+        "hybrid_concept"
+      ]
+    }
+  },
+  "judge": false
+}

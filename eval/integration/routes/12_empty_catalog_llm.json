@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "routes.empty_catalog_502",
+  "description": "Пустой каталог: таблицы attractions нет, OSM/Википедии нет → hybrid prepare не находит мест для посещения → InvalidPlan → 502 «Не нашлось мест для посещения…». Прежний fallback на LLM-агента после merge недоступен: initial всегда идёт в hybrid build.",
+  "sources": {
+    "catalog": false
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Кострома, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Кострома",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "",
+            "days": []
+          }
+        }
+      ],
+      "expect": {
+        "status": 502,
+        "detail_contains": "В городе пока нет доступных мест",
+        "db": {
+          "trips": 0,
+          "trip_items": 0,
+          "chat_messages": 0
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 0,
+    "trip_planned": 0
+  },
+  "expect_checks": [],
+  "expect_planned": [],
+  "regression": null
+}

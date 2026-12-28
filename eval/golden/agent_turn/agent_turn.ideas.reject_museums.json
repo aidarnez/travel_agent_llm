@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "agent_turn.ideas.reject_museums",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Музеи не очень хочу, лучше что-то на природе или прогулки",
+    "history": [],
+    "trip": {
+      "stage": "ideas",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва"
+      },
+      "meta": {
+        "ideas": [
+          {
+            "id": "i1",
+            "title": "Казанский Кремль",
+            "category": "sight",
+            "description": "Белокаменная крепость и мечеть Кул-Шариф",
+            "status": "liked"
+          },
+          {
+            "id": "i2",
+            "title": "Улица Баумана",
+            "category": "walk",
+            "description": "Пешеходная улица в центре",
+            "status": "proposed"
+          },
+          {
+            "id": "i3",
+            "title": "Старо-Татарская слобода",
+            "category": "walk",
+            "description": "Исторический квартал",
+            "status": "proposed"
+          }
+        ]
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "ideas"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 2,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

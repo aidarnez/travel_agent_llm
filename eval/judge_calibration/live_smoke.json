@@ -1,0 +1,39 @@
+{
+  "schema": "judge_calibration_smoke/1",
+  "date": "2026-12-26",
+  "rubric": "j2",
+  "judge_model": "openai/gpt-6.1-sol",
+  "fixtures": {
+    "good": "good_kazan.json",
+    "bad": "bad_kazan.json"
+  },
+  "command": "RUN_LIVE_JUDGE=1 python -m pytest -q -s -m slow tests/test_eval_route_judge.py -k live",
+  "good": {
+    "total": 5.0,
+    "scores": {
+      "relevance": 5,
+      "grounded": 5,
+      "rules": 5,
+      "wishes": 5,
+      "timing": 5,
+      "language": 5
+    },
+    "cost_rub": 0.40218818
+  },
+  "bad": {
+    "total": 3.05,
+    "scores": {
+      "relevance": 3,
+      "grounded": 3,
+      "rules": 5,
+      "wishes": 2,
+      "timing": 1,
+      "language": 4
+    },
+    "cost_rub": 0.36485139
+  },
+  "total_cost_rub": 0.76703957,
+  "good_gt_bad": true,
+  "cache": "eval/.cache/judge.sqlite3; повторный запуск того же теста — 2 попадания в кэш, 0 вызовов и 0 ₽",
+  "note": "Первый живой smoke калибровки j2. Баллы — взвешенное среднее по CRITERIA (1–5); стоимость — usage.cost_rub ответа провайдера."
+}

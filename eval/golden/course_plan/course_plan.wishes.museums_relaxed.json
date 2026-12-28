@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "course_plan.wishes.museums_relaxed",
+  "operation": "course_plan",
+  "description": "Пожелания: интересы «Музеи», спокойный темп, 2 дня. Судья j2 проверяет wishes/timing по контексту brief/required/windows/known_places.",
+  "input": {
+    "message": "Хочу спокойный маршрут по Казани на 2 дня: побольше музеев, без спешки.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Казань, музеи и спокойный темп",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 2,
+        "travelers": 2,
+        "pace": "relaxed",
+        "interests": [
+          "Музеи"
+        ],
+        "notes": "без ужина, не больше 4 мест в день"
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "plan_days": 2,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7a",
+      "V7b",
+      "V7c",
+      "V8",
+      "V10",
+      "V11"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b"
+    ],
+    "max_calls": 24,
+    "max_cost_rub": 4,
+    "fields": {
+      "operations": [
+        "hybrid_concept",
+        "hybrid_days"
+      ]
+    },
+    "arrival_departure": {
+      "bounds": [
+        [
+          0,
+          1440
+        ],
+        [
+          0,
+          1440
+        ]
+      ]
+    }
+  },
+  "judge": true
+}

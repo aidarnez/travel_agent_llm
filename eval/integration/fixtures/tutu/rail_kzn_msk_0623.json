@@ -1,0 +1,14 @@
+{
+  "tool": "search_rail",
+  "description": "Поезда Казань → Москва на 2030-06-23 (даты сдвинуты): одно предложение с новым id.",
+  "structured": {
+    "offers": [
+      {"offer_id": "r2-ret-1", "carriers": ["ФПК"],
+       "legs": [{"from": "Казань-Пасс.", "to": "Москва Казанская", "segments": [{"voyage_no": "741Г", "vehicle_meta": {"name": "Ласточка"}}]}],
+       "departure_at": "2030-06-23T17:40:00", "arrival_at": "2030-06-24T01:35:00", "duration_min": 475, "segments_count": 1,
+       "price": {"amount": 3300, "currency": "RUB"}, "price_party": {"amount": 6600, "currency": "RUB"},
+       "fares": {"seat_categories": {"SEDENTARY": {"price_from": 3300}}},
+       "checkout_ref": {"product_type": "rail", "offer_id": "r2-ret-1", "passengers": 2}}
+    ]
+  }
+}

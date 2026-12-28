@@ -1,0 +1,5 @@
+{
+  "tool": "search_hotels",
+  "description": "Пустая выдача отелей: hotels = [].",
+  "structured": {"meta": {"resolved_geo": {"name": "Казань"}}, "stay": {"check_in": "2030-06-14", "check_out": "2030-06-16", "nights": 2}, "hotels": []}
+}

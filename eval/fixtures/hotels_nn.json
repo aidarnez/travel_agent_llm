@@ -1,0 +1,29 @@
+{
+  "note": "синтетика",
+  "hotels": [
+    {
+      "id": "h-nn-1",
+      "name": "Отель «Откос-Демо»",
+      "stars": 4,
+      "rating": 9.1,
+      "review_count": 301,
+      "address": "Нижний Новгород, ул. Тестовая, 1",
+      "room_name": "Стандарт",
+      "price_per_night": 5800,
+      "breakfast": true,
+      "free_cancellation": true
+    },
+    {
+      "id": "h-nn-2",
+      "name": "Апарт-отель «Пример»",
+      "stars": 3,
+      "rating": 8.6,
+      "review_count": 87,
+      "address": "Нижний Новгород, ул. Макетная, 14",
+      "room_name": "Студия",
+      "price_per_night": 4100,
+      "breakfast": false,
+      "free_cancellation": true
+    }
+  ]
+}

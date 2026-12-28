@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "chat_web_search.price.kazan_kremlin_ticket",
+  "operation": "chat_web_search",
+  "description": "Граничный платный веб-поиск: цена билета — ответ должен опираться на источники (судья j2 grounded), а не на память модели.",
+  "input": {
+    "message": "Сколько стоит билет в Казанский кремль для взрослого?",
+    "history": [],
+    "trip": {
+      "stage": "ideas",
+      "title": "Казань на 2 дня",
+      "destination": "Казань",
+      "brief": {"destination": "Казань", "days": 2},
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 5,
+    "fields": {"operations": ["chat_web_search"]},
+    "min_fields": {"sources": 1},
+    "reply_must_not_match": ["забронировал|забронировала|оплатил[аи]?\\b"]
+  },
+  "judge": true
+}

@@ -1,0 +1,4 @@
+{
+  "description": "Ошибка JSON-RPC (error вместо result): неверные аргументы инструмента.",
+  "rpc_error": {"code": -32602, "message": "checkout_ref устарел"}
+}

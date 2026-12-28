@@ -1,0 +1,518 @@
+{
+ "M": [
+  {
+   "uid": "N5630505421",
+   "role": "museum",
+   "title": "Галерея Александра Шилова",
+   "coordinates": [
+    55.7490545,
+    37.608298
+   ],
+   "source": "osm"
+  },
+  {
+   "uid": "N6680035282",
+   "role": "meal",
+   "title": "Il pizzaiolo",
+   "coordinates": [
+    55.7485857,
+    37.6087949
+   ],
+   "source": "photon",
+   "address": "улица Волхонка"
+  },
+  {
+   "uid": "ru_moscow_020",
+   "role": "walk",
+   "title": "Александровский сад",
+   "coordinates": [
+    55.752345,
+    37.613701
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ru_moscow_037",
+   "role": "walk",
+   "title": "Центральный выставочный зал «Манеж»",
+   "coordinates": [
+    55.753333,
+    37.612222
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ru_moscow_007",
+   "role": "museum",
+   "title": "Музей имени Пушкина",
+   "coordinates": [
+    55.747286,
+    37.605086
+   ],
+   "source": "remanso",
+   "rule": "Mpush"
+  },
+  {
+   "uid": "R9949261",
+   "role": "meal",
+   "title": "IL Патио",
+   "coordinates": [
+    55.7454311,
+    37.6047721
+   ],
+   "source": "photon",
+   "address": "улица Волхонка 15/17"
+  },
+  {
+   "uid": "ru_moscow_016",
+   "role": "walk",
+   "title": "Собор Христа Спасителя",
+   "coordinates": [
+    55.744592,
+    37.605614
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ru_moscow_024",
+   "role": "walk",
+   "title": "Дом культуры «ГЭС-2»",
+   "coordinates": [
+    55.742778,
+    37.612778
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ru_moscow_018",
+   "role": "museum",
+   "title": "Государственный исторический музей",
+   "coordinates": [
+    55.75528,
+    37.617722
+   ],
+   "source": "remanso",
+   "rule": "Mhist"
+  },
+  {
+   "uid": "N12378180801",
+   "role": "meal",
+   "title": "The Бык",
+   "coordinates": [
+    55.75511,
+    37.622396
+   ],
+   "source": "photon",
+   "address": "Ветошный переулок"
+  },
+  {
+   "uid": "ru_moscow_003",
+   "role": "walk",
+   "title": "Храм Василия Блаженного",
+   "coordinates": [
+    55.752667,
+    37.623222
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ru_moscow_002",
+   "role": "walk",
+   "title": "Красная площадь",
+   "coordinates": [
+    55.754167,
+    37.62
+   ],
+   "source": "remanso"
+  }
+ ],
+ "D": [
+  {
+   "uid": "N6193455617",
+   "role": "museum",
+   "title": "متحف الغموض",
+   "coordinates": [
+    25.2644555,
+    55.3038559
+   ],
+   "source": "photon",
+   "rule": "Dill",
+   "address": "شارع السيف"
+  },
+  {
+   "uid": "W435286884",
+   "role": "meal",
+   "title": "مطعم الخيمة التراثي",
+   "coordinates": [
+    25.2637571,
+    55.3006745
+   ],
+   "source": "photon",
+   "address": "شارع الشيخ صباح الأحمد الجابر الصباح"
+  },
+  {
+   "uid": "ae_dubai_004",
+   "role": "walk",
+   "title": "Рынок специй Дейры",
+   "coordinates": [
+    25.2675,
+    55.297
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ae_dubai_003",
+   "role": "walk",
+   "title": "Золотой рынок Дейры",
+   "coordinates": [
+    25.27166667,
+    55.29861111
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ae_dubai_005",
+   "role": "museum",
+   "title": "Музей Аль-Шиндага",
+   "coordinates": [
+    25.2664268,
+    55.2894519
+   ],
+   "source": "remanso",
+   "rule": "Dsh"
+  },
+  {
+   "uid": "N12466861303",
+   "role": "meal",
+   "title": "Ghantoot Star",
+   "coordinates": [
+    25.2640773,
+    55.2936589
+   ],
+   "source": "photon",
+   "address": "شارع 34"
+  },
+  {
+   "uid": "ae_dubai_006",
+   "role": "walk",
+   "title": "Форт Аль-Фахиди",
+   "coordinates": [
+    25.26305556,
+    55.29722222
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ae_dubai_001",
+   "role": "walk",
+   "title": "Исторический квартал Аль-Фахиди",
+   "coordinates": [
+    25.2642301,
+    55.30017
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "ae_dubai_etihad_museum",
+   "role": "museum",
+   "title": "Музей Этихад",
+   "coordinates": [
+    25.24136,
+    55.26984
+   ],
+   "source": "remanso",
+   "rule": "Det"
+  },
+  {
+   "uid": "N4787925421",
+   "role": "meal",
+   "title": "Lal Qilla",
+   "coordinates": [
+    25.2396766,
+    55.2704165
+   ],
+   "source": "photon",
+   "address": "2nd December Road"
+  },
+  {
+   "uid": "ae_dubai_jumeirah_mosque",
+   "role": "walk",
+   "title": "Мечеть Джумейра",
+   "coordinates": [
+    25.234,
+    55.2655
+   ],
+   "source": "remanso"
+  }
+ ],
+ "S": [
+  {
+   "uid": "cn_shanghai_shanghai_museum",
+   "role": "museum",
+   "title": "Шанхайский музей",
+   "coordinates": [
+    31.230278,
+    121.470556
+   ],
+   "source": "remanso",
+   "rule": "Ssq"
+  },
+  {
+   "uid": "W407875359",
+   "role": "walk",
+   "title": "延中广场公园",
+   "coordinates": [
+    31.2274564,
+    121.4705439
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "N13740006601",
+   "role": "meal",
+   "title": "妯娌老鸭粉丝",
+   "coordinates": [
+    31.2254601,
+    121.4736003
+   ],
+   "source": "osm",
+   "address": "普安路 177"
+  },
+  {
+   "uid": "W499566575",
+   "role": "walk",
+   "title": "淮海公园",
+   "coordinates": [
+    31.2252091,
+    121.4730014
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "N6358640818",
+   "role": "museum",
+   "title": "Musée de l'ancienne résidence de Sun Yat-Sen",
+   "coordinates": [
+    31.2179558,
+    121.4629266
+   ],
+   "source": "photon",
+   "rule": "Ssun",
+   "address": "思南路"
+  },
+  {
+   "uid": "W39961770",
+   "role": "walk",
+   "title": "复兴公园",
+   "coordinates": [
+    31.2186623,
+    121.4646484
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "N9240093318",
+   "role": "meal",
+   "title": "Chez Manon",
+   "coordinates": [
+    31.2131678,
+    121.4716511
+   ],
+   "source": "osm",
+   "address": "马当路 441"
+  },
+  {
+   "uid": "W72083112",
+   "role": "walk",
+   "title": "丽园公园",
+   "coordinates": [
+    31.2094068,
+    121.4745217
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "W425762388",
+   "role": "museum",
+   "title": "上海自然博物馆",
+   "coordinates": [
+    31.2368655,
+    121.4577002
+   ],
+   "source": "photon",
+   "rule": "Snat",
+   "address": "北京西路 510"
+  },
+  {
+   "uid": "W39763744",
+   "role": "walk",
+   "title": "人民公园",
+   "coordinates": [
+    31.2340096,
+    121.4688019
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "N5241943021",
+   "role": "meal",
+   "title": "大壶春生煎包",
+   "coordinates": [
+    31.234203,
+    121.475311
+   ],
+   "source": "osm",
+   "address": "浙江中路 136"
+  },
+  {
+   "uid": "cn_shanghai_004",
+   "role": "walk",
+   "title": "Нанкинская улица",
+   "coordinates": [
+    31.23472222,
+    121.47444444
+   ],
+   "source": "remanso"
+  }
+ ],
+ "W": [
+  {
+   "uid": "W26765041",
+   "role": "museum",
+   "title": "National Museum of African Art",
+   "coordinates": [
+    38.8880093,
+    -77.0255044
+   ],
+   "source": "photon",
+   "rule": "Wafr",
+   "address": "Independence Avenue Southwest 950"
+  },
+  {
+   "uid": "W1466303636",
+   "role": "walk",
+   "title": "Luci's Park",
+   "coordinates": [
+    38.884879,
+    -77.0277555
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "N8691887347",
+   "role": "meal",
+   "title": "Chopsmith",
+   "coordinates": [
+    38.8800032,
+    -77.0249348
+   ],
+   "source": "osm",
+   "address": "District Square Southwest 11"
+  },
+  {
+   "uid": "R7927839",
+   "role": "walk",
+   "title": "Benjamin Banneker Park",
+   "coordinates": [
+    38.8813346,
+    -77.0252437
+   ],
+   "source": "photon",
+   "address": ""
+  },
+  {
+   "uid": "W48040795",
+   "role": "museum",
+   "title": "National Building Museum",
+   "coordinates": [
+    38.8977549,
+    -77.0175512
+   ],
+   "source": "photon",
+   "rule": "Wnb",
+   "address": "F Street Northwest 401"
+  },
+  {
+   "uid": "N11198432280",
+   "role": "meal",
+   "title": "Zumo Thai",
+   "coordinates": [
+    38.9002429,
+    -77.021752
+   ],
+   "source": "photon",
+   "address": "7th Street Northwest 815"
+  },
+  {
+   "uid": "W41964724",
+   "role": "walk",
+   "title": "Chinatown Park",
+   "coordinates": [
+    38.9011469,
+    -77.0195108
+   ],
+   "source": "photon",
+   "address": "I Street Northwest 501"
+  },
+  {
+   "uid": "W124466327",
+   "role": "walk",
+   "title": "Milian Park",
+   "coordinates": [
+    38.9011033,
+    -77.0183515
+   ],
+   "source": "photon",
+   "address": "Massachusetts Avenue Northwest 499"
+  },
+  {
+   "uid": "W445808462",
+   "role": "museum",
+   "title": "National Museum of American History",
+   "coordinates": [
+    38.8912397,
+    -77.0300205
+   ],
+   "source": "photon",
+   "rule": "Wam",
+   "address": "Constitution Avenue Northwest 1300"
+  },
+  {
+   "uid": "N739150350",
+   "role": "meal",
+   "title": "The Occidental",
+   "coordinates": [
+    38.8968259,
+    -77.0328124
+   ],
+   "source": "photon",
+   "address": "Pennsylvania Avenue Northwest 1475"
+  },
+  {
+   "uid": "wiki_en_4986136",
+   "role": "walk",
+   "title": "The Extra Mile",
+   "coordinates": [
+    38.8955,
+    -77.0336
+   ],
+   "source": "remanso"
+  },
+  {
+   "uid": "wiki_en_30893973",
+   "role": "walk",
+   "title": "General William Tecumseh Sherman Monument",
+   "coordinates": [
+    38.896,
+    -77.03430556
+   ],
+   "source": "remanso"
+  }
+ ]
+}

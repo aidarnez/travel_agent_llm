@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "id": "chat.geo_coverage_partial",
+  "description": "Геопокрытие гибридного плана: Photon-канонические ответы дают 12 пунктов, у всех координаты и location_name → trip_planned.geo_coverage=1.0, строгий V6 проходит. Исторический сценарий «частичное покрытие» (0.9167/0.75) после обогащения данных недостижим.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Составь маршрут по Казани на 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "история"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "trip": {
+          "items": 12,
+          "days": [
+            1,
+            2
+          ],
+          "geo_min": 1.0
+        },
+        "json": {
+          "trip.items.4.lat": 55.7896
+        },
+        "db": {
+          "trip_items": 12,
+          "chat_messages": 2
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_planned": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2,
+      "items": 12,
+      "geo_coverage": 1.0,
+      "route_source": "hybrid_agent"
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "id": "routes.route_edit_conflict",
+  "description": "Конфликты правок, маршрут не меняется (снимок до/после — protected_preserved по всем дням): галерея закреплена в редакторе (workspace-item lock) → правка в чате «перенеси её» отклоняется (route_edit_rejected, 200 с объяснением); перестановка дня по устаревшему списку → 409; ручное добавление места, которое уже есть в маршруте → 409.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Казань, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "Музеи"
+            ]
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "trip": {
+          "items": 10,
+          "days": [
+            1,
+            2
+          ]
+        }
+      },
+      "save": {
+        "museum_id": "trip.items.0.id",
+        "gallery_id": "trip.items.1.id",
+        "hermitage_id": "trip.items.3.id"
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "7",
+                    60,
+                    "any"
+                  ],
+                  [
+                    "8",
+                    60,
+                    "any"
+                  ],
+                  [
+                    "9",
+                    60,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "26",
+                    60,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    60,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    60,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        },
+        {
+          "label": "enrich",
+          "response": {
+            "days": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/workspace-item",
+        "json": {
+          "operation": "lock",
+          "item_id": "{gallery_id}",
+          "locked": true
+        }
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "items.1.id": "{gallery_id}",
+          "items.1.data.locked": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Перенеси галерею во второй день",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "route_edit_intent",
+          "response": {
+            "supported": true,
+            "operations": [
+              {
+                "action": "move",
+                "item_id": "{gallery_id}",
+                "day": 2
+              }
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "reply_contains": "Место закреплено",
+        "route_source": "route_edit",
+        "no_llm": true,
+        "events": [
+          {
+            "event": "route_edit_rejected",
+            "reason": "validation"
+          }
+        ],
+        "protected_preserved": true,
+        "db": {
+          "trip_items": 10
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/workspace-item",
+        "json": {
+          "operation": "reorder",
+          "day": 1,
+          "ordered_ids": [
+            "{hermitage_id}",
+            "{museum_id}",
+            "{gallery_id}"
+          ],
+          "original_ids": [
+            "{gallery_id}",
+            "{museum_id}",
+            "{hermitage_id}"
+          ]
+        }
+      },
+      "expect": {
+        "status": 409,
+        "detail_contains": "Маршрут изменился",
+        "protected_preserved": true
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/workspace-item",
+        "json": {
+          "operation": "save",
+          "day": 2,
+          "title": "Сквер «Тихий»",
+          "lat": 55.79045,
+          "lon": 49.12399,
+          "duration_min": 60
+        }
+      },
+      "expect": {
+        "status": 409,
+        "detail_contains": "уже есть в маршруте",
+        "protected_preserved": true,
+        "db": {
+          "trip_items": 10
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "trip": {
+          "items": 10,
+          "numbered": true
+        },
+        "json": {
+          "items.1.data.locked": true
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1,
+    "route_edit_rejected": 1
+  },
+  "regression": "R13",
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "items": 10
+    }
+  ]
+}

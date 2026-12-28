@@ -1,0 +1,391 @@
+{
+ "_comment": "Ответы API Википедии (geosearch/search по координатам) для набора routes: город → язык → pages. Город выбирается по ближайшему центру из geocode osm.json.",
+ "places": {
+  "Псков": {
+   "ru": [
+    {
+     "pageid": 7001,
+     "ns": 0,
+     "title": "Псковский кремль",
+     "coordinates": [
+      {
+       "lat": 57.8219,
+       "lon": 28.3289,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Псковский кремль (Кром) — крепость в историческом центре Пскова.",
+     "description": "крепость в Пскове",
+     "index": 1,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C",
+     "pageprops": {
+      "wikibase_item": "Q5101"
+     }
+    },
+    {
+     "pageid": 7002,
+     "ns": 0,
+     "title": "Троицкий собор (Псков)",
+     "coordinates": [
+      {
+       "lat": 57.8225,
+       "lon": 28.33,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Троицкий собор — православный храм на территории Псковского кремля.",
+     "description": "собор",
+     "index": 2,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%28%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%29",
+     "pageprops": {
+      "wikibase_item": "Q5102"
+     }
+    },
+    {
+     "pageid": 7003,
+     "ns": 0,
+     "title": "Поганкины палаты",
+     "coordinates": [
+      {
+       "lat": 57.8141,
+       "lon": 28.341,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Поганкины палаты — памятник гражданской архитектуры, ныне музей.",
+     "description": "музей в Пскове",
+     "index": 3,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B3%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%8B_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D1%8B",
+     "pageprops": {
+      "wikibase_item": "Q5103"
+     }
+    },
+    {
+     "pageid": 7004,
+     "ns": 0,
+     "title": "Мирожский монастырь",
+     "coordinates": [
+      {
+       "lat": 57.8058,
+       "lon": 28.3266,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Мирожский монастырь — один из древнейших монастырей Руси.",
+     "description": "монастырь",
+     "index": 4,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%80%D0%BE%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C",
+     "pageprops": {
+      "wikibase_item": "Q5104"
+     }
+    },
+    {
+     "pageid": 7005,
+     "ns": 0,
+     "title": "Церковь Василия на Горке",
+     "coordinates": [
+      {
+       "lat": 57.8152,
+       "lon": 28.3369,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Церковь Василия на Горке — храм XV века.",
+     "description": "церковь",
+     "index": 5,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%8F_%D0%BD%D0%B0_%D0%93%D0%BE%D1%80%D0%BA%D0%B5",
+     "pageprops": {
+      "wikibase_item": "Q5105"
+     }
+    },
+    {
+     "pageid": 7006,
+     "ns": 0,
+     "title": "Довмонтов город",
+     "coordinates": [
+      {
+       "lat": 57.8202,
+       "lon": 28.3307,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Довмонтов город — археологический памятник в составе кремля.",
+     "description": "",
+     "index": 6,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%B2%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4",
+     "pageprops": {
+      "wikibase_item": "Q5106"
+     }
+    },
+    {
+     "pageid": 7007,
+     "ns": 0,
+     "title": "Гремячая башня",
+     "coordinates": [
+      {
+       "lat": 57.8221,
+       "lon": 28.348,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Гремячая башня — башня Окольного города XVI века.",
+     "description": "башня крепости",
+     "index": 7,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B5%D0%BC%D1%8F%D1%87%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F",
+     "pageprops": {
+      "wikibase_item": "Q5107"
+     }
+    },
+    {
+     "pageid": 7008,
+     "ns": 0,
+     "title": "Ивановский монастырь (Псков)",
+     "coordinates": [
+      {
+       "lat": 57.8114,
+       "lon": 28.3195,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Ивановский монастырь — женский монастырь на Завеличье.",
+     "description": "монастырь",
+     "index": 8,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_%28%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%29",
+     "pageprops": {
+      "wikibase_item": "Q5108"
+     }
+    },
+    {
+     "pageid": 7009,
+     "ns": 0,
+     "title": "Церковь Николы со Усохи",
+     "coordinates": [
+      {
+       "lat": 57.817,
+       "lon": 28.339,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Церковь Николы со Усохи — храм начала XIV века.",
+     "description": "церковь",
+     "index": 9,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8B_%D1%81%D0%BE_%D0%A3%D1%81%D0%BE%D1%85%D0%B8",
+     "pageprops": {
+      "wikibase_item": "Q5109"
+     }
+    },
+    {
+     "pageid": 7010,
+     "ns": 0,
+     "title": "Ольгинская набережная",
+     "coordinates": [
+      {
+       "lat": 57.8145,
+       "lon": 28.325,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Ольгинская набережная — набережная реки Великой.",
+     "description": "набережная",
+     "index": 10,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9E%D0%BB%D1%8C%D0%B3%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F",
+     "pageprops": {
+      "wikibase_item": "Q5110"
+     }
+    },
+    {
+     "pageid": 7011,
+     "ns": 0,
+     "title": "Псковский вокзал",
+     "coordinates": [
+      {
+       "lat": 57.808,
+       "lon": 28.356,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Железнодорожный вокзал Пскова.",
+     "description": "вокзал",
+     "index": 11,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB",
+     "pageprops": {
+      "wikibase_item": "Q5111"
+     }
+    }
+   ]
+  },
+  "Тверь": {
+   "ru": [
+    {
+     "pageid": 7012,
+     "ns": 0,
+     "title": "Путевой дворец (Тверь)",
+     "coordinates": [
+      {
+       "lat": 56.8637,
+       "lon": 35.9105,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Путевой дворец — императорский дворец XVIII века, картинная галерея.",
+     "description": "дворец в Твери",
+     "index": 12,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D0%B5%D0%B2%D0%BE%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%28%D0%A2%D0%B2%D0%B5%D1%80%D1%8C%29",
+     "pageprops": {
+      "wikibase_item": "Q4410001"
+     }
+    },
+    {
+     "pageid": 7013,
+     "ns": 0,
+     "title": "Тверской государственный объединённый музей",
+     "coordinates": [
+      {
+       "lat": 56.8612,
+       "lon": 35.911,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Объединённый музей — крупнейший музей Тверской области.",
+     "description": "музей",
+     "index": 13,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BE%D0%B1%D1%8A%D0%B5%D0%B4%D0%B8%D0%BD%D1%91%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
+     "pageprops": {
+      "wikibase_item": "Q4410011"
+     }
+    },
+    {
+     "pageid": 7014,
+     "ns": 0,
+     "title": "Вознесенская церковь (Тверь)",
+     "coordinates": [
+      {
+       "lat": 56.859,
+       "lon": 35.904,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Вознесенская церковь — храм конца XVIII века.",
+     "description": "церковь",
+     "index": 14,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%28%D0%A2%D0%B2%D0%B5%D1%80%D1%8C%29",
+     "pageprops": {
+      "wikibase_item": "Q4410012"
+     }
+    },
+    {
+     "pageid": 7015,
+     "ns": 0,
+     "title": "Староволжский мост",
+     "coordinates": [
+      {
+       "lat": 56.864,
+       "lon": 35.901,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Староволжский мост — мост через Волгу.",
+     "description": "мост",
+     "index": 15,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%B2%D0%BE%D0%BB%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82",
+     "pageprops": {
+      "wikibase_item": "Q4410013"
+     }
+    },
+    {
+     "pageid": 7016,
+     "ns": 0,
+     "title": "Музей тверского быта",
+     "coordinates": [
+      {
+       "lat": 56.8597,
+       "lon": 35.9143,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Музей тверского быта в доме купца Арефьева.",
+     "description": "музей",
+     "index": 16,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D1%82%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B1%D1%8B%D1%82%D0%B0",
+     "pageprops": {
+      "wikibase_item": "Q4410014"
+     }
+    },
+    {
+     "pageid": 7017,
+     "ns": 0,
+     "title": "Речной вокзал (Тверь)",
+     "coordinates": [
+      {
+       "lat": 56.866,
+       "lon": 35.906,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Здание речного вокзала.",
+     "description": "вокзал",
+     "index": 17,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%28%D0%A2%D0%B2%D0%B5%D1%80%D1%8C%29",
+     "pageprops": {
+      "wikibase_item": "Q4410015"
+     }
+    }
+   ]
+  },
+  "Владимир": {
+   "ru": [
+    {
+     "pageid": 7018,
+     "ns": 0,
+     "title": "Золотые ворота",
+     "coordinates": [
+      {
+       "lat": 56.1285,
+       "lon": 40.415,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Золотые ворота — памятник древнерусской архитектуры, музей.",
+     "description": "ворота",
+     "index": 18,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%B5_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0"
+    },
+    {
+     "pageid": 7019,
+     "ns": 0,
+     "title": "Дмитриевский собор",
+     "coordinates": [
+      {
+       "lat": 56.1262,
+       "lon": 40.3925,
+       "primary": true,
+       "globe": "earth"
+      }
+     ],
+     "extract": "Дмитриевский собор — белокаменный храм XII века.",
+     "description": "собор",
+     "index": 19,
+     "fullurl": "https://ru.wikipedia.org/wiki/%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80"
+    }
+   ]
+  }
+ }
+}

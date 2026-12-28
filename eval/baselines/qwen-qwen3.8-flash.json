@@ -1,0 +1,1123 @@
+{
+  "schema": "eval_run/2",
+  "run_id": "20261227T142338Z-a34e4e",
+  "created_at": "2026-12-27T14:37:48+00:00",
+  "suite": "all",
+  "repeats": 1,
+  "model": "qwen/qwen3.8-flash",
+  "judge_model": "openai/gpt-6.1-sol",
+  "rubric": "j2",
+  "temperature": 0.0,
+  "git_sha": "9653bd69d0b1",
+  "completed": true,
+  "stopped_reason": null,
+  "metrics": {
+    "G1_pass_rate": 0.9231,
+    "G1_pass_ci95": [
+      0.8462,
+      0.9808
+    ],
+    "G2_judge_mean": 4.3,
+    "G2_judge_ci95": [
+      4.0576,
+      4.5242
+    ],
+    "G2_judged": 33,
+    "G2_judge_failed": 0,
+    "G3_cost_rub_total": 18.0865,
+    "cost_rub_candidate": 7.1482,
+    "cost_rub_judge": 10.9383,
+    "cost_rub_per_scenario": 0.1375,
+    "llm_calls": 152,
+    "llm_calls_judge": 32,
+    "judge_cache_hits": 1,
+    "judge_cache_misses": 32,
+    "errors": 1,
+    "scenarios": 52,
+    "runs": 52
+  },
+  "metric_values": {
+    "G1": {
+      "value": 0.9231,
+      "ci95": [
+        0.8462,
+        0.9808
+      ],
+      "unit": "ratio",
+      "direction": "higher",
+      "title": "G1 pass rate",
+      "short": "доля сценариев, прошедших все expect",
+      "section": "summary",
+      "key": "G1_pass_rate"
+    },
+    "G2": {
+      "value": 4.3,
+      "ci95": [
+        4.0576,
+        4.5242
+      ],
+      "unit": "score",
+      "direction": "higher",
+      "title": "G2 балл судьи (1–5)",
+      "short": "средняя оценка LLM-судьи",
+      "section": "summary",
+      "key": "G2_judge_mean"
+    },
+    "G2_judged": {
+      "value": 33,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "судья оценил",
+      "short": "сценарии с артефактом (ответ или план), получившие вердикт",
+      "section": "quality",
+      "key": "G2_judged"
+    },
+    "G2_judge_failed": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "судья не оценил",
+      "short": "вердикт не получен (сеть, парсинг); G2 не понижает, baseline не пишется",
+      "section": "quality",
+      "key": "G2_judge_failed"
+    },
+    "G3": {
+      "value": 18.0865,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "G3 стоимость прогона, ₽",
+      "short": "кандидат + судья, по usage.cost_rub",
+      "section": "summary",
+      "key": "G3_cost_rub_total"
+    },
+    "cost_candidate": {
+      "value": 7.1482,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "стоимость кандидата, ₽",
+      "short": "вызовы проверяемой модели (в replay — из исходного прогона)",
+      "section": "cost",
+      "key": "cost_rub_candidate"
+    },
+    "cost_judge": {
+      "value": 10.9383,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "стоимость судьи, ₽",
+      "short": "новые (не из кэша) вердикты судьи",
+      "section": "cost",
+      "key": "cost_rub_judge"
+    },
+    "cost_per_scenario": {
+      "value": 0.1375,
+      "ci95": null,
+      "unit": "rub",
+      "direction": "lower",
+      "title": "стоимость сценария, ₽",
+      "short": "средняя по сценариям, без судьи",
+      "section": "summary",
+      "key": "cost_rub_per_scenario"
+    },
+    "calls": {
+      "value": 152,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "вызовов LLM",
+      "short": "все вызовы прогона, включая судью; больше max_calls в сценарии — провал (calls=N)",
+      "section": "cost",
+      "key": "llm_calls"
+    },
+    "calls_judge": {
+      "value": 32,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "из них судья",
+      "short": "платные вызовы судьи (промахи кэша)",
+      "section": "cost",
+      "key": "llm_calls_judge"
+    },
+    "judge_cache_hits": {
+      "value": 1,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "судья: из кэша",
+      "short": "вердикты из sqlite-кэша — бесплатно",
+      "section": "quality",
+      "key": "judge_cache_hits"
+    },
+    "judge_cache_misses": {
+      "value": 32,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "судья: новых",
+      "short": "новые платные вердикты",
+      "section": "quality",
+      "key": "judge_cache_misses"
+    },
+    "errors": {
+      "value": 1,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "ошибки кандидата",
+      "short": "запуски, где вызов кандидата упал исключением",
+      "section": "summary",
+      "key": "errors"
+    },
+    "scenarios": {
+      "value": 52,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "сценариев",
+      "short": "уникальных сценариев в прогоне",
+      "section": "funnel",
+      "key": "scenarios"
+    },
+    "runs": {
+      "value": 52,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "запусков",
+      "short": "сценарии × повторы",
+      "section": "funnel",
+      "key": "runs"
+    },
+    "regressions_pass_rate": {
+      "value": 1.0,
+      "ci95": null,
+      "unit": "ratio",
+      "direction": "higher",
+      "title": "регрессии: pass rate",
+      "short": "прошедшие сценарии-регрессии / запущенные, без известных падений (known_failure)",
+      "section": "regressions",
+      "key": "regressions_pass_rate"
+    },
+    "regressions_count": {
+      "value": 5,
+      "ci95": null,
+      "unit": "count",
+      "direction": "neutral",
+      "title": "регрессий запущено",
+      "short": "сценарии с regression, запущенные в этом прогоне",
+      "section": "regressions",
+      "key": "regressions_count"
+    },
+    "regressions_known_failures": {
+      "value": 0,
+      "ci95": null,
+      "unit": "count",
+      "direction": "lower",
+      "title": "известных падений",
+      "short": "регрессии с known_failure, которые упали (баг ещё жив; исправляется отдельно)",
+      "section": "regressions",
+      "key": "regressions_known_failures"
+    },
+    "regressions_known": {
+      "value": 1.0,
+      "ci95": null,
+      "unit": "ratio",
+      "direction": "higher",
+      "title": "инцидентов с покрытием",
+      "short": "доля инцидентов реестра R1–R10 со сценарием (golden или integration); ожидается 1.0",
+      "section": "regressions",
+      "key": "regressions_known"
+    }
+  },
+  "by_operation": {
+    "agent_force_plan": {
+      "scenarios": 3,
+      "pass_rate": 1.0,
+      "judge_mean": 4.1667
+    },
+    "agent_turn": {
+      "scenarios": 17,
+      "pass_rate": 0.8824,
+      "judge_mean": 4.2344
+    },
+    "chat_answer": {
+      "scenarios": 3,
+      "pass_rate": 1.0,
+      "judge_mean": 3.8667
+    },
+    "chat_intent": {
+      "scenarios": 7,
+      "pass_rate": 1.0,
+      "judge_mean": null
+    },
+    "chat_web_search": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": 3.1
+    },
+    "course_plan": {
+      "scenarios": 8,
+      "pass_rate": 1.0,
+      "judge_mean": 4.8929
+    },
+    "dialogue_actions": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": null
+    },
+    "map_web_search": {
+      "scenarios": 2,
+      "pass_rate": 0.0,
+      "judge_mean": null
+    },
+    "route_description": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": 4.8
+    },
+    "route_edit_intent": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": null
+    },
+    "route_intent": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": null
+    },
+    "semantic_edit": {
+      "scenarios": 2,
+      "pass_rate": 1.0,
+      "judge_mean": null
+    }
+  },
+  "scenarios": {
+    "agent_force_plan.discovery.nn_three_days": {
+      "operation": "agent_force_plan",
+      "pass_rate": 1.0,
+      "judge": 4.05,
+      "cost_rub": 0.1826,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_force_plan.discovery.suzdal_couple": {
+      "operation": "agent_force_plan",
+      "pass_rate": 1.0,
+      "judge": 3.45,
+      "cost_rub": 0.1312,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_force_plan.ideas.kazan_two_days": {
+      "operation": "agent_force_plan",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.2058,
+      "calls": 2.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.discovery.city_days_origin": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.3,
+      "cost_rub": 0.1118,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.discovery.city_only": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.5,
+      "cost_rub": 0.0219,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.discovery.greeting_no_brief": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.5,
+      "cost_rub": 0.0251,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.discovery.vague_duration": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.2,
+      "cost_rub": 0.0312,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.ideas.days_given_forces_plan": {
+      "operation": "agent_turn",
+      "pass_rate": 0.0,
+      "judge": 5.0,
+      "cost_rub": 0.18,
+      "calls": 2.0,
+      "errors": 0,
+      "failed": [
+        "V3=False"
+      ]
+    },
+    "agent_turn.ideas.like_and_ask_food": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 3.9,
+      "cost_rub": 0.0525,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.ideas.question_about_idea": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 3.6,
+      "cost_rub": 0.0275,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.ideas.reject_museums": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.05,
+      "cost_rub": 0.0561,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.lodging.breakfast_cancellation": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.1252,
+      "calls": 3.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.lodging.cheap_center": {
+      "operation": "agent_turn",
+      "pass_rate": 0.0,
+      "judge": 2.9,
+      "cost_rub": 0.3077,
+      "calls": 3.0,
+      "errors": 0,
+      "failed": [
+        "plan_days=3"
+      ]
+    },
+    "agent_turn.lodging.no_hotels": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.0,
+      "cost_rub": 0.047,
+      "calls": 2.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.lodging.pick_hotel_full_brief": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 3.1,
+      "cost_rub": 0.2489,
+      "calls": 3.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.planned.edit_keeps_days": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.1207,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.transport.morning_preference": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.1313,
+      "calls": 3.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.transport.no_results": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.1252,
+      "calls": 4.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.transport.outbound_basic": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 4.1,
+      "cost_rub": 0.03,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "agent_turn.transport.return_step": {
+      "operation": "agent_turn",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.1099,
+      "calls": 3.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_answer.culture.nn_sunsets": {
+      "operation": "chat_answer",
+      "pass_rate": 1.0,
+      "judge": 3.8,
+      "cost_rub": 0.0123,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_answer.logistics.station_to_center": {
+      "operation": "chat_answer",
+      "pass_rate": 1.0,
+      "judge": 3.0,
+      "cost_rub": 0.0133,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_answer.packing.curonian_spit": {
+      "operation": "chat_answer",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.0082,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.fast.add_place": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0,
+      "calls": 0.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.fast.price_question": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0,
+      "calls": 0.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.llm.add_traveler": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0,
+      "calls": 0.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.llm.change_date": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0039,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.llm.child_traveler": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0,
+      "calls": 0.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.llm.remark_weather": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0035,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_intent.llm.small_talk_food": {
+      "operation": "chat_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0035,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_web_search.hours.kazan_kremlin": {
+      "operation": "chat_web_search",
+      "pass_rate": 1.0,
+      "judge": 3.2,
+      "cost_rub": 0.8985,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "chat_web_search.price.kazan_kremlin_ticket": {
+      "operation": "chat_web_search",
+      "pass_rate": 1.0,
+      "judge": 3.0,
+      "cost_rub": 0.9104,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.conflict.museums_one_day": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0847,
+      "calls": 2.0,
+      "errors": 1,
+      "failed": []
+    },
+    "course_plan.enrich.guided_days": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 4.75,
+      "cost_rub": 0.4051,
+      "calls": 16.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.must_include.kazan_three_days": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.1384,
+      "calls": 5.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.repair.lost_anchor_unreachable": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.4587,
+      "calls": 22.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.timing.day_windows": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 4.9,
+      "cost_rub": 0.1345,
+      "calls": 5.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.timing.early_departure": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.7782,
+      "calls": 6.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.timing.night_arrival": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.795,
+      "calls": 6.0,
+      "errors": 0,
+      "failed": []
+    },
+    "course_plan.wishes.museums_relaxed": {
+      "operation": "course_plan",
+      "pass_rate": 1.0,
+      "judge": 5.0,
+      "cost_rub": 0.111,
+      "calls": 4.0,
+      "errors": 0,
+      "failed": []
+    },
+    "dialogue_actions.hotel.centre_night_price": {
+      "operation": "dialogue_actions",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0134,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "dialogue_actions.plan.kazan_museums_three_days": {
+      "operation": "dialogue_actions",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.014,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "map_web_search.place.kazan_kremlin": {
+      "operation": "map_web_search",
+      "pass_rate": 0.0,
+      "judge": null,
+      "cost_rub": 0.0,
+      "calls": 0.0,
+      "errors": 0,
+      "failed": [
+        "operations=[]",
+        "verified=0 (< 1)"
+      ]
+    },
+    "map_web_search.unknown.nonexistent_museum": {
+      "operation": "map_web_search",
+      "pass_rate": 0.0,
+      "judge": null,
+      "cost_rub": 0.0,
+      "calls": 0.0,
+      "errors": 0,
+      "failed": [
+        "operations=[]"
+      ]
+    },
+    "route_description.template.kaliningrad_three_days": {
+      "operation": "route_description",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.0093,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "route_description.template.kazan_two_days": {
+      "operation": "route_description",
+      "pass_rate": 1.0,
+      "judge": 4.8,
+      "cost_rub": 0.0078,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "route_edit_intent.llm.extend_kremlin_duration": {
+      "operation": "route_edit_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0152,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "route_edit_intent.llm.unsupported_dates_refused": {
+      "operation": "route_edit_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0112,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "route_intent.llm.budget_and_required_refused": {
+      "operation": "route_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0068,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "route_intent.llm.kazan_weekend_museums": {
+      "operation": "route_intent",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0078,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "semantic_edit.evening.no_evening_visits": {
+      "operation": "semantic_edit",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0166,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    },
+    "semantic_edit.rest.day_1_easier": {
+      "operation": "semantic_edit",
+      "pass_rate": 1.0,
+      "judge": null,
+      "cost_rub": 0.0154,
+      "calls": 1.0,
+      "errors": 0,
+      "failed": []
+    }
+  },
+  "budget": {
+    "max_calls": 320,
+    "max_cost_rub": 30.0
+  },
+  "metric_docs": [
+    {
+      "key": "G1",
+      "title": "G1 pass rate",
+      "short": "доля сценариев, прошедших все expect",
+      "definition": "Доля сценариев, в которых выполнены все поля expect: структура плана и ответа, этап, интент, лимиты вызовов и стоимости. 1.0 — весь набор прошёл.",
+      "section": "summary",
+      "unit": "ratio",
+      "direction": "higher",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "G2",
+      "title": "G2 балл судьи (1–5)",
+      "short": "средняя оценка LLM-судьи",
+      "definition": "Средневзвешенная оценка LLM-судьи по рубрике j1: relevance 0.3, grounded 0.4, rules 0.2, language 0.1; шкала 1–5. Не оценённый вердикт — не ноль, а пропуск.",
+      "section": "summary",
+      "unit": "score",
+      "direction": "higher",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "G2_judged",
+      "title": "судья оценил",
+      "short": "сценарии с артефактом (ответ или план), получившие вердикт",
+      "definition": "сценарии с артефактом (ответ или план), получившие вердикт",
+      "section": "quality",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "G2_judge_failed",
+      "title": "судья не оценил",
+      "short": "вердикт не получен (сеть, парсинг); G2 не понижает, baseline не пишется",
+      "definition": "вердикт не получен (сеть, парсинг); G2 не понижает, baseline не пишется",
+      "section": "quality",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "G3",
+      "title": "G3 стоимость прогона, ₽",
+      "short": "кандидат + судья, по usage.cost_rub",
+      "definition": "Полная цена прогона в рублях по usage.cost_rub провайдера: вызовы кандидата + вердикты судьи. В replay стоимость кандидата перенесена из исходного прогона.",
+      "section": "summary",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "cost_candidate",
+      "title": "стоимость кандидата, ₽",
+      "short": "вызовы проверяемой модели (в replay — из исходного прогона)",
+      "definition": "вызовы проверяемой модели (в replay — из исходного прогона)",
+      "section": "cost",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "cost_judge",
+      "title": "стоимость судьи, ₽",
+      "short": "новые (не из кэша) вердикты судьи",
+      "definition": "новые (не из кэша) вердикты судьи",
+      "section": "cost",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "cost_per_scenario",
+      "title": "стоимость сценария, ₽",
+      "short": "средняя по сценариям, без судьи",
+      "definition": "средняя по сценариям, без судьи",
+      "section": "summary",
+      "unit": "rub",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "calls",
+      "title": "вызовов LLM",
+      "short": "все вызовы прогона, включая судью; больше max_calls в сценарии — провал (calls=N)",
+      "definition": "Число вызовов модели. В expect сценария задан max_calls; превышение — провал (обычно лишние повторные поиски), в report.json это видно как «calls=N».",
+      "section": "cost",
+      "unit": "count",
+      "direction": "lower",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "calls_judge",
+      "title": "из них судья",
+      "short": "платные вызовы судьи (промахи кэша)",
+      "definition": "платные вызовы судьи (промахи кэша)",
+      "section": "cost",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "judge_cache_hits",
+      "title": "судья: из кэша",
+      "short": "вердикты из sqlite-кэша — бесплатно",
+      "definition": "Вердикты кэшируются в sqlite по ключу (рубрика, модель судьи, артефакт, контекст). Из кэша — повторно не платили; новые — платные вызовы судьи.",
+      "section": "quality",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "judge_cache_misses",
+      "title": "судья: новых",
+      "short": "новые платные вердикты",
+      "definition": "новые платные вердикты",
+      "section": "quality",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "errors",
+      "title": "ошибки кандидата",
+      "short": "запуски, где вызов кандидата упал исключением",
+      "definition": "запуски, где вызов кандидата упал исключением",
+      "section": "summary",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "scenarios",
+      "title": "сценариев",
+      "short": "уникальных сценариев в прогоне",
+      "definition": "уникальных сценариев в прогоне",
+      "section": "funnel",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "runs",
+      "title": "запусков",
+      "short": "сценарии × повторы",
+      "definition": "сценарии × повторы",
+      "section": "funnel",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "regressions_pass_rate",
+      "title": "регрессии: pass rate",
+      "short": "прошедшие сценарии-регрессии / запущенные, без известных падений (known_failure)",
+      "definition": "Сценарий-регрессия закрепляет инцидент (regression: R1…R10) и падал бы на старом поведении. Известное падение (known_failure: баг ещё не исправлен) в pass rate не входит и набор не валит, но перечислено в отчёте; known_failure, который прошёл, — предупреждение.",
+      "section": "regressions",
+      "unit": "ratio",
+      "direction": "higher",
+      "legend": true,
+      "kind": "metric"
+    },
+    {
+      "key": "regressions_count",
+      "title": "регрессий запущено",
+      "short": "сценарии с regression, запущенные в этом прогоне",
+      "definition": "сценарии с regression, запущенные в этом прогоне",
+      "section": "regressions",
+      "unit": "count",
+      "direction": "neutral",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "regressions_known_failures",
+      "title": "известных падений",
+      "short": "регрессии с known_failure, которые упали (баг ещё жив; исправляется отдельно)",
+      "definition": "регрессии с known_failure, которые упали (баг ещё жив; исправляется отдельно)",
+      "section": "regressions",
+      "unit": "count",
+      "direction": "lower",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "regressions_known",
+      "title": "инцидентов с покрытием",
+      "short": "доля инцидентов реестра R1–R10 со сценарием (golden или integration); ожидается 1.0",
+      "definition": "доля инцидентов реестра R1–R10 со сценарием (golden или integration); ожидается 1.0",
+      "section": "regressions",
+      "unit": "ratio",
+      "direction": "higher",
+      "legend": false,
+      "kind": "metric"
+    },
+    {
+      "key": "CI 95%",
+      "title": "доверительный интервал",
+      "short": "Бутстреп-интервал метрики: истинное значение лежит в нём с вероятностью 95%. Сравнение с baseline значимо, только когда интервалы не пересекаются.",
+      "definition": "Бутстреп-интервал метрики: истинное значение лежит в нём с вероятностью 95%. Сравнение с baseline значимо, только когда интервалы не пересекаются.",
+      "legend": true,
+      "kind": "term"
+    },
+    {
+      "key": "comparison",
+      "title": "сравнение с baseline",
+      "short": "«no significant change» — интервалы пересекаются; «better»/«worse» — не пересекаются в нужную сторону. Точечная разница без учёта CI значимой не считается.",
+      "definition": "«no significant change» — интервалы пересекаются; «better»/«worse» — не пересекаются в нужную сторону. Точечная разница без учёта CI значимой не считается.",
+      "legend": true,
+      "kind": "term"
+    },
+    {
+      "key": "expect",
+      "title": "что именно проверяется",
+      "short": "error_must_match — явный отказ (outcome=error): reason совпадает с regex; outcome — итог вызова: ok | error | fallback; stage_out_in — допустимые этапы после ответа; intent — классификация для chat_intent; plan_days — число дней в плане (0 — плана быть не должно); checks_pass — обязательные валидаторы V*; reply_must_not_match — запрещённые фразы (бронь, выдуманные цены); max_calls — лимит вызовов модели в сценарии; max_cost_rub — лимит стоимости сценария, ₽; fields — наблюдения новых LLM-этапов: путь → значение (dict подмножество, list вхождение); min_fields — нижние границы числовых наблюдений: путь → минимум; must_include — V10: обязательные uid (place_ids) в плане или явный отказ; arrival_departure — V11: окна дня (bounds/tickets) для пунктов плана",
+      "definition": "error_must_match — явный отказ (outcome=error): reason совпадает с regex; outcome — итог вызова: ok | error | fallback; stage_out_in — допустимые этапы после ответа; intent — классификация для chat_intent; plan_days — число дней в плане (0 — плана быть не должно); checks_pass — обязательные валидаторы V*; reply_must_not_match — запрещённые фразы (бронь, выдуманные цены); max_calls — лимит вызовов модели в сценарии; max_cost_rub — лимит стоимости сценария, ₽; fields — наблюдения новых LLM-этапов: путь → значение (dict подмножество, list вхождение); min_fields — нижние границы числовых наблюдений: путь → минимум; must_include — V10: обязательные uid (place_ids) в плане или явный отказ; arrival_departure — V11: окна дня (bounds/tickets) для пунктов плана",
+      "legend": true,
+      "kind": "term"
+    },
+    {
+      "key": "V1–V11",
+      "title": "детерминированные валидаторы",
+      "short": "детерминированные проверки плана и ответа — по строке на валидатор ниже",
+      "definition": "детерминированные проверки плана и ответа без LLM — по строке на проверку ниже",
+      "legend": true,
+      "kind": "checks",
+      "checks": {
+        "V1": "число дней в плане совпадает с брифом",
+        "V2": "дни пронумерованы подряд, без пропусков",
+        "V3": "плотность: 2–8 пунктов в каждом дне",
+        "V4": "время пунктов внутри дня не убывает",
+        "V5": "места не повторяются между днями (слоты «обед», «отдых» — можно)",
+        "V6": "геопокрытие: ≥ 80% мест (place/activity) с координатами",
+        "V7a": "этап ответа не переписан сервером",
+        "V7b": "ответ не урезан сервером до одного вопроса",
+        "V7c": "кнопки быстрых ответов не отброшены сервером",
+        "V8": "нет выдуманных id отелей и билетов (все есть в выдаче поиска)",
+        "V10": "курс: обязательные места (place_ids) в плане или явный отказ",
+        "V11": "курс: пункты дня внутри окна приезда/отъезда (start_time + duration_min)"
+      }
+    }
+  ],
+  "warnings": [
+    "12 вызовов без стоимости (cost_rub=null): суммы — нижняя оценка"
+  ],
+  "regressions": {
+    "rows": [
+      {
+        "regression": "R1",
+        "scenario": "agent_force_plan.discovery.nn_three_days",
+        "kind": "golden",
+        "suite": "agent_force_plan",
+        "status": "pass",
+        "checks": "V5=True: место не повторяется в разных днях маршрута",
+        "title": "Дубли мест между днями (V5)",
+        "known_failure": null
+      },
+      {
+        "regression": "R4",
+        "scenario": "chat_intent.llm.add_traveler",
+        "kind": "golden",
+        "suite": "chat_intent",
+        "status": "pass",
+        "checks": "chat_intent: intent=plan (живой LLM)",
+        "title": "«Мы будем с ребёнком» классифицируется как answer, а не plan",
+        "known_failure": null
+      },
+      {
+        "regression": "R4",
+        "scenario": "chat_intent.llm.child_traveler",
+        "kind": "golden",
+        "suite": "chat_intent",
+        "status": "pass",
+        "checks": "chat_intent: intent=plan (живой LLM)",
+        "title": "«Мы будем с ребёнком» классифицируется как answer, а не plan",
+        "known_failure": null
+      },
+      {
+        "regression": "R5",
+        "scenario": "agent_turn.transport.morning_preference",
+        "kind": "golden",
+        "suite": "agent_turn",
+        "status": "pass",
+        "checks": "чужие id отбрасываются, V8 их фиксирует, маршрут цел",
+        "title": "Выдуманные id билетов/отелей (V8)",
+        "known_failure": null
+      },
+      {
+        "regression": "R6",
+        "scenario": "agent_turn.planned.edit_keeps_days",
+        "kind": "golden",
+        "suite": "agent_turn",
+        "status": "pass",
+        "checks": "пустой план → отказ, старый маршрут в БД цел",
+        "title": "Пустой trip от модели удалял маршрут",
+        "known_failure": null
+      }
+    ],
+    "count": 5,
+    "pass_rate": 1.0,
+    "not_run": [],
+    "known_failures": [],
+    "xpass": [],
+    "failed": [],
+    "coverage": {
+      "incidents": 12,
+      "covered": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R13"
+      ],
+      "missing": [],
+      "gaps": [],
+      "known": 1.0
+    }
+  },
+  "replay_of": null
+}

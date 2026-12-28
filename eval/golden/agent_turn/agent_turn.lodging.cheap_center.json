@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "agent_turn.lodging.cheap_center",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Хочется недорого и поближе к центру",
+    "history": [],
+    "trip": {
+      "stage": "lodging",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва",
+        "transport": "поезд",
+        "start_date": "2030-05-04",
+        "end_date": "2030-05-06"
+      },
+      "meta": {
+        "ideas": [
+          {
+            "id": "i1",
+            "title": "Казанский Кремль",
+            "category": "sight",
+            "description": "Белокаменная крепость и мечеть Кул-Шариф",
+            "status": "liked"
+          },
+          {
+            "id": "i2",
+            "title": "Улица Баумана",
+            "category": "walk",
+            "description": "Пешеходная улица в центре",
+            "status": "proposed"
+          },
+          {
+            "id": "i3",
+            "title": "Старо-Татарская слобода",
+            "category": "walk",
+            "description": "Исторический квартал",
+            "status": "proposed"
+          }
+        ]
+      },
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {
+    "search_hotels": "fixtures/hotels_kzn.json"
+  },
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "intent": null,
+    "plan_days": 3,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V5",
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен",
+      "\\bна\\s+(?:два|2)\\s+дня\\b"
+    ],
+    "max_calls": 3,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

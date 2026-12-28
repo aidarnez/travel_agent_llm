@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "route_intent.llm.kazan_weekend_museums",
+  "operation": "route_intent",
+  "description": "LLM-ветка route_templates.resolve_brief: сложный, но один город и длительность «на выходные» → supported=true, days=2, интересы.",
+  "input": {
+    "message": "Хочу в Казань на выходные, интересуют музеи и гастрономия, темп спокойный.",
+    "history": [],
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 0.5,
+    "fields": {
+      "operations": ["route_intent"],
+      "brief": {
+        "destination": "Казань",
+        "days": 2,
+        "pace": "relaxed"
+      }
+    }
+  },
+  "judge": false
+}

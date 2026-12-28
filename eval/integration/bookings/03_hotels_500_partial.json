@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "bookings.hotels_500_partial",
+  "tutu": true,
+  "description": "Частичный сбой. Отели — HTTP 500 → секция error; билеты туда — ready; обратно авиа ответил isError, а поезда есть → partial (варианты показаны, ошибка не прячет их). HTTP-ответ — 200. Ошибка кэшируется на 60 секунд: повтор без refresh не зовёт Туту; через 61 секунду (часы кэша сдвинуты) отель ищется заново и становится ready, билеты остаются в кэше.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2, "transport": "самолёт или поезд"}}},
+      "mcp": [
+        {"tool": "search_avia", "args": {"origin": "Москва"}, "fixture": "avia_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_avia", "args": {"origin": "Казань"}, "fixture": "tool_error.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "http_500.json"}
+      ],
+      "expect": {"status": 201, "mcp_requests": {"search_avia": 2, "search_rail": 2, "search_hotels": 1}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "error", "outbound": "ready", "return": "partial"}, "mcp_requests": 0,
+                 "json_len": {"outbound.result.items": 5, "return.result.items": 2},
+                 "json": {"return.result.items.0.id": "r-ret-1", "return.result.items.0.mode": "rail"}}
+    },
+    {
+      "note": "ошибка в кэше (ERROR_TTL 60 с): без refresh Туту не вызывается",
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {"refresh": false}},
+      "expect": {"status": 200, "sections": {"hotel": "error", "outbound": "ready", "return": "partial"},
+                 "mcp_requests": 0, "cache": {"hits": 3, "misses": 0}}
+    },
+    {
+      "note": "+61 с: ошибка устарела — отель ищется заново, билеты (TTL 30 мин) — из кэша",
+      "clock_advance_s": 61,
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "mcp": [{"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}],
+      "expect": {"status": 200, "sections": {"hotel": "loading", "outbound": "ready", "return": "partial"},
+                 "mcp_requests": {"search_hotels": 1}, "cache": {"hits": 2, "misses": 1}}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "partial"}, "mcp_requests": 0,
+                 "search_key_changed": {"hotel": false, "outbound": false, "return": false}}
+    }
+  ],
+  "regression": null
+}

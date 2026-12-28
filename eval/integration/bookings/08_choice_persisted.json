@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "bookings.choice_persisted",
+  "tutu": true,
+  "description": "Выбор пользователя: PATCH /trips/{id}/choice с kind/item_id/search_key сохраняет отель и билет туда в trips.meta (со ссылкой checkout, датами и гостями отеля, без служебного checkout_ref) — по одному вызову create_checkout_link на выбор. Несуществующий id и ключ чужой секции — 404 без вызовов MCP. GET /trips/{id} показывает выбор; отметка «Забронировано» его не теряет.",
+  "steps": [
+    {
+      "request": {"method": "POST", "path": "/chat/prepare", "json": {"brief": {
+        "destination": "Казань", "days": 3, "start_date": "2030-06-14", "origin": "Москва", "travelers": 2, "transport": "поезд"}}},
+      "mcp": [
+        {"tool": "search_rail", "args": {"origin": "Москва"}, "fixture": "rail_msk_kzn_0614.json"},
+        {"tool": "search_rail", "args": {"origin": "Казань"}, "fixture": "rail_kzn_msk_0616.json"},
+        {"tool": "search_hotels", "args": {"city_name": "Казань"}, "fixture": "hotels_kazan_0614.json"}
+      ],
+      "expect": {"status": 201, "mcp_requests": 3}
+    },
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/booking-search", "json": {}},
+      "expect": {"status": 200, "sections": {"hotel": "ready", "outbound": "ready", "return": "ready"}, "mcp_requests": 0},
+      "save": {"hotel_key": "hotel.key", "out_key": "outbound.key"}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/choice", "json": {"kind": "hotel", "item_id": "h-102", "search_key": "{hotel_key}"}},
+      "mcp": [{"tool": "create_checkout_link", "args": {"offer_id": "h-102", "check_in": "2030-06-14"}, "fixture": "checkout_ok.json"}],
+      "expect": {"status": 200, "mcp_requests": {"create_checkout_link": 1},
+                 "choice_in_meta": {"hotel": {"id": "h-102", "name": "Шаляпин Палас Отель", "price_total": 15800,
+                                              "check_in": "2030-06-14", "check_out": "2030-06-16", "adults": 2,
+                                              "url": "https://www.tutu.ru/checkout/hotels/h-102?utm_source=remanso"},
+                                    "outbound": null}}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/choice", "json": {"kind": "outbound", "item_id": "r-out-2", "search_key": "{out_key}"}},
+      "mcp": [{"tool": "create_checkout_link", "args": {"offer_id": "r-out-2"}, "fixture": "checkout_ok.json"}],
+      "expect": {"status": 200, "mcp_requests": {"create_checkout_link": 1},
+                 "choice_in_meta": {"outbound": {"id": "r-out-2", "number": "024А «Татарстан»", "price_total": 8400,
+                                                 "url": "https://www.tutu.ru/checkout/rail/r-out-2?utm_source=remanso"},
+                                    "hotel": "h-102"}}
+    },
+    {
+      "note": "id, которого нет в выдаче",
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/choice", "json": {"kind": "outbound", "item_id": "r-out-999", "search_key": "{out_key}"}},
+      "expect": {"status": 404, "detail_contains": "Вариант недоступен", "mcp_requests": 0, "choice_in_meta": {"outbound": "r-out-2"}}
+    },
+    {
+      "note": "ключ другой секции (отелей) для билета обратно",
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/choice", "json": {"kind": "return", "item_id": "r-ret-1", "search_key": "{hotel_key}"}},
+      "expect": {"status": 404, "mcp_requests": 0, "choice_in_meta": {"return": null}}
+    },
+    {
+      "request": {"method": "PATCH", "path": "/trips/{trip_id}/booked", "json": {"kind": "hotel", "booked": true}},
+      "expect": {"status": 200, "mcp_requests": 0, "json": {"meta.hotel_choice.booked": true},
+                 "choice_in_meta": {"hotel": {"id": "h-102", "booked": true}}}
+    },
+    {
+      "request": {"method": "GET", "path": "/trips/{trip_id}"},
+      "expect": {"status": 200, "mcp_requests": 0,
+                 "json": {"meta.hotel_choice.id": "h-102", "meta.ticket_choice.outbound.id": "r-out-2",
+                          "meta.ticket_choice.outbound.departure_at": "2030-06-14T08:10:00"},
+                 "choice_in_meta": {"hotel": "h-102", "outbound": "r-out-2", "return": null}}
+    }
+  ],
+  "regression": null
+}

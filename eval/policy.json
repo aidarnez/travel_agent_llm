@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "description": "Гейт качества для PR с промптами/моделью",
+  "gates": [
+    {
+      "id": "G1_drop",
+      "applies_to": [
+        "eval_run/2"
+      ],
+      "metric": "G1_pass_rate",
+      "max_drop_pp": 5,
+      "blocking": true,
+      "description": "pass rate по общим с baseline сценариям упал не больше чем на 5 п.п."
+    },
+    {
+      "id": "G2_drop",
+      "applies_to": [
+        "eval_run/2"
+      ],
+      "metric": "G2_judge_mean",
+      "max_drop": 0.3,
+      "blocking": true,
+      "description": "средний балл судьи по общим сценариям упал не больше чем на 0.3"
+    },
+    {
+      "id": "cost_up",
+      "applies_to": [
+        "eval_run/2"
+      ],
+      "metric": "cost_rub_per_scenario",
+      "max_up_pct": 25,
+      "blocking": false,
+      "description": "стоимость сценария выросла не больше чем на 25% (предупреждение)"
+    },
+    {
+      "id": "regressions",
+      "suite": "regressions",
+      "min_pass_rate": 1.0,
+      "blocking": true,
+      "description": "все регрессии из инцидентов проходят (known_failure не считаются)"
+    },
+    {
+      "id": "known_failures",
+      "metric": "regressions_known_failures",
+      "max": 0,
+      "blocking": true,
+      "description": "Все известные регрессии должны проходить."
+    },
+    {
+      "id": "budget",
+      "applies_to": [
+        "eval_run/2"
+      ],
+      "metric": "G3_cost_rub_total",
+      "max_rub": 60,
+      "blocking": true,
+      "description": "golden-прогон уложился в 60 ₽"
+    },
+    {
+      "id": "budget_integration",
+      "applies_to": [
+        "eval_integration/1"
+      ],
+      "metric": "integration_cost_rub",
+      "max_rub": 1,
+      "blocking": true,
+      "description": "интеграционный прогон на канонических ответах LLM — практически без денег (≤ 1 ₽)"
+    },
+    {
+      "id": "route_judge_min",
+      "applies_to": [
+        "eval_integration/1"
+      ],
+      "metric": "route_judge_mean",
+      "min": 3.5,
+      "if_present": true,
+      "blocking": true,
+      "description": "средний балл судьи итогового маршрута (kind=plan, рубрика j2) не ниже 3.5 — только если route_judge_mean есть в отчёте (course-прогон с --judge); отчёты без поля не блокируются"
+    }
+  ]
+}

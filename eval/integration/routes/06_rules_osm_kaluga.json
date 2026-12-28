@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "id": "routes.rules_osm_kaluga",
+  "description": "Город вне каталога, но известен OSM: «Калуга, 2 дня» без формы → simple_request не находит город в каталоге → unknown_simple_request (route_intent method=rules_osm) → load_osm_places → route_source=osm.",
+  "sources": {
+    "catalog": true,
+    "osm": [
+      "Калуга"
+    ]
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Калуга, 2 дня",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        },
+        {
+          "label": "chat_intent",
+          "response": {
+            "intent": "plan"
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "events": [
+          {
+            "event": "route_intent",
+            "method": "rules_osm"
+          }
+        ],
+        "trip": {
+          "status": "planned",
+          "destination": "Калуга",
+          "days": [
+            1,
+            2
+          ],
+          "items": 16,
+          "numbered": true,
+          "unique_titles": true,
+          "geo_min": 0.8
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Калуга на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "16",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "17",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "18",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "19",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "20",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "21",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1,
+    "route_intent": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "items": 16,
+      "route_source": "hybrid_agent"
+    }
+  ],
+  "regression": null
+}

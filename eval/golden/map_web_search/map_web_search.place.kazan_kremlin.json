@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "map_web_search.place.kazan_kremlin",
+  "operation": "map_web_search",
+  "description": "Живой map_web_search (polza qwen + плагин web): координаты трёх известных мест Казани — подтверждены источниками хотя бы у одного (resolve_web_locations). Три независимых поиска снижают флейк внешней сети (retry/ConnectTimeout справочника).",
+  "input": {
+    "message": "Найди координаты Казанского кремля, мечети Кул-Шариф и Дворца земледельцев",
+    "history": [],
+    "trip": {
+      "stage": "planned",
+      "title": "Казань на 2 дня",
+      "destination": "Казань",
+      "brief": {"destination": "Казань", "days": 2},
+      "meta": {"stage": "planned"},
+      "items": [
+        {"day": 1, "position": 0, "kind": "place", "title": "Казанский кремль", "location_name": "", "data": {}},
+        {"day": 1, "position": 1, "kind": "place", "title": "Мечеть Кул-Шариф", "location_name": "", "data": {}},
+        {"day": 1, "position": 2, "kind": "place", "title": "Дворец земледельцев", "location_name": "", "data": {}}
+      ]
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 6,
+    "max_cost_rub": 5,
+    "fields": {"operations": ["map_web_search"]},
+    "min_fields": {"verified": 1}
+  },
+  "judge": false
+}

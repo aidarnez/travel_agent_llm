@@ -1,0 +1,14 @@
+{
+  "tool": "search_hotels",
+  "description": "Отели Казани 2030-06-21 → 2030-06-23 (даты сдвинуты): один вариант с новым id.",
+  "structured": {
+    "meta": {"resolved_geo": {"name": "Казань"}},
+    "stay": {"check_in": "2030-06-21", "check_out": "2030-06-23", "nights": 2},
+    "hotels": [
+      {"hotel_id": "h-201", "name": "Отель Ногай", "stars": 4, "rating": 8.9, "review_count": 940,
+       "address": "Казань, ул. Баумана, 5/9", "location": {"lat": 55.7929, "lng": 49.1121},
+       "best_offer": {"price": {"amount": 13900, "currency": "RUB"}, "room_name": "Стандарт", "breakfast_included": true},
+       "checkout_ref": {"product_type": "hotels", "offer_id": "h-201", "check_in": "2030-06-21", "check_out": "2030-06-23", "adults": 2}}
+    ]
+  }
+}

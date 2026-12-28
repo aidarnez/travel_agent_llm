@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "web.map_outside_bbox",
+  "description": "map-locations?web_search=true для «Голубые озёра»: в сниппете координаты вне bbox Казани (Москва) → rejected, не записаны. Модель в content выдумала точку внутри Казани — она тоже не записана. Закрепляет: координаты из сниппета вне города и точка модели не проходят.",
+  "sources": {"catalog": false, "places": ["web_places.json"], "web": true},
+  "steps": [
+    {"request": {"method": "POST", "path": "/trips", "json": {"title": "Казань", "destination": "Казань"}},
+     "expect": {"status": 201}},
+    {"request": {"method": "POST", "path": "/trips/{trip_id}/items",
+                 "json": {"day": 1, "position": 0, "kind": "place", "title": "Голубые озёра"}},
+     "expect": {"status": 201}, "save": {"item": "id"}},
+    {
+      "request": {"method": "POST", "path": "/trips/{trip_id}/map-locations?web_search=true",
+                  "json": {"item_ids": ["{item}"]}},
+      "web": [{"for": "map", "name": "Голубые озёра", "fixture": "map_blue_lakes_outside_bbox.json"}],
+      "expect": {"status": 200, "len": 0, "web_requests": 1, "cost_rub": 0.3858,
+                 "items": {"lat_set": []},
+                 "events": [{"event": "map_web_place_result", "status": "rejected"},
+                            {"event": "map_web_destination_scope", "scope": "city"},
+                            {"event": "map_locations_completed", "web_search": true, "saved_count": 0}]}
+    }
+  ],
+  "expect_events": {"map_web_place_result": 1},
+  "regression": null
+}

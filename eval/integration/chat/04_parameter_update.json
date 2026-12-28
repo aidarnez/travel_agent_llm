@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "id": "chat.parameter_update_rebuild",
+  "description": "parameter_update из редактора: смена города перестраивает маршрут гибридным планировщиком (2 дня Казань → 3 дня Санкт-Петербург); parameter_update того же города сохраняет параметры (дни 4) без пересборки. 409 «неполная пересборка» в hybrid недостижим (build всегда возвращает ровно brief.days дней) — см. docs/eval.md.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Собери маршрут по параметрам поездки",
+          "trip_id": null,
+          "brief": {
+            "destination": "Казань",
+            "days": 2,
+            "travelers": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "trip": {
+          "days": [
+            1,
+            2
+          ]
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "35"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Обнови маршрут под новые параметры",
+          "trip_id": "{trip_id}",
+          "parameter_update": true,
+          "brief": {
+            "destination": "Санкт-Петербург",
+            "days": 3,
+            "travelers": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {
+          "days": [
+            1,
+            2,
+            3
+          ]
+        },
+        "json": {
+          "trip.meta.brief.days": 3
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 18,
+          "chat_messages": 4
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Санкт-Петербург на 3 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "День 1",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "День 2",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "День 3",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "20",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "21",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "22",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "32"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "23",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "24",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "25",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "33"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_3",
+          "response": {
+            "days": [
+              {
+                "day": 3,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": "34"
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Обнови маршрут под новые параметры",
+          "trip_id": "{trip_id}",
+          "parameter_update": true,
+          "brief": {
+            "destination": "Санкт-Петербург",
+            "days": 4,
+            "travelers": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "reply_contains": "Параметры и расписание обновлены",
+        "json": {
+          "trip.meta.brief.days": 4
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 18,
+          "chat_messages": 6
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "trip": {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "json": {
+          "meta.brief.days": 4
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 18,
+          "chat_messages": 6
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 2
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2
+    },
+    {
+      "first": false,
+      "days": 3,
+      "expected_days": 3
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

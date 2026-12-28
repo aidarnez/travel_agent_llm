@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "course_plan.enrich.guided_days",
+  "operation": "course_plan",
+  "description": "Контрактный hybrid_enrich: relaxed с ребёнком (activity_budget 255), интересы «Музеи». Заполнение упирается в бюджет/ограниченный extend-fill и день недобирает visit_minutes ≥30, а enrichment.insertion может добавить ещё место в пределах бюджета → opportunities → request(enrich).",
+  "input": {
+    "message": "Собери спокойный маршрут по Казани на 3 дня с ребёнком: интересуют музеи, без ужина.",
+    "history": [],
+    "trip": {
+      "stage": "discovery",
+      "title": "Казань с ребёнком, музеи",
+      "destination": "Казань",
+      "brief": {
+        "destination": "Казань",
+        "days": 3,
+        "travelers": 2,
+        "children": 1,
+        "pace": "relaxed",
+        "interests": [
+          "Музеи"
+        ],
+        "notes": "без ужина"
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "plan_days": 3,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7a",
+      "V7b",
+      "V7c",
+      "V8",
+      "V10",
+      "V11"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b"
+    ],
+    "max_calls": 96,
+    "max_cost_rub": 4,
+    "fields": {
+      "operations": [
+        "hybrid_concept",
+        "hybrid_days",
+        "hybrid_enrich"
+      ]
+    },
+    "arrival_departure": {
+      "bounds": [
+        [
+          0,
+          1440
+        ],
+        [
+          0,
+          1440
+        ],
+        [
+          0,
+          1440
+        ]
+      ]
+    }
+  },
+  "judge": true
+}

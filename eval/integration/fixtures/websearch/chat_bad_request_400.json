@@ -1,0 +1,11 @@
+{
+ "_comment": "Веб-поиск чата: polza отвечает 400 BAD_REQUEST (как при неподдерживаемом reasoning.effort). Продукт должен честно сказать, что веб-поиск недоступен, без карточек и координат.",
+ "status": 400,
+ "body": {
+  "error": {
+   "code": "BAD_REQUEST",
+   "message": "Unsupported value: 'reasoning.effort' is not supported with this model.",
+   "trace_id": "trace-eval-chat-400"
+  }
+ }
+}

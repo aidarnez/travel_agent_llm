@@ -1,0 +1,885 @@
+/* Shared palette for entry, planner, filters, sheets and chat */
+html:root,html:root.landing{
+ --bg:#f7f9fc;--surface:#f7f9fc;--card:#fff;--ink:#18212b;--muted:#526172;
+ --line:#e2e7ee;--primary:#075dd8;--primary-ink:#fff;--soft:#eaf2ff;
+ --accent:#fff3d6;--accent-ink:#805300;--ok:#247447;--ok-soft:#e8f5ec;
+ --boat:#075dd8;--paper:#fff;--ground:#0648af;--r:12px;
+ --f-mono:var(--f-body);--f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-display:var(--f-body);
+ --elevation:0 1px 2px #12253d04;
+ font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased
+}
+html:root[data-theme=dark],html:root.landing[data-theme=dark]{
+ --bg:#121212;--surface:#171717;--card:#212121;--ink:#f7f7f7;--muted:#bdbdbd;--line:#393939;color-scheme:dark;
+ --primary:#8abaff;--primary-ink:#111;--soft:#303236;--ok:#8ce5c5;--ok-soft:#1d443b;--warn:#ffcd90
+}
+@media(prefers-color-scheme:dark){
+ html:root:not([data-theme=light]),html:root.landing:not([data-theme=light]){
+ --bg:#121212;--surface:#171717;--card:#212121;--ink:#f7f7f7;--muted:#bdbdbd;--line:#393939;color-scheme:dark;
+ --primary:#8abaff;--primary-ink:#111;--soft:#303236;--ok:#8ce5c5;--ok-soft:#1d443b;--warn:#ffcd90}
+}
+#app :is(.h,h1,h2,h3){font-family:var(--f-display);letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+#app :is(.btn,.chip,.tf-form-control,.daytabs button,.tf-city-card,.desktop-nav-btn,.tabs button){
+ transition:background-color .15s,box-shadow .15s,transform .15s,border-color .15s;min-height:40px
+}
+#app :is(.btn,.desktop-nav-btn,.tf-form-control,.daytabs button){border-radius:12px}
+#app :is(.btn,.chip,.daytabs button):active{transform:scale(.97)}
+#app :focus-visible{outline:3px solid #3784f5;outline-offset:3px}
+#app :is(.panel,.bigstop,.spot,.tf-city-card,.booking-ticket,.booking-hotel){border-radius:12px;box-shadow:var(--elevation)}
+#app :is(.tf-eyebrow,.tf-city-title>span,.planner .label){color:var(--primary)}
+#app .tf-landing-head .h{font-size:clamp(32px,4vw,48px)}
+#app .tf-landing-form,.tf-horizontal-form:not(.ws-header-form){border-radius:16px}
+#app .tf-create,#app .sheet .btn.acc{background:var(--primary);color:var(--primary-ink)}
+#app .tf-agent-action{background:var(--soft);color:var(--primary)}
+#app .tf-horizontal-form:not(.ws-header-form){box-shadow:var(--elevation)}
+#app .tf-city-photo{aspect-ratio:1.75}
+#app .tf-city-title b{font-size:19px}
+#app .tf-city-body p{font-size:14px;line-height:1.5}
+#app .tf-featured-head .h{font-size:24px}
+#app .pl-cover{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#123573,#4674b3);
+ border-radius:16px;min-height:200px;display:flex;align-items:end;justify-content:space-between;
+ color:#fff;gap:20px;padding:30px 34px;flex-wrap:wrap}
+.pl-cover>img,.pl-cover:before{position:absolute;inset:0;z-index:-2;object-position:50% 67%}
+.pl-cover:before{content:"";z-index:-1;background:linear-gradient(95deg,#071d26db,transparent 74%),linear-gradient(0deg,#071d26a6,transparent)}
+.pl-heading{min-width:0;overflow-wrap:anywhere}
+#app .pl-heading h1{font-size:clamp(32px,3.8vw,48px);line-height:1.08;letter-spacing:-.04em;margin:8px 0 12px}
+.pl-heading p{margin:0;font-size:15px;font-weight:500;line-height:1.45}
+.pl-caption{font-size:13px;font-weight:650;letter-spacing:.025em}
+.pl-actions,.pl-footer,.pl-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#app .pl-actions button{background:#10282eb0;border:1px solid #ffffff80;color:#fff;backdrop-filter:blur(8px);padding:10px 15px}
+#app .pl-actions button:last-child{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+#app .pl-footer{justify-content:space-between}
+#app .pl-links{margin-top:12px;gap:6px;white-space:normal}
+.pl-links a{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;color:var(--primary);font-size:13px;overflow-wrap:anywhere}
+#app .planner{gap:28px;display:flex;flex-direction:column;align-items:stretch}
+#app .planner>section{min-width:0;flex:none}
+#app .planner>section>.view{padding:0!important;margin:0;width:100%;max-width:none;gap:16px;min-width:0;overflow:visible}
+#app .planner>section+section{padding-top:26px;border-top:1px solid var(--line)}
+#app .planner .seg{max-width:470px;border-radius:14px;padding:4px;background:var(--line)}
+#app .planner .seg button{border-radius:10px;min-height:38px}
+#app .planner .daytabs{margin:0;padding:0 0 3px;gap:8px}
+#app .planner .daytabs button{padding:9px 18px;font-size:13px;min-width:99px}
+#app .planner .daytabs b{font-size:14px}
+#app .planner .daytabs [aria-selected=true]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+#app .planner .rt-layout .sched{gap:12px}
+#app .planner .bs-body p,#app .planner .spot .sb p{font-size:14px;line-height:1.5}
+#app .planner .bigstop h3,#app .planner .spot h3{font-size:18px;line-height:1.24}
+#app .planner .bigstop .ctl button,#app .planner .rt-edit,#app .planner .bm{min-width:40px;min-height:40px}
+#app .planner .spots{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#app .planner .ex-spot .img{aspect-ratio:1.85;height:auto}
+#app .planner .ex-spot .sb{padding:16px;gap:7px}
+#app .planner .ex-meta{color:var(--primary);font-weight:600;line-height:1.4}
+#app .planner .ex-filters{margin:0;padding:0 0 4px}
+#app .planner .booking-head .h,#app .planner .ws-ideas>.row .h{font-size:26px}
+#app .planner .booking-section .h{font-size:20px}
+.pl-fit{display:block;color:var(--ok);font-size:13px;font-weight:650;background:var(--ok-soft);border-radius:10px;padding:9px 12px;margin:6px 0;white-space:normal}
+.pl-fit.caution{background:color-mix(in srgb,var(--accent) 18%,var(--card));color:var(--warn)}
+.pl-fit small{display:block;font-size:12px;font-weight:400;margin-top:3px}
+#app .planner .sub{line-height:1.45}
+#app .planner img:not(.leaflet-tile){outline:1px solid #0001;outline-offset:-1px}
+@media(min-width:1100px){
+ #app .planner .route-v{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #app .planner .route-v>*{grid-column:1/-1}
+ #app .planner .route-v>.daytabs{grid-column:1}
+ #app .planner .route-v>.seg{grid-column:2;min-width:320px}
+ #app .planner .rt-layout{grid-template-columns:minmax(0,1.22fr) minmax(350px,1fr)}
+ #app .planner .rt-layout .route-detail-preview{align-self:start;top:14px}
+ #app .planner .rt-layout .route-detail-preview>.rm-map{height:clamp(230px,39vh,470px)}
+ #app .planner .ws-ideas .spot .sb p{-webkit-line-clamp:2}
+}
+@media(max-width:1099px){
+ #app .planner .spots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .planner .route-detail-preview>.rm-map{height:210px}
+ #app .planner .route-detail-preview{gap:10px}
+ #app .planner .pl-cover{padding:22px;gap:20px}
+ #app .planner{padding-inline:16px;gap:20px}
+}
+@media(max-width:600px){
+ #app .planner .spots{grid-template-columns:minmax(0,1fr)}
+ #app .planner .pl-cover{padding:19px 16px;min-height:196px;border-radius:20px}
+ #app .planner .pl-heading p{font-size:14px}
+ #app .planner .pl-actions{width:100%;flex-wrap:nowrap;gap:6px}
+ #app .planner .pl-actions button{font-size:12px;padding:8px;flex:1}
+ #app .planner .daytabs button{min-width:88px;padding:8px 13px}
+ #app .planner .maphead{flex-wrap:wrap}
+ #app .planner .ws-ideas>.row{flex-wrap:wrap!important}
+ #app .planner .ws-ideas>.row .dd{max-width:100%}
+ #app .planner .booking-head{flex-wrap:wrap}
+ #app .planner .route-detail-preview>.rm-map{height:168px}
+ #app input,#app textarea{font-size:16px}
+}
+@media(hover:hover){
+ #app :is(.spot,.tf-city-card,.bigstop):hover{border-color:color-mix(in srgb,var(--primary) 36%,var(--line));box-shadow:0 5px 16px #0f393510}
+ #app .tf-city-card:hover{transform:translateY(-2px)}
+ #app .btn:hover{box-shadow:0 3px 12px #112c2620}
+}
+@media(prefers-reduced-motion:reduce){
+ #app *,#app :before,#app :after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important;transform-origin:center}
+ #app :is(.btn,.chip,.daytabs button):active,#app .tf-city-card:hover{transform:none}
+}
+#app .planner .daytabs button[aria-selected=true] b{color:inherit}
+html.desk #app .planner .ws-ideas .spots{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .planner .booking-sections,#app .planner .booking-section{align-items:start;align-content:start}
+#app .planner .booking-section>*{min-width:0;width:100%}
+#app .planner .booking-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#app .planner .booking-head .btn{width:auto}
+#app .planner .pl-add{align-self:start;margin-top:8px;font-size:13px;width:auto}
+#app .planner .ex-spot .sb{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+#app .planner .ex-meta{margin-top:auto;font-size:13px}
+#app .planner .ex-spot{display:flex;flex-direction:column}
+#app .planner .ex-spot .img{width:100%;flex:none}
+#app .planner .rt-layout .sched .label{font-size:11px}
+#app .planner .booking-recommended{grid-template-columns:1fr}
+#app .planner .booking-recommended .ticket-point{min-width:0}
+#app .planner .booking-direction{min-width:0}
+#app .planner .booking-card-actions{align-items:center;gap:8px}
+#app .planner .booking-section .booking-section{background:var(--surface);padding:10px;border-radius:16px}
+#app .planner .booking-section .booking-section .booking-ticket{background:var(--card)}
+#app .planner .pl-fit small{letter-spacing:0}
+#app .planner .route-v>.rt-layout{min-width:0}
+#app .planner .route-v .daytabs{min-width:0}
+#app .planner .route-v .seg{flex:none}
+#app .planner .booking-section .bo-editor{min-width:0}
+#app .planner .booking-section summary{padding-block:12px}
+/* Size each field against the other hotels in its row. Expanded rates stay below the cards. */
+.booking-hotel-grid>div{display:flex;flex-direction:column;min-width:0}
+.booking-hotel-grid>div>.booking-hotel{flex:1}
+@supports (grid-template-rows:subgrid){
+ .booking-hotel-grid{row-gap:0}
+ .booking-hotel-grid>div,.booking-hotel-grid>div>.booking-hotel,
+ .booking-hotel-grid>div>.booking-hotel>.booking-hotel-main,
+ .booking-hotel-grid>div>.booking-hotel>.booking-hotel-main>.booking-hotel-copy,
+ #app .booking-hotel-grid>.preview-hotel,.booking-hotel-grid>.preview-hotel>.preview-copy{
+  display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0
+ }
+ .booking-hotel-grid>div{grid-row:span 12;margin-bottom:12px}
+ .booking-hotel-grid>div>.booking-hotel{grid-row:span 11}
+ .booking-hotel-grid>div>.booking-hotel>.booking-hotel-main{grid-row:span 10}
+ .booking-hotel-grid>div>.booking-hotel>.booking-hotel-main>.booking-hotel-copy{grid-row:span 9}
+ .booking-hotel-grid>div>.booking-hotel .booking-hotel-copy>:not(:first-child){margin-top:5px}
+ .booking-hotel-grid .hotel-stars{grid-row:2}
+ .booking-hotel-grid .booking-rating{grid-row:3}
+ .booking-hotel-grid .booking-hotel-copy>.pl-fit{grid-row:4}
+ .booking-hotel-grid .booking-hotel-copy>.hotel-room{grid-row:5}
+ .booking-hotel-grid .booking-hotel-price{grid-row:6}
+ .booking-hotel-grid .booking-hotel-price+.sub{grid-row:7}
+ .booking-hotel-grid .booking-hotel-copy>.bo-uncertain{grid-row:8}
+ .booking-hotel-grid .booking-detail-link{grid-row:9}
+ #app .booking-hotel-grid>.preview-hotel{grid-row:span 7;margin-bottom:12px}
+ .booking-hotel-grid>.preview-hotel>.preview-copy{grid-row:span 6}
+ .booking-hotel-grid .preview-copy>:not(:first-child){margin-top:8px}
+ .booking-hotel-grid .preview-copy>.booking-rating{grid-row:2}
+ .booking-hotel-grid .preview-copy>.hotel-distance{grid-row:3}
+ .booking-hotel-grid .preview-copy>.hotel-room{grid-row:4}
+ .booking-hotel-grid .preview-copy>.bo-uncertain{grid-row:5}
+ .booking-hotel-grid .preview-copy>.offer-price{grid-row:6}
+}
+@media(max-width:600px){
+ #app .planner .pl-cover{min-height:180px}
+ #app .planner .pl-actions button{line-height:1.3}
+ #app .planner .ex-spot .sb{gap:5px}
+ #app .planner .pl-add{width:100%}
+ #app .planner .route-detail-preview .maphead b{overflow-wrap:anywhere}
+}
+#app .pl-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-12px 0 -6px}
+#app .pl-status button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;color:var(--primary);background:var(--card);max-width:100%;font-size:14px;font-weight:600}
+.pl-status button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:250px}
+.pl-status button svg{height:18px;width:18px;flex-shrink:0}
+#app .pl-status button:hover{background:var(--soft)}
+#app .pl-status .pl-warn{color:var(--warn)}
+.pl-status strong{margin-left:auto}
+#app .planner .booking-sections>.booking-section{grid-template-rows:auto;height:auto}
+#app .planner .booking-recommended>.booking-direction{display:grid;align-content:start}
+#app .planner .booking-section>[data-bf-act=fit]{justify-self:start;width:auto}
+#app .planner .pl-fit{line-height:1.35}
+#app .planner .booking-head button:disabled{opacity:.7}
+#app .chat-place-card:has(.idea-place-photo:not(:has(img))) .idea-place-photo{height:auto;min-height:38px;aspect-ratio:auto;background:var(--card)}
+#app .chat-place-card .idea-place-photo:not(:has(img))>:not(.sp-tag){display:none}
+#app .planner .rt-alert p{display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1.5}
+#app .planner .rt-alert{border-color:color-mix(in srgb,var(--accent) 70%,var(--line))}
+@media(min-width:1100px){
+ html.desk #app .planner .booking-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.desk #app .planner .booking-hotel-layout{grid-template-columns:minmax(0,1fr)}
+ html.desk #app .planner .booking-hotel-map{min-width:0}
+ html.desk #app .planner .booking-hotel-featured .booking-hotel-media{aspect-ratio:2}
+}
+@media(max-width:600px){
+ html:not(.desk) #app .planner.ws-content .spots{grid-template-columns:minmax(0,1fr)}
+ #app .planner .pl-status{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:-8px 0 -2px}
+ #app .planner .pl-status>*{flex:none;font-size:13px;padding:8px 10px}
+ #app .planner .pl-status svg{width:16px;height:16px}
+ #app .planner .ws-ideas>.row{gap:10px}
+ #app .planner .booking-section .booking-section{padding:6px}
+ #app .planner .booking-hotel-grid{grid-template-columns:minmax(0,1fr)}
+ #app .planner .booking-hotel-media{aspect-ratio:1.9}
+}
+#app .planner .rt-alert{max-height:none;overflow:visible;padding:16px;gap:8px}
+#app .planner .rt-alert>.btn{justify-self:start}
+#app .planner .rt-alert .sub{font-size:14px}
+#app .planner .rt-alert .sub .btn{white-space:normal;text-align:left}
+#app .planner .pl-status{margin-block:0}
+#app .planner .pl-status strong{font-variant-numeric:tabular-nums}
+#app .planner .pl-cover img{pointer-events:none}
+#app .planner .booking-ticket-main .t-top{flex-wrap:wrap}
+#app .planner .booking-ticket-main .ticket-route{min-width:0}
+#app .planner .booking-ticket-main .ticket-point{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #app .planner .pl-status{margin-block:-6px}
+ #app .planner .pl-status:after{content:"";flex:none;width:1px}
+ #app .planner .pl-heading h1{font-size:31px}
+}
+/* Creation and planning share the same two-pane workspace. */
+#app #tabs[hidden]{display:none!important}
+html:not(.desk) #app #tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+html:not(.desk) #app #tabs button{font-size:clamp(9px,2.7vw,12px)}
+#app .make-board.ws-content{
+ display:grid;grid-template-columns:minmax(310px,334px) minmax(0,1fr);align-items:start;gap:26px;
+ width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,3vw,48px)!important;
+ height:100%;min-height:0;grid-template-rows:minmax(0,1fr)
+}
+#app .make-new.ws-content{max-width:1360px;grid-template-columns:minmax(350px,380px) minmax(0,1fr);gap:32px}
+.make-board :is(.make-work,.make-scroll,.make-form,.make-summary){min-width:0;min-height:0}
+.make-board .make-work{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;gap:18px}
+.make-scroll,.make-form,.make-summary{scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding-bottom:36px}
+.make-scroll{overflow:auto;padding:0 6px 32px 1px;overscroll-behavior:contain}
+#app .make-summary,#app .make-form{overflow:auto;max-height:100%;border:1px solid var(--line);padding:22px;background:var(--card);border-radius:16px}
+#app .make-form h1{font-size:27px;letter-spacing:-.04em;line-height:1.18;margin:0 0 22px}
+#app .make-form .tf-horizontal-form{margin:0;padding:0;border:none;border-radius:0;background:none;box-shadow:none;gap:16px}
+#app .make-form .tf-form-top{grid-template-columns:1fr;gap:18px}
+#app .make-form .tf-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.make-form .ws-field{display:grid;min-width:0;gap:6px;align-content:start}
+.make-form .ws-field-caption{font-weight:600;font-size:12px;color:var(--muted)}
+.make-form :is(.ws-field-origin,.ws-field-dest,.ws-field-dates){grid-column:1/-1}
+.make-form .ws-field-pax{grid-row:4;grid-column:2}
+.make-form .ws-field-days{grid-row:4}
+#app .make-form .tf-form-control{background:var(--bg);font-size:15px;padding-inline:12px;height:48px}
+#app .make-form .tf-form-actions{grid-template-columns:minmax(0,1fr);width:100%;gap:8px}
+#app .make-form .tf-form-actions .btn{height:46px;min-height:44px;font-size:14px}
+#app .make-form .tf-fit-strip{margin-top:3px}
+#app .make-form .tf-fit-arrow{width:100%;justify-content:space-between;border:0;padding:0 3px;background:none;color:var(--primary);font-size:14px}
+#app .make-form .tf-geo-pop,#app .make-form .tf-form-calendar{left:0;right:auto;min-width:100%;width:100%;max-height:340px;overflow:auto}
+#app .make-form .tf-form-menu{width:100%;max-height:210px;overflow:auto}
+#app .make-form .tf-form-extras,#app .make-form .tf-dest-grid{grid-template-columns:minmax(0,1fr)}
+.make-picks{display:grid;gap:5px;max-height:142px;overflow-y:auto;font-size:13px}
+.make-picks b{margin-bottom:4px}
+.make-picks button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--soft);color:var(--primary);border:0;border-radius:10px;padding:8px 11px;font:inherit;gap:8px}
+.make-picks span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .make-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;padding:5px;gap:4px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.make-tabs button{min-width:0;font:inherit;font-weight:600;font-size:14px;color:var(--muted);background:none;border:0;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:11px;cursor:pointer}
+.make-tabs button:hover,.make-line:hover{background:var(--soft)}
+.make-tabs button[aria-pressed=true]{background:var(--primary);color:var(--primary-ink)}
+#app .make-board :is(.tf-featured,.make-subhead){display:grid;gap:16px;min-width:0}
+#app .make-board .tf-featured-head{margin:0}
+#app .make-board :is(.tf-featured-head .h,.make-subhead h2){font-size:24px;margin:0}
+#app .make-board :is(.tf-featured-grid,.make-places){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#app .make-board .tf-city-card{min-width:0;text-align:left}
+#app .make-board .tf-city-photo{aspect-ratio:1.5}
+#app .make-board .tf-city-body{padding:13px;gap:6px}
+#app .make-board .tf-city-body p{line-height:1.45;font-size:13px}
+#app .make-board .tf-city-credit{font-size:10px}
+#app .make-board .tf-city-title{gap:6px}
+#app .make-board .tf-city-title b{font-size:17px;overflow-wrap:anywhere}
+#app .make-board .make-subhead{gap:4px;margin:0 0 16px}
+.make-subhead p,.make-blank p{font-size:14px;color:var(--muted);line-height:1.5;margin:0}
+.make-place{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);border-radius:17px;border:1px solid var(--line);overflow:hidden;cursor:pointer;font:inherit;color:inherit}
+.make-place:hover,.make-place[aria-pressed=true]{border-color:var(--primary)}
+.make-place[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--primary);background:var(--soft)}
+.make-pic{display:grid;place-items:center;width:100%;aspect-ratio:1.65;position:relative;background:var(--line);overflow:hidden}
+.make-pic img{position:absolute;inset:0}
+.make-pic i{position:absolute;top:10px;right:10px;font:600 20px/1 var(--f-body);background:var(--card);box-shadow:0 2px 8px #0002;color:var(--primary);border-radius:100%;width:36px;height:36px;display:grid;place-items:center}
+.make-place[aria-pressed=true] i{background:var(--primary);color:var(--primary-ink)}
+.make-caption{display:grid;gap:5px;padding:14px;font-size:15px;overflow-wrap:anywhere}
+.make-caption small,.make-total small{color:var(--muted)}
+.make-blank{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(34px,9vh,100px) 16px;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.make-blank>svg{width:52px;height:52px;padding:13px;background:var(--soft);color:var(--primary);border-radius:16px}
+.make-blank h2{margin:0;font-size:23px}
+.make-blank p{max-width:360px}
+#app .make-summary{display:flex;flex-direction:column;gap:16px;padding:14px}
+#app .make-summary>*{flex:none}
+#app .make-summary .pl-cover{min-height:155px;padding:18px;border-radius:15px}
+#app .make-summary .pl-cover h1{font-size:28px;line-height:1.1;margin:6px 0}
+.make-summary .pl-heading p{font-size:13px}
+.make-actions{display:flex;gap:8px}
+#app .make-actions button{flex:auto;padding-inline:8px;gap:6px;font-size:13px}
+.make-lines,.make-total{display:grid}
+.make-line{font:inherit;text-align:left;border:0;border-top:1px solid var(--line);color:inherit;background:none;display:flex;align-items:center;gap:12px;padding:13px 6px;cursor:pointer}
+.make-line svg{color:var(--primary);flex:none}
+.make-line span{display:grid;gap:4px;font-size:14px;overflow-wrap:anywhere}
+.make-line small{font-size:13px;color:var(--muted)}
+.make-line i{font:20px/1 var(--f-body);margin-left:auto;color:var(--primary)}
+.make-total{gap:10px;padding:6px;text-align:center}
+.make-total b{font-size:21px}
+.make-alert{padding:10px;background:var(--accent);color:var(--accent-ink);border-radius:10px;border:0;font:inherit;font-size:13px}
+#app .make-scroll>section>.view{padding:0!important;width:100%;max-width:none;gap:16px;min-width:0}
+#app .make-board .rt-layout{grid-template-columns:minmax(0,1fr)}
+#app .make-board .rt-layout .route-detail-preview{position:static;display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:8px 16px}
+#app .make-board .rt-layout .route-detail-preview>.rm-map{height:240px;grid-column:2;grid-row:1/span 8}
+#app .make-board .route-v{display:flex;flex-direction:column;align-items:stretch}
+#app .make-board .route-v>.seg{min-width:0}
+html #app .planner .bo-single .booking-sections{grid-template-columns:minmax(0,1fr)}
+#app .planner .bo-single .booking-section{width:100%;max-width:none}
+#app .make-board .bo-single .booking-hotel-layout{grid-template-columns:minmax(0,1fr)}
+html.desk #app .make-board .ws-ideas .spots{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.desk #app #desktopTabsHost #tabs button{padding-inline:9px;font-size:14px}
+@media(max-width:1250px){html.desk #app #desktopTabsHost #tabs button{font-size:13px;gap:5px;padding-inline:7px}
+ #app .make-board :is(.tf-featured-grid,.make-places){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1099px){
+ #app .make-board.ws-content{grid-template-columns:minmax(275px,31%) minmax(0,1fr);gap:16px;padding:16px 14px 84px!important}
+ #app .make-board.make-new{padding-bottom:16px!important}
+ #app .make-form{padding:16px}
+ .make-tabs button{font-size:13px;gap:5px}
+}
+@media(max-width:820px){
+ #app .make-board.ws-content{display:flex;height:auto;align-items:stretch;gap:14px}
+ #app .make-summary,#app .make-form{overflow:visible;max-height:none}
+ #app .make-board .make-work{display:flex;flex-direction:column;gap:13px}
+ #app .make-board .make-scroll{overflow:visible;padding:0}
+ #app .make-form .tf-form-fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .make-form :is(.ws-field-origin,.ws-field-dest){grid-column:span 2}
+ .make-form .ws-field-dates{grid-column:span 2;grid-row:2}
+ .make-form .ws-field-days,.make-form .ws-field-pax{grid-column:span 1;grid-row:2}
+ #app .make-form .tf-destination-field .tf-geo-pop{right:0;left:auto}
+ #app .make-form .tf-geo-pop,#app .make-form .tf-form-calendar{width:min(302px,calc(100vw - 68px));max-height:360px}
+ #app .make-form .tf-form-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #app .make-form .tf-form-actions .btn{font-size:13px;height:auto;min-height:44px;white-space:normal}
+ #app .make-form .tf-form-control{padding-inline:8px;font-size:13px;gap:5px}
+ #app .make-form .tf-form-top{gap:8px}
+ #app .make-form h1{font-size:22px;margin-bottom:12px}
+ .make-form .ws-field-caption{font-size:11px}
+ #app .make-tabs{position:sticky;top:0;z-index:4;gap:0}
+ .make-tabs button{padding:4px;font-size:12px;flex-direction:column;min-height:50px}
+ .make-tabs button svg{width:17px;height:17px}
+ #app .make-board .tf-city-photo{aspect-ratio:1.22}
+ #app .make-board .tf-city-body,.make-caption{padding:10px}
+ #app .make-board .tf-city-title b,.make-caption b{font-size:14px}
+ #app .make-board .tf-city-body p,#app .make-board .tf-city-title>span,.make-form .ws-field-pax svg,.make-form .ws-field-days svg{display:none}
+ #app .make-summary .pl-cover{min-height:114px}
+ #app .make-summary .make-lines,#app .make-summary .make-total{display:none}
+ #app .make-summary{padding:10px;gap:10px}
+ #app .make-board .rt-layout .route-detail-preview{display:flex}
+ #app .make-board .rt-layout .route-detail-preview>.rm-map{width:100%;height:200px}
+}
+
+html.desk #app .ws-content.make-board{max-width:1440px;gap:26px}
+html.desk #app .ws-content.make-new{max-width:1360px;gap:32px}
+#app .make-board .rt-layout .route-detail-preview,#app .make-board .rt-layout .sched{grid-area:auto}
+#app .make-board .make-line[aria-pressed=true]{background:var(--soft);color:var(--primary);border-radius:12px;border-color:transparent}
+#app .make-board .make-line[aria-pressed=true]+button{border-color:transparent}
+@media(min-width:821px){
+ #app .make-board.planner .make-tabs{display:none}
+ #app .make-board.planner .make-work{grid-template-rows:minmax(0,1fr)}
+ #app .make-board .make-scroll .route-v{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #app .make-board .route-v>*{grid-column:1/-1}
+ #app .make-board .route-v>.daytabs{grid-column:1}
+ #app .make-board .route-v>.seg{grid-column:2}
+ #app .make-form:has(.tf-form-calendar) .tf-form-calendar{max-height:min(365px,46vh)}
+}
+@media(max-width:820px){
+ #app .make-form .tf-form-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+ #app .make-form .ws-field-pax .tf-form-control,#app .make-form .ws-field-days .tf-form-control{padding-inline:2px;justify-content:center}
+ #app .make-form .ws-field{min-width:0}
+ #app .make-form .ws-field-caption{min-width:0}
+ #app .make-board .make-work{height:auto}
+ #app .make-form .tf-form-control .tf-form-value{flex:0 1 auto}
+ #app .make-form .ws-field-pax .tf-form-value,#app .make-form .ws-field-days .tf-form-value{font-size:12px}
+ #app .make-new .make-form h1{display:none}
+ #app .make-board .rt-layout .route-detail-preview{grid-area:auto}
+}
+@media(max-width:820px){
+ #app .make-board.ws-content{flex-direction:column}
+ #app .make-board .make-work,#app .make-board .make-form,#app .make-board .make-summary{width:100%}
+ #app .make-form .tf-form-calendar{max-height: min(455px,64dvh)}
+ #app .make-form .tf-form-menu{min-width:105px}
+ #app .make-form .ws-field-pax .tf-form-menu{right:0;left:auto}
+ #app .make-form:has(.tf-form-calendar,.tf-geo-pop:not([hidden]),.tf-form-menu:not([hidden])){position:relative;z-index:7}
+ #app .make-board .make-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px}
+ #app .make-board .make-total>.btn,#app .make-total small:last-child{display:none}
+ #app .make-board .make-total b{font-size:15px}
+ #app .make-board .make-total .row{gap:4px;font-size:12px}
+ #app .make-board .make-total{flex-wrap:wrap}
+}
+@media(max-width:820px){
+ #app .make-form .tf-form-calendar{left:50%;transform:translateX(-50%);max-height: min(505px,65dvh)}
+ #app .make-form .ws-field-dates .tf-form-control>svg:last-child{display:none}
+ #app .make-form .tf-form-value{white-space:normal;font-size:12px}
+ #app .make-board.make-new:not(:has(.tf-open,.tf-discovery,.tf-form-calendar,.tf-geo-pop:not([hidden]),.tf-form-menu:not([hidden]))) {flex:1 0 0;min-height:620px}
+ #app .make-board.make-new .make-form{flex:none}
+ #app .make-board.make-new .make-work{flex:1;min-height:0}
+ #app .make-board.make-new .make-scroll{min-height:0;overflow:auto;overscroll-behavior:auto}
+ #app .make-picks{display:flex;align-items:center;gap:8px;overflow-x:auto;max-height:42px}
+ #app .make-picks>*{flex:none;max-width:220px}
+ #app .make-form .tf-form-actions{justify-self:stretch}
+ #app .make-board.make-new .make-tabs{position:static}
+}
+@media(min-width:1100px){
+ html.desk #app .planner .bo-single .booking-hotel-layout:has(.booking-hotel-map){grid-template-columns:minmax(275px,0.92fr) minmax(0,1.18fr);gap:16px}
+ html.desk #app .planner .bo-single .booking-hotel-featured .booking-hotel-media{aspect-ratio:2.1;max-height:210px}
+ html.desk #app .planner .bo-single .booking-hotel-map>.rm-map{min-height:330px}
+}
+/* Interest-first creation, optional questions and the saved trip overview. */
+#app .make-new .make-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.draft-empty,.draft-skip{font:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--primary);background:none;border:0;min-height:38px;border-radius:10px}
+.draft-empty:hover,.draft-skip:hover,.ov-day:hover{background:var(--soft)}
+.draft-empty{grid-column:1/-1}
+#app .make-new .draft-title{grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+.draft-title p{grid-column:1/-1}
+.draft-interests,.draft-tools,.ov-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.draft-interests button{display:flex;gap:6px;align-items:center}
+.draft-interests svg{width:18px;height:18px}
+.draft-tools{margin:18px 0 10px}
+.draft-tools>.btn:last-child{margin-left:auto}
+.draft-places-title{margin:22px 0 14px;font-size:17px}
+.draft-review .make-line{width:100%;padding:18px 12px}
+.draft-review .make-line small{white-space:normal;line-height:1.45}
+#app .trip-overview.ws-content{display:flex;flex-direction:column;max-width:1080px;gap:18px;padding-bottom:96px}
+#app .trip-overview .pl-cover{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:18px;min-height:205px}
+#app .trip-overview .pl-cover .btn{background:#fff;color:#154644}
+.ov-days{display:grid;gap:12px}
+.ov-days .h{font-size:22px;margin:4px 0}
+.ov-days .sub,.overview-booking p{margin:0}
+.ov-day{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:16px;text-align:left;align-items:center;background:none;color:inherit;padding:14px 6px 6px;font:inherit;cursor:pointer}
+.ov-day span{font-size:14px;line-height:1.55;color:var(--muted)}
+.ov-day i{font-size:20px;color:var(--primary);font-style:normal}
+#app .trip-overview .overview-bookings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#app .trip-overview .overview-booking{min-width:0;display:grid;gap:14px;align-content:start}
+#app .trip-overview .overview-booking header{gap:8px}
+@media(max-width:820px){
+ #app .make-board .make-total>.btn.make-finish{display:inline-flex;font-size:13px}
+ #app .make-new .make-tabs button{padding:3px 0;font-size:11px}
+ #app .make-board .draft-title h2{font-size:19px}
+ .draft-title p,.draft-skip,.draft-empty{font-size:13px}
+ .draft-interests{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+ .draft-interests button{flex-shrink:0}
+ .draft-places-title{margin:12px 0}
+ #app .trip-overview .overview-bookings{grid-template-columns:minmax(0,1fr)}
+ #app .trip-overview .pl-cover .btn{width:100%}
+ .ov-day{gap:10px}
+ .ov-day span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ov-tools .btn{flex:auto}
+}
+.draft-params-toggle{display:none}
+@media(max-width:820px){
+ #app .make-form:has(.draft-params-toggle[aria-expanded=false]) .tf-form-params{display:none}
+ .draft-params-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px;border:none;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+ .draft-params-toggle span{min-width:0;display:grid;gap:4px}
+ .draft-params-toggle b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .draft-params-toggle small{font-size:13px;color:var(--muted)}
+ .draft-params-toggle strong{font-size:13px;color:var(--primary)}
+ #app .make-new .tf-form-actions .draft-empty{min-height:32px}
+}
+/* Start page */
+#app .make-new #tfFeatured{display:grid;gap:18px}
+.intro-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;color:white;background:#114b49;display:flex;align-items:center;min-height:clamp(310px,39vh,420px);padding:clamp(20px,2.7vw,40px)}
+.intro-cover>img,.intro-cover:after{position:absolute;inset:0;z-index:-2}
+.intro-cover:after{content:"";z-index:-1;background:linear-gradient(95deg,rgba(4,31,38,.94),rgba(9,36,42,.64) 52%,rgba(0,0,0,.09)),linear-gradient(0deg,rgba(4,23,26,.55),transparent 45%)}
+.intro-cover small{position:absolute;right:14px;bottom:10px;font-size:10px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro-brand,.intro-copy>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.intro-brand{font-size:17px;font-weight:650}
+.intro-brand svg{width:36px;height:34px}
+.intro-copy h2{margin:18px 0 12px;letter-spacing:-.04em;line-height:1.04;font-size:clamp(32px,3.3vw,52px);color:inherit}
+.intro-copy p{max-width:448px;font-size:16px;line-height:1.45;margin:0 0 22px}
+#app .intro-copy .btn{background:white;color:#0e4948;width:auto}
+#app .intro-copy .btn+.btn{background:#13292973;color:white;border:1px solid #ffffff90}
+.intro-features,.intro-examples>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.intro-features>div,.intro-city{border-radius:16px;border:1px solid var(--line);background:var(--card);min-width:0}
+.intro-features>div{display:grid;align-content:start;gap:7px;padding:16px}
+.intro-features span{display:grid;place-items:center;border-radius:12px;width:38px;height:38px;background:var(--soft);color:var(--primary);margin-bottom:4px}
+.intro-features p{margin:0;font-size:14px;line-height:1.43;color:var(--muted)}
+.intro-examples h3{margin:0 0 12px;font-size:18px}
+.intro-city{display:flex;align-items:center;text-align:left;gap:10px;cursor:pointer;font:inherit;font-size:14px;color:inherit;padding:8px 14px 8px 8px}
+.intro-city span{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none}
+.intro-city>svg{margin-left:auto;width:18px;color:var(--primary)}
+.intro-city:hover,.intro-city[aria-pressed=true]{border-color:var(--primary);background:var(--soft)}
+@media(max-width:1120px){
+ .intro-city span{width:30px;height:36px}
+ .intro-city>svg{display:none}
+ .intro-features>div{padding:12px}
+}
+@media(max-width:820px){
+ .intro-cover{min-height:275px;padding:20px 17px 28px}
+ .intro-brand{display:none!important}
+ .intro-copy p{font-size:14px;margin:0 0 16px}
+ .intro-copy h2{margin-top:0;font-size:clamp(24px,7.7vw,32px)}
+ #app .intro-copy .btn{font-size:13px;padding-inline:12px}
+ #app .intro-copy .btn+.btn{display:none}
+ .intro-features,.intro-examples>div{grid-template-columns:1fr;gap:8px}
+ .intro-features>div{grid-template-columns:auto 1fr;gap:4px 12px}
+ .intro-features span{grid-row:span 2}
+ .intro-features p{font-size:13px}
+ .intro-city>svg{display:block}
+ #app .make-new .make-tabs{grid-template-columns:.88fr 1.06fr 1.32fr .92fr .82fr;gap:1px}
+}
+#app :is(.planner,.make-new) .booking-recommended{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#app .booking-recommended>:only-child{grid-column:1/-1}
+#app .booking-recommended>.booking-direction{display:flex;flex-direction:column;min-width:0;gap:8px}
+#app .booking-direction .booking-ticket{flex:1}
+#app .booking-direction .booking-ticket-main{height:100%;align-content:space-between}
+#app .planner .booking-hotel-map>.rm-map{min-height:280px}
+#app .booking-hotel-featured .booking-hotel-main{align-content:start}
+#app .planner details[data-bo-more]>summary{list-style:none;text-align:center;cursor:pointer;color:var(--primary);font-size:14px;font-weight:650;background:var(--soft);border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+#app .planner details[data-bo-more]>summary:after{content:"  ↓"}
+#app .planner details[open][data-bo-more]>summary:after{content:"  ↑"}
+[data-preview-results]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+[data-preview-results]>.draft-skip{justify-self:center}
+.preview-dates,.offer-price,.offer-state{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+.preview-dates{color:var(--muted)}
+.offer-price>div{display:grid;gap:2px}
+.offer-price b{font-size:20px;font-variant-numeric:tabular-nums}
+.offer-price small,.preview-copy small{font-size:13px;color:var(--muted)}
+#app .preview-hotel{display:flex;padding:0;overflow:hidden;flex-direction:column;min-width:0}
+.preview-hotel .booking-hotel-media{aspect-ratio:2;max-height:220px}
+.preview-copy{display:flex;flex-direction:column;gap:8px;padding:15px;flex:1;overflow-wrap:anywhere}
+.preview-copy>b{font-size:17px}
+.preview-copy .offer-price{margin-top:auto;padding-top:12px}
+#app [data-preview-results] .chosen{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+#app .draft-review .make-line small{overflow-wrap:anywhere}
+@media(max-width:820px){
+ #app .preview-hotel .offer-price .btn{min-height:42px}
+ .preview-copy{padding:12px}
+ .offer-price b{font-size:17px}
+ .preview-copy small,.offer-price small{font-size:12px}
+}
+#app .booking-recommended :is(.booking-ticket,.booking-ticket-main){grid-template-columns:minmax(0,1fr)}
+#app .booking-recommended :is(.booking-ticket-main>*,.pl-fit,.pl-fit small){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#app .booking-recommended .booking-ticket .t-line .sub{max-width:100%}
+@media(max-width:650px){
+ #app .planner .booking-recommended .pl-fit{font-size:12px;padding:6px 7px}
+ #app .planner .booking-recommended .pl-fit small{font-size:11px}
+ #app .booking-recommended .booking-ticket-main{align-content:start}
+}
+@media(max-width:820px){
+ #app .make-new.on-start .make-form{order:2;padding:10px 14px}
+ #app .make-new.on-start .tf-form-params,#app .make-new.on-start .tf-create{display:none}
+ #app .make-new.on-start .draft-empty{grid-column:auto}
+ #app .make-new.on-start .make-scroll{padding-bottom:8px}
+ .intro-cover:after{background:linear-gradient(90deg,#062529e6,#071e2770),linear-gradient(0deg,#071d2677,transparent)}
+}
+@media(min-width:821px){
+ .intro-copy p{text-shadow:0 1px 5px #071d26}
+}
+/* Route actions and a single row of filters in both planning modes. */
+.rt-actions{container:route-actions / inline-size;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;width:100%;min-width:0}
+.rt-tools{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.rt-tools>span{margin-right:4px}
+#app .rt-actions .btn{min-height:40px;white-space:nowrap}
+.rt-result{width:100%;padding:9px 12px;font-size:13px;border-radius:10px;background:var(--ok-soft);color:var(--ok)}
+@container route-actions (max-width:434px){
+ .rt-actions>[data-re-open],.rt-tools{width:100%}
+ .rt-tools .btn{flex:1 0 auto}
+}
+@container route-actions (max-width:295px){
+ .rt-tools{font-size:12px;gap:4px}
+ #app .rt-tools .btn{padding-inline:6px;font-size:12px}
+}
+.bo-strip{display:flex;align-items:center;gap:8px;min-width:0;container-type:inline-size}
+.bo-rail{display:flex;flex:1;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 0}
+#app .bo-rail .chip,.bo-sort{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;min-height:40px;white-space:nowrap;padding:8px 13px;font-size:13px;font-weight:600;line-height:1.15;color:var(--ink);background:var(--card);border-radius:16px;border:1px solid var(--line);cursor:pointer}
+#app .bo-rail .chip[data-bf-act=open]:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+#app .bo-rail .chip:is(:hover,[aria-expanded=true],[aria-pressed=true]),.bo-sort:hover{background:var(--soft);color:var(--primary);border-color:var(--primary)}
+#app .bo-rail .chip:focus-visible{outline-offset:-3px}
+.bo-sort{position:relative;color:var(--primary);border-color:transparent}
+#app .bo-sort select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-width:0}
+.bo-sort:focus-within{outline:2px solid var(--primary)}
+@container(max-width:825px){.bo-sort span{display:none}.bo-sort{width:40px;padding:0;border-color:var(--line)}#app .bo-rail .chip{padding-inline:10px}}
+.bo-view{container:booking / inline-size}
+.bo-view,[data-filter-scope]{min-width:0;grid-template-columns:minmax(0,1fr)}
+.bo-editor{margin-top:10px}
+.bo-column{display:flex;flex-direction:column;gap:12px;min-width:0;overflow-wrap:anywhere}
+.bo-column header>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.bo-column h3{font-size:19px;line-height:1.3;margin:0;color:var(--ink)}
+.bo-column header p,.bo-column header span{color:var(--muted);font-size:13px;margin:3px 0 0}
+#app .bo-column .preview-road{display:grid;gap:8px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#app .bo-column .preview-road.chosen{box-shadow:none}
+#app .preview-road.chosen .booking-ticket{border-color:var(--primary);background:var(--soft)}
+.bo-column details[open]>*+*{margin-top:10px}
+#app .bo-column details[data-bo-more]>summary{cursor:pointer;list-style:none;text-align:center;display:block;background:var(--surface);color:var(--primary);font-weight:600;font-size:13px;border:1px solid var(--line);border-radius:12px;padding:11px 6px}
+#app .bo-column details>summary:after{content:" ↓"}
+#app .bo-column details[open]>summary:after{content:" ↑"}
+#app .bo-column details>summary:hover{background:var(--soft)}
+#app .bo-column .booking-ticket{margin:0;min-width:0}
+[data-draft-hotel]:focus{outline:2px solid var(--primary);outline-offset:2px}
+@media(min-width:960px){
+ html.desk #app .make-new .booking-hotel-layout{grid-template-columns:minmax(265px,.92fr) minmax(0,1.18fr);gap:16px}
+}
+.bo-best{min-width:0;display:flex;flex-direction:column;gap:8px}
+.bo-best>.booking-ticket,.bo-best>.preview-road{flex:1;grid-template-rows:1fr auto}
+#app .preview-road:has(>.booking-ticket:only-child){gap:0;grid-template-rows:auto}
+#app .bo-best .booking-ticket-main{display:flex;flex-direction:column;align-items:stretch}
+#app .bo-best .booking-ticket-foot{margin-top:auto}
+#app .bo-best .booking-ticket-main .pl-fit{flex:1}
+@supports(grid-template-rows:subgrid){
+ #app .bo-columns>.bo-column{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:inherit}
+}
+#app .bo-editor>.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#app .bo-editor>.row h3{line-height:1.2}
+
+@media(max-width:820px){
+ #app :is(.planner,.make-new) .booking-recommended{grid-template-columns:minmax(0,1fr)}
+ #app .make-new .booking-hotel-grid{grid-template-columns:minmax(0,1fr)}
+}
+@container booking (max-width:610px){
+ #app :is(.planner,.make-new) .booking-recommended{grid-template-columns:minmax(0,1fr)}
+ #app .bo-columns>.bo-column{display:flex;grid-row:auto;gap:9px}
+ #app .bo-column+.bo-column{padding-top:16px;border-top:1px solid var(--line)}
+ .bo-column header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+ .bo-column h3{font-size:18px}
+ .bo-column header>div{gap:9px}
+ .bo-column header span,.bo-column header p{margin:0;font-size:12px}
+ #app .bo-column .booking-ticket-main{gap:9px}
+ #app .bo-column .booking-ticket .ticket-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,1.25fr) minmax(0,1fr);align-items:center;gap:5px}
+ #app .bo-column .booking-ticket .ticket-point>b{font-size:21px}
+ #app .bo-column .booking-ticket .t-line .sub{position:static;white-space:normal;line-height:1.35;font-size:11px}
+ #app .bo-column .booking-ticket .ticket-point .sub{font-size:12px}
+ #app .bo-column .booking-card-actions .btn,#app .bo-column details[data-bo-more]>summary{min-height:42px;font-size:14px;margin:0}
+ #app .bo-column .booking-ticket-foot b{font-size:17px}
+ #app .bo-column .booking-ticket-foot .sub{font-size:13px}
+ #app .bo-column .booking-ticket .pl-fit{padding:8px 10px}
+ #app .bo-column .booking-ticket .pl-fit small{margin-top:2px}
+ #app .bo-column .booking-ticket .fit-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app .booking-head .refresh-extra{display:none}
+ .preview-dates{flex-wrap:nowrap;font-size:13px}
+ .preview-dates button{flex:none}
+}
+
+#app .booking-head .booking-chat{display:none}
+@media(max-width:820px){
+ #app:has(.planner .bo-view) .ws-agent{display:none}
+ #app .planner .booking-head{gap:7px}
+ #app .planner .booking-head .h{margin-right:auto}
+ #app .planner:not(.make-board) .booking-head .booking-chat{display:inline-flex;padding:0;align-items:center;justify-content:center;width:42px;height:42px}
+ #app .planner .booking-head .refresh-extra{display:none}
+ #app .bo-rail{mask-image:linear-gradient(to left,transparent,#000 18px);padding-right:18px;scroll-padding-inline-end:18px}
+ #app .planner .booking-head [data-booking-refresh]{font-size:13px;padding-inline:12px}
+}
+@media(max-width:359px){
+ #app .planner .booking-head .h{font-size:21px}
+}
+.bo-other{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+#app .bo-other details[data-bo-more]>summary{margin:0}
+.bo-night{align-self:flex-start;color:var(--primary);font-size:13px;line-height:1.35;font-weight:600;background:var(--soft);border-radius:9px;padding:5px 9px}
+#app .bo-editor .tf-chk input{flex:none}
+#app .bo-editor [data-bf-field$=".include_overnight"]{margin-inline:0 2px}
+#app .bo-column .booking-ticket .ticket-route{align-items:start}
+#app .bo-column .booking-ticket .t-line{align-self:center}
+#app .bo-column .bo-other details[open]>summary{margin-bottom:10px}
+
+/* Visit placement */
+#app .rp-overlay{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:18px;z-index:90}
+#app #reForm.rp-form{width:min(960px,100%);max-width:none;height:min(750px,94dvh);max-height:100%;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:0;border-radius:16px;gap:0}
+.rp-form>header,.rp-form>footer,.rp-head,.rp-selection{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rp-form>header,.rp-form>footer{padding:14px 22px}
+.rp-form>header{border-bottom:1px solid var(--line)}
+.rp-form>header h2.h{font-size:21px;margin:0}
+.rp-form [data-place-drag],.rp-form [data-re-action=auto],.rp-form>header button,.rp-gap{appearance:none;background:transparent;border:0;cursor:pointer;padding:0}
+.rp-form [data-re-action=auto]{margin-left:6px}
+.rp-form>header button{display:grid;place-items:center;font-size:25px;color:var(--muted);background:var(--surface);border-radius:50%;width:36px;height:36px}
+.rp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:0}
+.rp-source,.rp-day,.rp-timeline{min-width:0;min-height:0}
+.rp-source,.rp-timeline{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.rp-source{padding:20px;display:flex;flex-direction:column;gap:13px}
+.rp-source>*{flex-shrink:0}
+.rp-form p.sub{font-size:13px;line-height:1.5;margin:0}
+.rp-form .rp-source label.field{margin:0;min-width:0;display:grid;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+#reForm.rp-form :is(select,input){min-width:0;min-height:40px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:11px;color:var(--ink);font-size:14px;background:var(--card)}
+#reForm.rp-form .re-candidates{max-height:none;overflow:visible}
+#reForm.rp-form .re-candidate{padding:10px}
+#reForm.rp-form .re-candidate b{font-size:14px}
+#reForm.rp-form .re-candidate small{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-coords summary,.rp-form [data-re-action=auto]{font-size:13px;font-weight:600;color:var(--primary);cursor:pointer}
+.rp-coords .two{margin-top:8px}
+.rp-error{font-size:13px;color:var(--warn)}
+.rp-selection{background:var(--soft);border:1px solid color-mix(in srgb,var(--primary) 23%,transparent);border-radius:15px;padding-right:10px}
+.rp-selection [data-place-drag]{min-width:0;flex:1;text-align:left;touch-action:none;user-select:none;cursor:grab;padding:15px 0 15px 12px;display:flex;align-items:center;gap:12px;color:var(--primary);overflow-wrap:anywhere}
+.rp-selection [data-place-drag]:active{cursor:grabbing}
+.rp-selection small,.rp-selection b,.rp-event small,.rp-gap small,.rp-form footer small{display:block}
+.rp-selection small,.rp-gap small{font-size:12px;font-weight:500}
+.rp-selection b{margin-top:3px;font-size:16px}
+.rp-grip{background:radial-gradient(currentColor 1.5px,transparent 2px) 0 0/6px 6px;flex:0 0 12px;height:18px}
+.rp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rp-day:has(.rp-switch){grid-template-rows:auto auto minmax(0,1fr)}
+.rp-switch{display:flex;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 20px 8px}
+.rp-switch button{flex:1;cursor:pointer;font-size:13px;padding:8px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted)}
+.rp-switch button[aria-pressed=true]{background:var(--soft);color:var(--primary)}
+.rp-switch button:disabled{opacity:.55;cursor:default}
+.rp-day .rp-fresh{color:var(--primary);background:var(--soft);border-color:var(--primary)}
+.rp-event+.rp-event{margin-top:7px}
+.rp-between{font-size:12px;margin:7px 0 7px 34px;padding:2px 12px;border-left:2px dotted var(--line);color:var(--muted)}
+.rp-day{grid-template-columns:minmax(0,1fr);background:var(--surface);border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.rp-head{padding:15px 20px 9px}
+#reForm.rp-form .rp-head select{width:auto;font-weight:600;color:var(--primary)}
+.rp-timeline{padding:4px 20px 16px}
+.rp-event{display:grid;grid-template-columns:45px 24px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere;font-size:14px}
+.rp-event time{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.rp-event small,.rp-form footer small{font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.rp-dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:700}
+.rp-break{background:transparent;color:var(--muted);border-color:transparent}
+.rp-break .rp-dot{background:var(--line);color:var(--muted)}
+.rp-gap{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:5px 12px;min-height:36px;margin:3px 0;border:1px dashed transparent;border-radius:12px;color:var(--primary);font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.rp-gap>span:first-child{border-radius:50%;background:var(--soft);width:21px;flex:0 0 21px;line-height:21px;font-size:16px;text-align:center}
+.rp-gap[aria-pressed=true],.rp-gap.rp-over,.rp-gap:focus-visible{color:var(--primary);border-color:var(--primary);background:var(--soft)}
+.rp-gap[aria-pressed=true]{justify-content:flex-start;text-align:left;font-size:14px;min-height:56px;border-style:solid}
+.rp-gap.rp-over,.rp-gap[aria-pressed=true]>span:first-child{background:var(--primary);color:white}
+.rp-gap.rp-over>span:first-child{color:var(--primary)}
+@media(hover:hover){.rp-gap:hover{background:var(--soft);border-color:var(--primary)}}
+.rp-ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:10000;max-width:240px;padding:10px 15px;background:var(--primary);color:white;box-shadow:0 6px 24px #052f3430;font-size:14px;font-weight:700;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-form>footer{border-top:1px solid var(--line);font-size:14px}
+.rp-form footer>.btn{min-width:210px;width:auto}
+@media(max-width:760px){
+ #app .rp-overlay{padding:0;align-items:end;grid-template-columns:minmax(0,1fr)}
+ #app #reForm.rp-form{height:96dvh;border-radius:20px 20px 0 0}
+ .rp-form>header,.rp-form>footer{padding:9px 14px}
+ .rp-form>header h2.h{font-size:18px}
+ .rp-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,44%) minmax(0,1fr)}
+ .rp-body:has(.rp-selection){grid-template-rows:minmax(0,min(40%,237px)) minmax(0,1fr)}
+ .rp-source{padding:10px 14px;gap:8px}
+ .rp-day{border-left:0;border-top:1px solid var(--line)}
+ .rp-switch{margin:0 14px 4px}
+ .rp-head{padding:6px 14px;font-size:14px}
+ .rp-timeline{padding:0 14px 10px}
+ .rp-event{padding:8px 10px;font-size:13px}
+ .rp-selection [data-place-drag]{padding-block:9px}
+ .rp-selection b{font-size:14px;line-height:1.2}
+ .rp-selection small,.rp-form footer small:not(.rp-warning){display:none}
+ .rp-form footer small.rp-warning{font-size:11px;line-height:1.2}
+ .rp-form footer [data-re-action=auto]{margin-left:0}
+ .rp-body:has(.rp-coords){grid-template-rows:minmax(0,58%) minmax(0,1fr)}
+ .rp-source .rm-map{--rm-map-height:165px!important}
+ .rp-form:has(.rp-selection) .rp-type{display:flex;align-items:center;gap:10px}
+ #reForm.rp-form .rp-type select{flex:1;min-height:32px;padding:4px 8px;font-size:12px}
+ .rp-form .rp-selection+p{font-size:12px}
+ .rp-form>footer{padding-bottom:calc(9px + env(safe-area-inset-bottom));font-size:12px}
+ #app .rp-form footer>.btn{min-width:0;flex-shrink:0;font-size:14px;padding:12px}
+ .rp-form footer [data-re-action=auto]{display:block}
+ .rp-form footer [data-re-action=auto][hidden]{display:none}
+ #reForm.rp-form .rp-head select{font-size:13px;min-height:36px;padding:7px}
+ .rp-form .rp-source label.field{font-size:12px;gap:4px}
+ #reForm.rp-form input{font-size:16px}
+}
+
+/* Direct insertion on the route. Match the position of the drag handles. */
+.rt-insert{
+  position:relative;flex:0 0 44px;display:grid;place-items:center;width:44px;height:44px;
+  margin:0 -2px 0 0;padding:0;border:0;border-radius:50%;background:transparent;
+  color:var(--primary);cursor:pointer;touch-action:manipulation
+}
+.rt-insert::before,.rt-insert svg{grid-area:1/1}
+.rt-insert::before{
+  content:"";width:30px;height:30px;border:1px solid color-mix(in srgb,var(--primary) 24%,var(--card));
+  background:var(--soft);border-radius:50%
+}
+.rt-insert svg{position:relative}
+.rt-insert:focus-visible::before,.rt-insert:active::before{background:var(--primary);border-color:var(--primary)}
+.rt-insert:focus-visible svg,.rt-insert:active svg{color:var(--primary-ink)}
+.rt-insert:disabled,.route-sortable:has(.route-dragging) .rt-insert{opacity:.4;pointer-events:none}
+.rt-between{display:flex;align-items:center;gap:12px;padding-inline:14px;min-width:0}
+.rt-between::before,.rt-leg:has(.rt-insert) .rt-info::after{
+  content:"";height:1px;flex:1;background:var(--line)
+}
+.rt-leg:has(.rt-insert) .rt-info span{flex:0 1 auto}
+.rt-leg:has(.rt-insert) .rt-info{gap:14px}
+.sched>.rt-between{margin-block:-9px}
+.rp-near{font-size:12px;font-weight:600;color:var(--muted);padding:1px 2px 3px}
+@media(hover:hover){
+  .rt-insert:hover::before{background:var(--primary);border-color:var(--primary)}
+  .rt-insert:hover svg{color:var(--primary-ink)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .rt-insert::before,.rt-insert svg{transition:background-color .14s,border-color .14s,color .14s}
+}
+
+#reForm [data-re-matches]{min-width:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#reForm [data-re-matches]:empty{display:none}
+#reForm.rp-form .re-tags{position:sticky;top:-20px;z-index:1;background:var(--card)}
+#reForm .re-tags{margin:0;gap:5px;padding:3px 0;scrollbar-width:thin;overscroll-behavior-x:contain;align-items:center}
+#reForm .re-tags .chip{font-size:12px;min-height:35px;line-height:1.2;padding:7px 10px;white-space:nowrap}
+#reForm .re-tags .chip:focus-visible{outline-offset:-3px}
+#reForm .re-tags .chip[aria-pressed=true]:focus-visible{outline-color:var(--primary-ink)}
+@media(max-width:760px){
+  #reForm.rp-form .re-tags{top:-10px}
+  #reForm .re-tags{margin-right:-14px;padding-right:14px;scrollbar-width:none}
+  #reForm .re-tags .chip{min-height:38px;padding-inline:8px}
+  #reForm.rp-form .re-candidate .re-description{display:none}
+  #reForm.rp-form .re-candidate{padding:7px 8px}
+  #reForm.rp-form .re-candidate b{font-size:13px}
+  #reForm .rp-near{padding:0 1px}
+  .rp-body:has(.re-tags){grid-template-rows:minmax(0,51%) minmax(0,1fr)}
+}
+
+/* Visit planning and the desktop assistant */
+#agentPanel:not([hidden]){
+ position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;
+ width:min(460px,calc(100vw - 40px));height:min(704px,calc(100dvh - 105px));overflow:hidden;
+ background:var(--surface);border:1px solid var(--line);border-radius:16px;
+ box-shadow:0 16px 70px #072d3230,0 4px 14px #062c3310
+}
+#agentPanel>header{display:flex;align-items:center;gap:6px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+#agentPanel header>div{flex:1;min-width:0}
+#agentPanel header b{font-size:18px;color:var(--primary)}
+#agentPanel header small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+#agentPanel .chathead{display:none}
+#agentPanel #chat{flex:1;min-height:0;padding:16px;overflow:auto;overscroll-behavior:contain}
+#agentPanel .msg{max-width:96%;overflow-wrap:anywhere}
+#agentPanel .chips,#agentPanel .composer{padding:12px}
+#agentPanel .chips{flex-shrink:0;flex-wrap:nowrap;overflow:auto}
+.agent-resize,#agentPanel .remanso-close{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--primary);display:grid;place-items:center;cursor:pointer}
+.agent-resize:hover,#agentPanel .remanso-close:hover{background:var(--soft)}
+.rp-source textarea{width:100%;resize:vertical;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+.rp-source [data-agent-places]{white-space:nowrap;color:var(--primary);background:var(--soft)}
+#reForm .re-tags{flex-wrap:wrap;gap:6px}
+#reForm.rp-form .re-tags{padding-block:6px}
+#reForm .re-tags .chip{min-height:33px;padding:6px 11px}
+#reForm .rp-selection+p{font-size:12px}
+.rp-advice{display:grid;gap:8px}
+.meal-tabs,.meal-options,.visit-tools,.batch-bar,.best-time,.dine-kind{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.meal-tabs{border:1px solid var(--line);background:var(--surface);border-radius:14px;gap:4px;padding:4px;min-width:0}
+.meal-tabs button{flex:1;min-height:34px;font-weight:600;font-size:13px;border:0;background:transparent;color:var(--muted);border-radius:10px;cursor:pointer}
+.meal-tabs button[aria-pressed=true]{background:var(--card);color:var(--primary);box-shadow:0 1px 5px #103a371c}
+.meal-options .meal-tabs{width:min(280px,65%)}
+.meal-options select,.batch-sheet select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:9px;font-size:14px}
+.visit-tools{justify-content:flex-start;flex-wrap:wrap}
+.visit-multiple{margin-left:auto;font-size:13px;font-weight:600;border:none;background:transparent;color:var(--primary);padding:9px 4px;cursor:pointer}
+.visit-multiple[aria-pressed=true]{background:var(--soft);padding-inline:10px;border-radius:12px}
+.best-time{font-size:14px;padding:14px;background:var(--soft);color:var(--primary);border-radius:14px}
+.best-time small,.batch-bar small{display:block;font-size:12px;font-weight:400;margin-top:4px}
+.batch-bar{border-top:1px solid var(--line);padding:12px 20px;color:var(--primary);font-size:14px;font-weight:700;background:var(--card);min-width:0}
+.batch-bar span{min-width:0;overflow:hidden}
+.batch-bar small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted)}
+.batch-bar .btn,.best-time .btn,.visit-tools .btn{width:auto;flex:none}
+.batch-bar.in-ideas{position:sticky;top:4px;z-index:5;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #153a4210}
+#app .batch-sheet{padding:18px;display:grid;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,auto) auto;overflow:auto}
+.batch-sheet .rp-head{padding:0}
+.batch-sheet .batch-plan{display:grid;gap:5px}
+.batch-sheet .two{position:sticky;bottom:0;background:var(--card);padding-top:10px}
+.dining-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr))}
+.dine-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.dine-card h3,.dine-card p{margin:0}
+.dine-card h3{font-size:18px}
+.dine-card p{font-size:14px}
+.dine-card small{font-size:13px;line-height:1.45;color:var(--muted);margin-bottom:6px}
+.dine-kind{font-size:13px;color:var(--primary);font-weight:600}
+.dine-kind span{padding:5px 10px;background:var(--soft);border-radius:12px}
+.dine-kind a{color:inherit;text-decoration:none}
+.dine-card .btn{margin-top:auto}
+#app :is(.dine-card,.ex-spot) .btn[aria-pressed=true]{background:var(--primary);color:var(--primary-ink)}
+.visit-address{font-weight:600}
+@media(max-width:760px){
+ #reForm .re-tags{flex-wrap:nowrap;scrollbar-width:none}
+ #reForm .re-tags .chip{min-height:36px}
+ #app .rp-form:has(.visit-multiple)>header{gap:4px}
+ #app .rp-form:has(.visit-multiple)>header h2{font-size:16px}
+ .visit-multiple{font-size:12px;max-width:43%}
+ .batch-bar{padding:9px 12px;font-size:12px}
+ .batch-bar .btn{font-size:13px;padding:9px}
+ .rp-body:has(.rp-selection){grid-template-rows:minmax(0,46%) minmax(0,1fr)}
+ .rp-body:has(.re-tags){grid-template-rows:minmax(0,53%) minmax(0,1fr)}
+ .best-time{padding:9px 10px;font-size:13px}
+ .rp-form .rp-selection+p{display:none}
+ .rp-advice{order:0}
+ .rp-source .rp-type{order:1}
+ .rp-form:has(.rp-coords) .rp-body{grid-template-rows:minmax(0,65%) minmax(0,1fr)}
+ .dine-card{padding:14px}
+}
+#reForm.rp-form>header .visit-multiple{width:auto;height:auto;line-height:1.25;font-size:13px;color:var(--primary);background:transparent;border-radius:12px;flex:0 1 auto}
+#reForm.rp-form>header .visit-multiple:is(:hover,[aria-pressed=true]){background:var(--soft)}
+#reForm.rp-form>header [data-close]{flex-shrink:0}
+@media(max-width:610px){#reForm.rp-form>header .visit-multiple{font-size:12px;max-width:42%}}

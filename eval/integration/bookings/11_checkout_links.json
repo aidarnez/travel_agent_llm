@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "id": "bookings.checkout_links",
+  "tutu": true,
+  "description": "create_checkout_link. Агент показывает три поезда: ровно 3 вызова checkout — по одному на карточку. r-out-1 — ссылка Туту в ответе; r-out-2 — isError, запасной ссылки у предложения нет → карточка без ссылки; r-out-3 — HTTP 500 → запасная ссылка на выдачу Туту. Ответ /chat — 200. Выбор отеля при таймауте checkout сохраняется с запасной ссылкой отеля, при ошибке JSON-RPC — без ссылки. Закрепляет: сбой create_checkout_link не роняет ответ и не оставляет карточку с чужой ссылкой.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat/prepare",
+        "json": {
+          "brief": {
+            "destination": "Казань",
+            "days": 3,
+            "start_date": "2030-06-14",
+            "origin": "Москва",
+            "travelers": 2,
+            "transport": "поезд",
+            "pace": "relaxed"
+          }
+        }
+      },
+      "mcp": [
+        {
+          "tool": "search_rail",
+          "args": {
+            "origin": "Москва"
+          },
+          "fixture": "rail_msk_kzn_0614.json"
+        },
+        {
+          "tool": "search_rail",
+          "args": {
+            "origin": "Казань"
+          },
+          "fixture": "rail_kzn_msk_0616.json"
+        },
+        {
+          "tool": "search_hotels",
+          "args": {
+            "city_name": "Казань"
+          },
+          "fixture": "hotels_kazan_0614.json"
+        }
+      ],
+      "expect": {
+        "status": 201,
+        "mcp_requests": 3
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Покажи билеты на поезд туда",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        },
+        {
+          "label": "agent_turn",
+          "response": {
+            "reply": "Три поезда в Казань 14 июня. Какой берём?",
+            "stage": "transport",
+            "ticket_ids": [
+              "r-out-1",
+              "r-out-2",
+              "r-out-3"
+            ],
+            "quick_replies": [
+              "Ласточка",
+              "Татарстан"
+            ]
+          }
+        },
+        {
+          "label": "agent_force_plan",
+          "response": {
+            "reply": "Собрал примерный маршрут на 3 дня. Поменять что-нибудь?",
+            "stage": "planned",
+            "trip": {
+              "title": "Казань на 3 дня",
+              "destination": "Казань",
+              "start_date": "2030-06-14",
+              "end_date": "2030-06-16",
+              "days": [
+                {
+                  "day": 1,
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Улица Баумана",
+                      "start_time": "18:00",
+                      "location_name": "Улица Баумана",
+                      "lat": 55.7909,
+                      "lon": 49.115
+                    }
+                  ]
+                },
+                {
+                  "day": 2,
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Казанский кремль",
+                      "start_time": "10:00",
+                      "location_name": "Казанский кремль",
+                      "lat": 55.7987,
+                      "lon": 49.1056
+                    }
+                  ]
+                },
+                {
+                  "day": 3,
+                  "items": [
+                    {
+                      "kind": "place",
+                      "title": "Старо-Татарская слобода",
+                      "start_time": "10:00",
+                      "location_name": "Старо-Татарская слобода",
+                      "lat": 55.7795,
+                      "lon": 49.1135
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-out-1"
+          },
+          "fixture": "checkout_ok.json"
+        },
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-out-2"
+          },
+          "fixture": "tool_error.json"
+        },
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "r-out-3"
+          },
+          "fixture": "http_500.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 3
+        },
+        "json_len": {
+          "tickets.outbound.items": 3
+        },
+        "json": {
+          "tickets.outbound.items.0.id": "r-out-1",
+          "tickets.outbound.items.0.url": "https://www.tutu.ru/checkout/rail/r-out-1?utm_source=remanso",
+          "tickets.outbound.items.1.id": "r-out-2",
+          "tickets.outbound.items.1.url": null,
+          "tickets.outbound.items.2.id": "r-out-3",
+          "tickets.outbound.items.2.url": "https://www.tutu.ru/poezda/rasp_d.php?nnst1=2000000&nnst2=2060615&date=14.06.2030"
+        },
+        "events": [
+          {
+            "event": "agent_postcheck",
+            "unknown_ids": 0
+          }
+        ]
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 3 дня",
+            "days": []
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_3",
+          "response": {
+            "days": [
+              {
+                "day": 3,
+                "visits": [
+                  [
+                    "32",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "33",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "7",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        },
+        {
+          "label": "web",
+          "raw": "Проверка не выявила изменений в часах работы."
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/booking-search",
+        "json": {}
+      },
+      "expect": {
+        "status": 200,
+        "sections": {
+          "hotel": "ready"
+        },
+        "mcp_requests": 0
+      },
+      "save": {
+        "hotel_key": "hotel.key"
+      }
+    },
+    {
+      "note": "timeout checkout → запасная ссылка отеля (best_offer.checkout_url)",
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "hotel",
+          "item_id": "h-103",
+          "search_key": "{hotel_key}"
+        }
+      },
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "h-103"
+          },
+          "fixture": "timeout.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 1
+        },
+        "choice_in_meta": {
+          "hotel": {
+            "id": "h-103",
+            "url": "https://www.tutu.ru/hotels/h-103/"
+          }
+        }
+      }
+    },
+    {
+      "note": "ошибка JSON-RPC checkout, запасной ссылки нет → выбор без ссылки",
+      "request": {
+        "method": "PATCH",
+        "path": "/trips/{trip_id}/choice",
+        "json": {
+          "kind": "hotel",
+          "item_id": "h-101",
+          "search_key": "{hotel_key}"
+        }
+      },
+      "mcp": [
+        {
+          "tool": "create_checkout_link",
+          "args": {
+            "offer_id": "h-101"
+          },
+          "fixture": "rpc_error.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "mcp_requests": {
+          "create_checkout_link": 1
+        },
+        "choice_in_meta": {
+          "hotel": {
+            "id": "h-101",
+            "url": null
+          }
+        }
+      }
+    }
+  ],
+  "regression": "R11",
+  "sources": {
+    "catalog": true
+  }
+}

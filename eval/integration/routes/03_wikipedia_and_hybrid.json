@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "id": "routes.wikipedia_and_hybrid",
+  "description": "Источники мест без каталога: Псков только в Википедии, Тверь в OSM+Википедии → load_osm_places → hybrid build; обе поездки route_source=hybrid_agent.",
+  "sources": {
+    "catalog": true,
+    "osm": [
+      "Тверь"
+    ],
+    "wikipedia": [
+      "Псков",
+      "Тверь"
+    ]
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Псков, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Псков",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "trip": {
+          "status": "planned",
+          "destination": "Псков",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12,
+          "numbered": true,
+          "unique_titles": true
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 12
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Псков на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "14",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "15",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "16",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "17",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "18",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "19",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Тверь, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Тверь",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "trip": {
+          "status": "planned",
+          "destination": "Тверь",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12,
+          "numbered": true,
+          "unique_titles": true
+        },
+        "db": {
+          "trips": 2
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Тверь на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "13",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "14",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "15",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "16",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "17",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "18",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_created": 2,
+    "trip_planned": 2
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "items": 12,
+      "route_source": "hybrid_agent"
+    },
+    {
+      "first": true,
+      "days": 2,
+      "items": 12,
+      "route_source": "hybrid_agent"
+    }
+  ],
+  "regression": null
+}

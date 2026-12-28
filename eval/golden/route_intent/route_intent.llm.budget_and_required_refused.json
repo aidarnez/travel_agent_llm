@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "route_intent.llm.budget_and_required_refused",
+  "operation": "route_intent",
+  "description": "Граничный LLM-разбор: бюджет и обязательное место — вне возможностей детерминированного брифа, модель обязана вернуть supported=false → brief=None.",
+  "input": {
+    "message": "Хочу в Казань на 3 дня, бюджет 50000 рублей и обязательно посетить Казанский кремль.",
+    "history": [],
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 1,
+    "max_cost_rub": 0.5,
+    "fields": {
+      "operations": ["route_intent"],
+      "brief": null
+    }
+  },
+  "judge": false
+}

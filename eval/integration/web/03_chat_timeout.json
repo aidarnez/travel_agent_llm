@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "web.chat_timeout",
+  "description": "POST /chat «Что посмотреть в Казани?», polza не отвечает (ReadTimeout транспорта): «Веб-поиск сейчас недоступен», карточек нет, chat_web_search_result status=error, стоимость не учтена (usage нет). Повтор того же вопроса после таймаута — новый запрос и карточки (R3: ReadTimeout 14 с не ломает чат и не блокирует повтор).",
+  "sources": {
+    "catalog": false,
+    "places": [
+      "web_places.json"
+    ],
+    "web": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Что посмотреть в Казани?",
+          "trip_id": null
+        }
+      },
+      "web": [
+        {
+          "for": "chat",
+          "fixture": "chat_timeout.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "discovery",
+        "reply_contains": "Веб-поиск сейчас недоступен",
+        "web_requests": 1,
+        "cost_rub": 0,
+        "cards": {
+          "max": 0,
+          "no_invented_coords": true
+        },
+        "events": [
+          {
+            "event": "chat_web_search_result",
+            "status": "error",
+            "cards_verified": 0
+          },
+          {
+            "event": "llm_call_completed",
+            "operation": "chat_web_search",
+            "status": "error"
+          }
+        ],
+        "db": {
+          "trips": 1,
+          "chat_messages": 2
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ]
+    },
+    {
+      "note": "R3: таймаут не закэширован как отказ — повтор того же вопроса делает новый платный запрос и даёт карточки",
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Что посмотреть в Казани?",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "web": [
+        {
+          "for": "chat",
+          "name": "Что посмотреть в Казани",
+          "fixture": "chat_kazan_success.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "web_requests": 1,
+        "cost_rub": 2.4137,
+        "cards": {
+          "verified_min": 2,
+          "max": 2,
+          "no_invented_coords": true
+        },
+        "events": [
+          {
+            "event": "chat_web_search_result",
+            "status": "ok",
+            "cards_verified": 2
+          }
+        ],
+        "db": {
+          "trips": 1,
+          "chat_messages": 4
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "chat_web_search_result": 2
+  },
+  "regression": "R3"
+}

@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "id": "chat.prepare_then_chat",
+  "description": "Анкета «Новая поездка»: POST /chat/prepare создаёт черновик (trip_created entry=prepare), затем /chat с trip_id черновика собирает маршрут по брифу из meta. Закрепляет: черновик из анкеты не создаёт вторую поездку и не теряет бриф (_route_pending).",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat/prepare",
+        "json": {
+          "brief": {
+            "destination": "Казань",
+            "days": 2,
+            "interests": [
+              "История"
+            ],
+            "pace": "relaxed"
+          }
+        }
+      },
+      "expect": {
+        "status": 201,
+        "trip": {
+          "status": "draft",
+          "destination": "Казань"
+        },
+        "json": {
+          "meta.stage": "discovery",
+          "meta._route_pending": true,
+          "meta.brief.days": 2
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 0,
+          "chat_messages": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Собери маршрут по параметрам поездки",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {
+          "status": "planned",
+          "destination": "Казань",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 12,
+          "chat_messages": 2
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "items_days": [
+          1,
+          2
+        ],
+        "json": {
+          "start_date": null,
+          "status": "planned"
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "expected_days": 2
+    }
+  ],
+  "regression": null,
+  "sources": {
+    "catalog": true
+  }
+}

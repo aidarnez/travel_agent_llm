@@ -1,0 +1,53 @@
+{
+  "note": "синтетика",
+  "hotels": [
+    {
+      "id": "h-kzn-1",
+      "name": "Отель «Синтетик Кремлёвский»",
+      "stars": 4,
+      "rating": 8.9,
+      "review_count": 412,
+      "address": "Казань, ул. Тестовая, 5",
+      "room_name": "Стандартный двухместный",
+      "price_per_night": 6200,
+      "breakfast": true,
+      "free_cancellation": true
+    },
+    {
+      "id": "h-kzn-2",
+      "name": "Мини-отель «Пример на Баумана»",
+      "stars": 3,
+      "rating": 8.4,
+      "review_count": 158,
+      "address": "Казань, ул. Примерная, 21",
+      "room_name": "Двухместный с одной кроватью",
+      "price_per_night": 3900,
+      "breakfast": false,
+      "free_cancellation": true
+    },
+    {
+      "id": "h-kzn-3",
+      "name": "Хостел «Демо»",
+      "stars": null,
+      "rating": 8.1,
+      "review_count": 96,
+      "address": "Казань, пер. Учебный, 2",
+      "room_name": "Кровать в общем номере",
+      "price_per_night": 1300,
+      "breakfast": false,
+      "free_cancellation": false
+    },
+    {
+      "id": "h-kzn-4",
+      "name": "Гостиница «Волжский макет»",
+      "stars": 4,
+      "rating": 7.6,
+      "review_count": 233,
+      "address": "Казань, наб. Модельная, 10",
+      "room_name": "Улучшенный с видом",
+      "price_per_night": 5400,
+      "breakfast": true,
+      "free_cancellation": false
+    }
+  ]
+}

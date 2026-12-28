@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "id": "chat.plan_without_dates_keeps_dates",
+  "description": "R8: даты поездки пришли в брифе из диалога (14–15 июня 2027), а план агента (agent_force_plan) — без start_date/end_date. apply_plan не должен стирать даты: trips.start_date/end_date и meta.brief сохраняют даты брифа. Найдено в P4; исправление — P7.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Привет! Хочу куда-нибудь съездить",
+          "trip_id": null
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        },
+        {
+          "label": "chat_intent",
+          "response": {
+            "intent": "plan"
+          }
+        },
+        {
+          "label": "agent_turn",
+          "response": {
+            "reply": "Куда и когда хотите поехать?",
+            "stage": "discovery",
+            "brief": {}
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "discovery",
+        "db": {
+          "trips": 1,
+          "trip_items": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "В Казань с 14 по 15 июня 2027, история и еда",
+          "trip_id": "{trip_id}"
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": [
+              "plan"
+            ],
+            "destination": "Казань",
+            "days": 2,
+            "pace": "relaxed",
+            "interests": [
+              "история",
+              "еда"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "trip": {
+          "status": "planned",
+          "days": [
+            1,
+            2
+          ]
+        },
+        "db_trip": {
+          "start_date": "2027-06-14",
+          "end_date": "2027-06-15",
+          "meta.brief.start_date": "2027-06-14",
+          "meta.brief.end_date": "2027-06-15"
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 3,
+                "theme": "Музеи",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 4,
+                "theme": "Набережная",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "26",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "27",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "28",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "29",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "30",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "31",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}"
+      },
+      "expect": {
+        "status": 200,
+        "json": {
+          "start_date": "2027-06-14",
+          "end_date": "2027-06-15"
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1
+  },
+  "regression": "R8",
+  "sources": {
+    "catalog": true
+  },
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2
+    }
+  ]
+}

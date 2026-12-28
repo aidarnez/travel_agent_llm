@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "id": "routes.osm_kaluga",
+  "description": "Калуга, 2 дня: город не в каталоге → load_osm_places (фикстуры Nominatim/Overpass) даёт места, hybrid build собирает план → route_source=hybrid_agent (не osm).",
+  "sources": {
+    "catalog": true,
+    "osm": [
+      "Калуга"
+    ]
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Калуга, 2 дня",
+          "trip_id": null,
+          "brief": {
+            "destination": "Калуга",
+            "days": 2,
+            "pace": "relaxed"
+          }
+        }
+      },
+      "llm": [],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "plan_ready": false,
+        "route_source": "hybrid_agent",
+        "no_llm": true,
+        "trip": {
+          "status": "planned",
+          "destination": "Калуга",
+          "days": [
+            1,
+            2
+          ],
+          "items": 12,
+          "geo_min": 0.8,
+          "numbered": true,
+          "unique_titles": true
+        },
+        "db": {
+          "trips": 1,
+          "trip_items": 12,
+          "chat_messages": 2
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Калуга на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "Кремль и центр",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "Старый город",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "16",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "17",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "18",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "19",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "20",
+                    100,
+                    "any"
+                  ],
+                  [
+                    "21",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "trip_created": 1,
+    "trip_planned": 1
+  },
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2,
+      "items": 12,
+      "route_source": "hybrid_agent"
+    }
+  ],
+  "regression": null
+}

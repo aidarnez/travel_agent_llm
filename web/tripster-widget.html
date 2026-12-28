@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://experience.tripster.ru; style-src 'unsafe-inline'; frame-src https://experience.tripster.ru; connect-src https://experience.tripster.ru">
+  <title>Экскурсии Tripster</title>
+  <style>
+    body{margin:0;font:14px system-ui,sans-serif;color-scheme:light dark}
+    iframe{display:block;border:0;width:100%}
+    p{margin:0;padding:8px 2px}
+  </style>
+</head>
+<body>
+  <p id="widget-status" role="status">Загружаем подборку Tripster…</p>
+  <script>
+    const statusLine = document.getElementById('widget-status');
+    let widgetFrame, reportedHeight;
+    function reportHeight(height = widgetFrame?.getBoundingClientRect().height || document.body.getBoundingClientRect().height) {
+      const pixels = Math.ceil(height);
+      if (pixels <= 0 || pixels === reportedHeight) return;
+      reportedHeight = pixels;
+      parent.postMessage({type:'remanso-tripster-height', height:pixels}, '*');
+    }
+    const dimensions = new ResizeObserver(() => reportHeight());
+    dimensions.observe(document.body);
+
+    const input = new URLSearchParams(location.hash.slice(1));
+    const script = document.createElement('script');
+    let timeout;
+    script.id = 'tripster-widget-429394';
+    script.async = true;
+    const url = new URL('https://experience.tripster.ru/partner/widget.js');
+    url.search = new URLSearchParams({
+      view:'experience', template:'horizontal', mobile:'list', order:'top',
+      num:input.get('num')==='12'?'12':'3', version:'2',
+      partner:'remanso', features:'logo,price', script_id:script.id,
+    });
+    for (const key of ['city','country','q']) {
+      const value = input.get(key)?.trim().slice(0,160);
+      if (value) url.searchParams.set(key,value);
+    }
+    function unavailable() {
+      script.remove();
+      document.querySelector('iframe')?.remove();
+      statusLine.textContent = 'Виджет Tripster временно недоступен.';
+      parent.postMessage({type:'remanso-tripster-unavailable'}, '*');
+    }
+    function ready(event) {
+      const frame = document.querySelector('iframe');
+      // The sandbox gives the embedded Tripster page an opaque origin.
+      if (!frame || event.source !== frame.contentWindow || new URL(frame.src).origin !== url.origin) return;
+      if (!['null',url.origin].includes(event.origin)) return;
+      const height = Number(event.data?.height);
+      if (!(height > 0)) return;
+      if (!widgetFrame) {
+        clearTimeout(timeout);
+        statusLine.hidden = true;
+        widgetFrame = frame;
+        dimensions.observe(frame);
+      }
+      reportHeight(height);
+    }
+    if (url.searchParams.has('city') || url.searchParams.has('country')) {
+      timeout = setTimeout(() => {
+        window.removeEventListener('message',ready);
+        unavailable();
+      }, 16000);
+      // Tripster reports the height of its own frame when it has rendered the cards.
+      window.addEventListener('message',ready);
+      script.addEventListener('error', () => {
+        clearTimeout(timeout);
+        window.removeEventListener('message',ready);
+        unavailable();
+      }, {once:true});
+      script.src = url.href;
+      document.body.append(script);
+    } else {
+      unavailable();
+    }
+  </script>
+</body>
+</html>

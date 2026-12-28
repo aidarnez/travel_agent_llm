@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "agent_turn.discovery.city_only",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Хочу в Казань",
+    "history": [
+      {
+        "role": "assistant",
+        "content": "Привет! Куда хотите поехать и на сколько дней?"
+      }
+    ],
+    "trip": {
+      "stage": "discovery",
+      "brief": {},
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "discovery",
+      "ideas"
+    ],
+    "intent": null,
+    "plan_days": 0,
+    "checks_pass": [
+      "V8"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 2,
+    "max_cost_rub": 1.5
+  },
+  "judge": true
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "agent_turn.planned.edit_keeps_days",
+  "operation": "agent_turn",
+  "input": {
+    "message": "Сделай второй день поспокойнее, без спешки",
+    "history": [
+      {
+        "role": "assistant",
+        "content": "Маршрут по Казани на 2 дня готов. Что-нибудь поменять?"
+      }
+    ],
+    "trip": {
+      "stage": "planned",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва",
+        "days": 2
+      },
+      "meta": {},
+      "items": [
+        {
+          "day": 1,
+          "title": "Казанский кремль"
+        },
+        {
+          "day": 1,
+          "title": "Мечеть Кул-Шариф"
+        },
+        {
+          "day": 1,
+          "title": "Улица Баумана"
+        },
+        {
+          "day": 2,
+          "title": "Старо-Татарская слобода"
+        },
+        {
+          "day": 2,
+          "title": "Озеро Кабан"
+        },
+        {
+          "day": 2,
+          "title": "Центр семьи «Казан»"
+        },
+        {
+          "day": 2,
+          "title": "Музей социалистического быта"
+        }
+      ]
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": [
+      "planned"
+    ],
+    "intent": null,
+    "plan_days": 2,
+    "checks_pass": [
+      "V1",
+      "V2",
+      "V3",
+      "V5"
+    ],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 3,
+    "max_cost_rub": 1.5
+  },
+  "judge": false,
+  "regression": "R6"
+}

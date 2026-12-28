@@ -1,0 +1,223 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Web tests
+        run: node --test tests/*.js
+
+      - name: Mypy
+        run: mypy
+
+      # Весь набор одним процессом: глобальное состояние (кэш get_settings, PERF_LOG_DIR/app.perf._dir, кэши
+      # prefetch/places) сбрасывает tests/conftest.py. Порог покрытия eval-периметра — 80%.
+      # app.llm_obs — именем модуля: путь app/llm_obs (без .py) coverage не сопоставляет с файлом.
+      - name: Pytest (+ coverage app/eval, app/llm_obs)
+        run: python -m pytest -q --cov=app/eval --cov=app.llm_obs --cov-report=term-missing --cov-fail-under=80
+
+      # Офлайн-гейт eval: committed-фикстура (артефакты + кэш вердиктов судьи) — 0 вызовов модели, 0 ₽.
+      # Ключ не нужен; падает, если пайплайн/метрики/контракт report.json сломаны или кэш вердиктов устарел.
+      - name: Golden replay (smoke, без ключа)
+        run: python scripts/eval_run.py --replay eval/fixtures/replay-smoke --format md --out-dir "$RUNNER_TEMP/eval-runs"
+
+      # Тот же replay с ключом: если вердиктов нет в кэше (сменилась рубрика/модель судьи), судья их доберёт
+      # (2 вердикта, копейки). Кандидат не вызывается никогда. Без секрета (форки, PR извне) — пропуск.
+      - name: Golden replay (с POLZA_API_KEY)
+        env:
+          POLZA_API_KEY: ${{ secrets.POLZA_API_KEY }}
+        run: |
+          if [ -z "$POLZA_API_KEY" ]; then
+            echo "skip: no POLZA_API_KEY"
+          else
+            python scripts/eval_run.py --replay eval/fixtures/replay-smoke --format md --out-dir "$RUNNER_TEMP/eval-runs"
+          fi
+
+      # Golden-регрессии из инцидентов (regression=R<n>: R1, R4, R5, R6) — живой кандидат, ≤ 5 ₽ (обычно ~1.4 ₽).
+      # --baseline: сравнение без перезаписи baseline модели. Код выхода 0 и при упавших сценариях (это отчёт,
+      # а не гейт: R4 пока падает на живой модели); падает только конфигурация/бюджет/контракт. Без секрета — пропуск.
+      - name: Golden regressions (с POLZA_API_KEY)
+        env:
+          POLZA_API_KEY: ${{ secrets.POLZA_API_KEY }}
+        run: |
+          if [ -z "$POLZA_API_KEY" ]; then
+            echo "skip: no POLZA_API_KEY"
+          else
+            python scripts/eval_run.py --suite regressions --max-cost-rub 5 --format md \
+              --baseline eval/baselines/qwen-qwen3.8-flash.json --out-dir "$RUNNER_TEMP/eval-golden-regressions"
+          fi
+
+      # Golden-гейт (eval/policy.json) по отчёту шага выше: G1/G2 — по общим с baseline сценариям, стоимость
+      # (не блокирует), бюджет, известные падения. Гейт `regressions` здесь не проверяется: R4 (chat_intent) пока
+      # падает на живой модели — его блокирующая проверка в job eval-gate (канонические ответы, 0 ₽).
+      # Без секрета — пропуск; отчёт не записан (бюджет/конфигурация) — код 2.
+      - name: Golden gate (с POLZA_API_KEY)
+        env:
+          POLZA_API_KEY: ${{ secrets.POLZA_API_KEY }}
+        run: |
+          if [ -z "$POLZA_API_KEY" ]; then
+            echo "skip: no POLZA_API_KEY"
+          else
+            python scripts/eval_gate.py --report "$RUNNER_TEMP/eval-golden-regressions" \
+              --baseline eval/baselines/qwen-qwen3.8-flash.json --only G1_drop,G2_drop,cost_up,known_failures,budget
+          fi
+
+  # Интеграционный eval: настоящий FastAPI + эфемерный Postgres, канонические ответы LLM из сценариев.
+  # chat — сохранение /chat (eval/integration/chat); routes — детерминированные пути маршрута
+  # (eval/integration/routes: каталог attractions создаётся и удаляется прогоном, OSM/Википедия — фикстуры);
+  # web — платный веб-поиск чата и координат (eval/integration/web: polza отвечает записанными payload'ами
+  # из fixtures/websearch, ключ в окружении прогона фиктивный, код валидации координат — настоящий);
+  # bookings — брони, кэш и prefetch (eval/integration/bookings: MCP Туту отвечает записанными ответами
+  # fixtures/tutu, клиент Туту, кэш 30 минут и выбор — настоящие; реальный MCP не вызывается).
+  # Без POLZA_API_KEY и без сети: 0 реальных вызовов модели, 0 ₽.
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: remanso
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: remanso
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U remanso"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: remanso
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: remanso
+      PERF_LOG_DIR: ${{ github.workspace }}/.perf-logs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Migrations
+        run: alembic upgrade head
+
+      - name: Pytest (postgres)
+        run: python -m pytest -q -m postgres
+
+      - name: API tests on a dedicated database
+        env:
+          PGPASSWORD: test
+          REMANSO_SCHEDULER_TEST_DATABASE: postgresql+asyncpg://remanso:test@127.0.0.1:5432/remanso_api_test
+        run: |
+          createdb -h 127.0.0.1 -U remanso -p 5432 remanso_api_test
+          python -m pytest -q tests/test_scheduler_api.py tests/test_email_login.py tests/test_guest_workspace.py tests/test_trip_summaries.py
+
+      - name: Integration eval (chat, routes, web, bookings, course)
+        run: python scripts/eval_integration.py --suite chat,routes,web,bookings,course --format md --out-dir "$RUNNER_TEMP/eval-integration"
+
+      - name: Upload integration reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-integration
+          path: ${{ runner.temp }}/eval-integration
+          if-no-files-found: ignore
+
+  # Гейт качества перед мержем (eval/policy.json), без ключа и без сети, 0 ₽: регрессии из инцидентов
+  # (R1–R10, сценарии с regression из всех интеграционных наборов) на канонических ответах LLM + eval_gate --strict.
+  # Блокирует PR, если упала регрессия (min_pass_rate 1.0) или известных падений (known_failure) больше порога.
+  # known_failure — xfail: видно в отчёте, pass rate не валит; R6–R9 исправлены (P7), порог known_failures — 0.
+  eval-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: remanso
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: remanso
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U remanso"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: remanso
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: remanso
+      PERF_LOG_DIR: ${{ github.workspace }}/.perf-logs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Migrations
+        run: alembic upgrade head
+
+      # Код выхода не глотается: упавшая регрессия — провал и здесь, и в гейте ниже (if: always()).
+      - name: Integration eval (regressions)
+        run: python scripts/eval_integration.py --suite regressions --format md --out-dir "$RUNNER_TEMP/eval-gate"
+
+      - name: Gate (regressions, --strict)
+        if: always()
+        run: |
+          python scripts/eval_gate.py --report "$RUNNER_TEMP/eval-gate" --strict \
+            --only regressions,known_failures | tee "$RUNNER_TEMP/eval-gate/gate.md"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Upload gate reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-gate
+          path: ${{ runner.temp }}/eval-gate
+          if-no-files-found: ignore

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "chat_answer.culture.nn_sunsets",
+  "operation": "chat_answer",
+  "input": {
+    "message": "Почему Нижний Новгород называют столицей закатов?",
+    "history": [],
+    "trip": {
+      "stage": "ideas",
+      "brief": {
+        "destination": "Нижний Новгород",
+        "days": 2
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": null,
+    "intent": null,
+    "plan_days": null,
+    "checks_pass": [],
+    "reply_must_not_match": [
+      "забронировал|забронировала|оплатил[аи]?\\b|бронь оформлен"
+    ],
+    "max_calls": 1,
+    "max_cost_rub": 0.5
+  },
+  "judge": true
+}

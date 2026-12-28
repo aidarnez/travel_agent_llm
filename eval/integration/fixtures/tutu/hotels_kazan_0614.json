@@ -1,0 +1,30 @@
+{
+  "tool": "search_hotels",
+  "description": "Отели Казани 2030-06-14 → 2030-06-16 (2 ночи), 2 взрослых: три варианта, цена — за всё проживание. h-103 с best_offer.checkout_url (запасная ссылка, если checkout упал).",
+  "sse": true,
+  "structured": {
+    "meta": {"resolved_geo": {"name": "Казань"}},
+    "stay": {"check_in": "2030-06-14", "check_out": "2030-06-16", "nights": 2},
+    "hotels": [
+      {"hotel_id": "h-101", "name": "Отель Казанское подворье", "stars": 4, "rating": 8.7, "review_count": 1240,
+       "address": "Казань, ул. Баумана, 9а", "location": {"lat": 55.7903, "lng": 49.1147},
+       "photos": ["https://img.tutu.ru/hotels/h-101/1.jpg", "data:image/png;base64,AAAA"],
+       "best_offer": {"price": {"amount": 12400, "currency": "RUB"}, "room_name": "Стандарт двухместный", "room_size_sqm": 22,
+                      "breakfast_included": false, "free_cancellation": true},
+       "checkout_ref": {"product_type": "hotels", "offer_id": "h-101", "check_in": "2030-06-14", "check_out": "2030-06-16", "adults": 2}},
+      {"hotel_id": "h-102", "name": "Шаляпин Палас Отель", "stars": 4, "rating": 9.1, "review_count": 2310,
+       "address": "Казань, ул. Университетская, 7", "location": {"lat": 55.7915, "lng": 49.1196},
+       "photos": ["https://img.tutu.ru/hotels/h-102/1.jpg"],
+       "best_offer": {"price": {"amount": 15800, "currency": "RUB"}, "room_name": "Улучшенный с завтраком",
+                      "breakfast_included": true, "meal_name": "Завтрак", "free_cancellation": true},
+       "checkout_ref": {"product_type": "hotels", "offer_id": "h-102", "check_in": "2030-06-14", "check_out": "2030-06-16", "adults": 2}},
+      {"hotel_id": "h-103", "name": "Гостиница Татарстан", "stars": 3, "rating": 7.9, "review_count": 860,
+       "address": "Казань, ул. Пушкина, 4", "location": {"lat": 55.7887, "lng": 49.1238},
+       "photos": [],
+       "best_offer": {"price": {"amount": 7600, "currency": "RUB"}, "room_name": "Эконом", "breakfast_included": false,
+                      "free_cancellation": false, "checkout_url": "https://www.tutu.ru/hotels/h-103/"},
+       "checkout_ref": {"product_type": "hotels", "offer_id": "h-103", "check_in": "2030-06-14", "check_out": "2030-06-16", "adults": 2}},
+      {"hotel_id": "", "name": "Без идентификатора — продукт отбрасывает"}
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "id": "course.wishes_respected",
+  "course": true,
+  "description": "Пожелания учтены: interests=[«Музеи»], pace=relaxed; в плане 2 дня по 3 пункта — музеи по интересу (Музей «Городских историй» и Музей Е. А. Боратынского), плотность в V3; V10 проверяет выбранные по интересу uid.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Собери маршрут по параметрам поездки",
+          "trip_id": null,
+          "brief": {
+            "destination": "Казань",
+            "days": 2,
+            "travelers": 2,
+            "pace": "relaxed",
+            "interests": [
+              "Музеи"
+            ]
+          }
+        }
+      },
+      "hybrid": [
+        {
+          "label": "concept",
+          "response": {
+            "goal": "",
+            "prefer": [],
+            "avoid": [],
+            "search": [],
+            "title": "Казань на 2 дня",
+            "days": [
+              {
+                "day": 1,
+                "theme": "День 1",
+                "anchors": [],
+                "evening": ""
+              },
+              {
+                "day": 2,
+                "theme": "День 2",
+                "anchors": [],
+                "evening": ""
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_1",
+          "response": {
+            "days": [
+              {
+                "day": 1,
+                "visits": [
+                  [
+                    "6",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "days_2",
+          "response": {
+            "days": [
+              {
+                "day": 2,
+                "visits": [
+                  [
+                    "7",
+                    100,
+                    "any"
+                  ]
+                ],
+                "evening": {
+                  "walks": [],
+                  "dinner": ""
+                },
+                "alternatives": [],
+                "tips": {}
+              }
+            ]
+          }
+        },
+        {
+          "label": "review",
+          "response": {
+            "issues": []
+          }
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "planned",
+        "trip": {
+          "days": [
+            1,
+            2
+          ],
+          "items": 6,
+          "geo_min": 0.8,
+          "titles": [
+            "Кафе «Утро»",
+            "Музей Е. А. Боратынского",
+            "Ресторан «Волга»",
+            "Кафе «Тёплый хлеб»",
+            "Музей «Городских историй»",
+            "Ресторан «Кама»"
+          ]
+        },
+        "must_include": {
+          "place_ids": [
+            "node940000",
+            "kazan_023"
+          ]
+        },
+        "json": {
+          "trip.meta.brief.interests": [
+            "Музеи"
+          ],
+          "trip.meta.brief.pace": "relaxed",
+          "trip.meta.brief.days": 2
+        }
+      }
+    }
+  ],
+  "expect_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V10"
+  ],
+  "sources": {
+    "catalog": true
+  },
+  "expect_events": {
+    "trip_planned": 1
+  },
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 2,
+      "expected_days": 2,
+      "items": 6,
+      "geo_coverage_min": 0.8,
+      "route_source": "hybrid_agent"
+    }
+  ]
+}

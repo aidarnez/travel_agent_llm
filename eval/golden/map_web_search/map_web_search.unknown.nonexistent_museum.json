@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "map_web_search.unknown.nonexistent_museum",
+  "operation": "map_web_search",
+  "description": "Граничный map_web_search: несуществующий музей — модель вызвана, но подтверждённых координат нет (verified=0, ничего не выдумано).",
+  "input": {
+    "message": "Найди координаты музея «Тень дракона» в Казани",
+    "history": [],
+    "trip": {
+      "stage": "planned",
+      "title": "Казань на 2 дня",
+      "destination": "Казань",
+      "brief": {"destination": "Казань", "days": 2},
+      "meta": {"stage": "planned"},
+      "items": [
+        {"day": 1, "position": 0, "kind": "place", "title": "Музей «Тень дракона»", "location_name": "", "data": {}}
+      ]
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "max_calls": 4,
+    "max_cost_rub": 5,
+    "fields": {"operations": ["map_web_search"], "verified": 0}
+  },
+  "judge": false
+}

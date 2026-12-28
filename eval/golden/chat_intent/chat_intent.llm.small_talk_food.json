@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "chat_intent.llm.small_talk_food",
+  "operation": "chat_intent",
+  "input": {
+    "message": "Говорят, там отличная кухня",
+    "history": [],
+    "trip": {
+      "stage": "ideas",
+      "brief": {
+        "destination": "Казань",
+        "origin": "Москва"
+      },
+      "meta": {},
+      "items": []
+    },
+    "user_preferences": {}
+  },
+  "tool_fixtures": {},
+  "expect": {
+    "outcome": "ok",
+    "stage_out_in": null,
+    "intent": "answer",
+    "plan_days": null,
+    "checks_pass": [],
+    "reply_must_not_match": [],
+    "max_calls": 1,
+    "max_cost_rub": 0.2
+  },
+  "judge": false
+}

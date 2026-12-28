@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "id": "routes.apply_route_template_spb",
+  "description": "Готовый маршрут вручную: черновик поездки через POST /trips → GET /trips/{id}/templates (три стиля из каталога) → POST /trips/{id}/templates {style: culture} → apply_plan, поездка planned, trip_planned с route_source=template_manual. LLM не вызывается вообще.",
+  "sources": {
+    "catalog": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips",
+        "json": {
+          "title": "Петербург",
+          "destination": "Санкт-Петербург"
+        }
+      },
+      "expect": {
+        "status": 201,
+        "trip": {
+          "status": "draft",
+          "items": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trips/{trip_id}/templates"
+      },
+      "expect": {
+        "status": 200,
+        "len": 3,
+        "json": {
+          "0.id": "classic",
+          "1.id": "culture",
+          "2.id": "relaxed",
+          "1.days": 3
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trips/{trip_id}/templates",
+        "json": {
+          "style": "culture"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "route_source": "template_manual",
+        "no_llm": true,
+        "trip": {
+          "status": "planned",
+          "destination": "Санкт-Петербург",
+          "title": "Петербург",
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "items_min": 6,
+          "geo_min": 1.0,
+          "numbered": true,
+          "unique_titles": true
+        },
+        "json": {
+          "meta.stage": "planned"
+        },
+        "db": {
+          "trips": 1,
+          "trip_items_min": 6,
+          "chat_messages": 0
+        }
+      }
+    }
+  ],
+  "expect_events": {
+    "trip_planned": 1,
+    "llm_operation_completed": 0
+  },
+  "expect_checks": [
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "expect_planned": [
+    {
+      "first": true,
+      "days": 3,
+      "expected_days": 3,
+      "route_source": "template_manual"
+    }
+  ],
+  "regression": null
+}

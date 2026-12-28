@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "web.chat_bad_request_400",
+  "description": "POST /chat «Что посмотреть в Казани?», polza отвечает 400 BAD_REQUEST: пользователь видит «Веб-поиск сейчас недоступен», карточек нет, геокодер не вызывается, событие chat_web_search_result status=error; запасной ответ LLM без поиска не придумывает места. Закрепляет: ошибка провайдера веб-поиска не превращается в выдуманные места.",
+  "sources": {
+    "catalog": false,
+    "places": [
+      "web_places.json"
+    ],
+    "web": true
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/chat",
+        "json": {
+          "message": "Что посмотреть в Казани?",
+          "trip_id": null
+        }
+      },
+      "web": [
+        {
+          "for": "chat",
+          "fixture": "chat_bad_request_400.json"
+        }
+      ],
+      "expect": {
+        "status": 200,
+        "stage": "discovery",
+        "reply_contains": "Веб-поиск сейчас недоступен",
+        "web_requests": 1,
+        "cost_rub": 0,
+        "cards": {
+          "max": 0,
+          "no_invented_coords": true
+        },
+        "events": [
+          {
+            "event": "chat_web_search_result",
+            "status": "error",
+            "cards_proposed": 0,
+            "cards_verified": 0
+          },
+          {
+            "event": "llm_call_completed",
+            "operation": "chat_web_search",
+            "http_status": 400
+          }
+        ],
+        "db": {
+          "trips": 1,
+          "chat_messages": 2
+        }
+      },
+      "llm": [
+        {
+          "label": "dialogue_actions",
+          "response": {
+            "actions": []
+          }
+        }
+      ]
+    }
+  ],
+  "expect_events": {
+    "chat_web_search_result": 1
+  },
+  "regression": "R2"
+}
